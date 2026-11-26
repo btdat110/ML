@@ -1,0 +1,10 @@
+{"id": "mau-01", "subject": "Toán", "question": "Đạo hàm của hàm số y = x^2 là hàm số nào?", "options": ["y' = x", "y' = 2x", "y' = x^2", "y' = 2"], "answer": "B"}
+{"id": "mau-02", "subject": "Vật lí", "question": "Đơn vị đo cường độ dòng điện trong hệ SI là gì?", "options": ["Vôn", "Oát", "Ampe", "Ôm"], "answer": "C"}
+{"id": "mau-03", "subject": "Hóa học", "question": "Công thức hóa học của nước là gì?", "options": ["H2O", "CO2", "NaCl", "O2"], "answer": "A"}
+{"id": "mau-04", "subject": "Sinh học", "question": "Ở tế bào thực vật, quá trình quang hợp diễn ra ở bào quan nào?", "options": ["Ti thể", "Ribôxôm", "Nhân tế bào", "Lục lạp"], "answer": "D"}
+{"id": "mau-05", "subject": "Lịch sử", "question": "Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập vào ngày nào?", "options": ["19/8/1945", "2/9/1945", "7/5/1954", "30/4/1975"], "answer": "B"}
+{"id": "mau-06", "subject": "Địa lí", "question": "Con sông nào sau đây chảy qua thành phố Hà Nội?", "options": ["Sông Hương", "Sông Hàn", "Sông Hồng", "Sông Tiền"], "answer": "C"}
+{"id": "mau-07", "subject": "Tiếng Anh", "question": "Choose the word that is closest in meaning to \"big\".", "options": ["large", "small", "thin", "short"], "answer": "A"}
+{"id": "mau-08", "subject": "Giáo dục kinh tế và pháp luật", "question": "Theo Hiến pháp Việt Nam, cơ quan nào là cơ quan quyền lực nhà nước cao nhất?", "options": ["Chính phủ", "Tòa án nhân dân tối cao", "Viện kiểm sát nhân dân tối cao", "Quốc hội"], "answer": "D"}
+{"id": "mau-09", "subject": "Toán", "question": "Phương trình 2x + 6 = 0 có nghiệm là giá trị nào?", "options": ["x = 3", "x = -3", "x = 6", "x = -6"], "answer": "B"}
+{"id": "mau-10", "subject": "Vật lí", "question": "Tốc độ ánh sáng trong chân không xấp xỉ bằng bao nhiêu?", "options": ["3 × 10^8 m/s", "3 × 10^5 m/s", "3 × 10^6 m/s", "3 × 10^3 m/s"], "answer": "A"}

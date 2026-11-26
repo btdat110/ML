@@ -1,0 +1,118 @@
+@rem: TỆP VÍ DỤ. Mọi câu hỏi dưới đây là câu TỰ ĐẶT để minh họa cách gõ, không phải đề thật.
+@rem: Chạy thử:  python -m src.data.check_manual data/templates/vi_du.txt --show 4
+
+@exam_type: dgnl
+@kind: minh_hoa
+@year: 2026
+@organizer: dhqghcm
+@published: 2026-01-20
+@source_url: https://example.org/duong-dan-toi-tep-de-goc.pdf
+@source_file: de-minh-hoa-2026.pdf
+@n_exam: 120
+@answers: 1B 2C 3A 4D 5A 6C 8B 9D
+
+@rem: ---------- Phần 1: mỗi khi sang môn khác thì khai báo lại @subject ----------
+@section: Sử dụng ngôn ngữ
+@subject: Tiếng Việt
+
+Câu 1. Từ nào dưới đây là từ láy?
+A. học hành
+B. lung linh
+C. sách vở
+D. bàn ghế
+
+@rem: Đoạn văn dùng chung cho một nhóm câu đặt trong khối @context ... @end.
+@context
+Đọc câu sau và trả lời câu hỏi.
+Mặt trời lên, sương tan dần trên những mái nhà.
+@end
+Câu 2. Trong câu trên, từ "tan" thuộc từ loại nào?
+A. Danh từ
+B. Tính từ
+C. Động từ
+D. Quan hệ từ
+
+@subject: Tiếng Anh
+@rem: Bài điền từ: câu hỏi chỉ có nhãn "Question 3:" và 4 phương án. Chỗ trống đánh số trong đoạn văn.
+@context
+Read the following passage and mark the letter A, B, C, or D to indicate the correct word that best fits each of the numbered blanks.
+Lan gets up early every day. She (3) _______ to school by bike because her house is (4) _______ the school.
+@end
+Question 3:
+A. goes
+B. go
+C. going
+D. gone
+Question 4:
+A. between
+B. among
+C. above
+D. near
+
+@rem: Chỉ dẫn mới thay cho đoạn văn cũ. Phần gạch chân trong đề gõ bằng \underline{...}.
+@context
+Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.
+@end
+Question 5:
+A. want\underline{ed}
+B. play\underline{ed}
+C. open\underline{ed}
+D. call\underline{ed}
+@nocontext
+
+@rem: ---------- Phần 2 ----------
+@section: Toán học
+@subject: Toán
+
+Câu 6. Đạo hàm của hàm số $y=x^3$ là
+A. $y'=3x$
+B. $y'=x^2$
+C. $y'=3x^2$
+D. $y'=3x^3$
+
+@rem: Câu cần hình: vẫn gõ phần chữ, gắn cờ image. Câu này sẽ không vào đánh giá chính.
+Câu 7. Hàm số nào dưới đây có đồ thị như hình bên?
+A. $y=x^3-3x$
+B. $y=-x^3+3x$
+C. $y=x^4-2x^2$
+D. $y=\frac{x+1}{x-1}$
+@answer: A
+@flags: image
+
+@rem: ---------- Phần 3 ----------
+@section: Tư duy khoa học
+@subject: Vật lí
+
+@rem: Đơn vị gõ bằng \pu{...}, số thập phân dùng dấu chấm, giữa số và đơn vị có dấu ~.
+Câu 8. Một vật chuyển động thẳng đều với tốc độ $5~\pu{m/s}$. Quãng đường vật đi được trong $2.5~\pu{s}$ là
+A. $2~\pu{m}$
+B. $12.5~\pu{m}$
+C. $7.5~\pu{m}$
+D. $25~\pu{m}$
+@level: TH
+
+@subject: Hóa học
+@rem: Công thức hóa học gõ bằng \ce{...}. Các phát biểu (a), (b), (c) mỗi ý một dòng.
+Câu 9. Cho các phát biểu sau:
+(a) $\ce{NaCl}$ tan tốt trong nước.
+(b) Dung dịch $\ce{HCl}$ làm quỳ tím hóa xanh.
+(c) $\ce{CaCO3}$ tan trong dung dịch $\ce{HCl}$ và giải phóng khí $\ce{CO2}$.
+Số phát biểu đúng là
+A. $0$
+B. $1$
+C. $3$
+D. $2$
+
+@rem: Câu không phải trắc nghiệm 4 phương án: chỉ cần dòng "Câu N." và @skip kèm lý do.
+Câu 10.
+@skip: câu trả lời ngắn
+
+@rem: Phương án nhắc tới các phương án khác thì không được đảo thứ tự: gắn cờ noshuffle.
+Câu 11. Chất nào sau đây là kim loại kiềm?
+A. $\ce{Na}$
+B. $\ce{K}$
+C. $\ce{Li}$
+D. Cả ba chất trên
+@answer: D
+@flags: noshuffle
+@note: ví dụ về ghi chú của người gõ, sẽ được lưu kèm câu hỏi

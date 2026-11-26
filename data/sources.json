@@ -1,0 +1,185 @@
+{
+  "_ghi_chu": "Sổ nguồn dữ liệu cho D1. Mọi dòng dưới đây được kiểm tra ngày 2026-11-26; bản chụp robots.txt lưu ở data/robots/2026-11-26/. Mục 'chua_kiem' liệt kê điều CHƯA xác minh, nhóm phải tự kiểm trước khi đưa vào datasheet.",
+  "ngay_kiem_tra": "2026-11-26",
+  "nguon": [
+    {
+      "ma": "vigetext",
+      "ten": "ViGEText_17to23",
+      "dia_chi": "https://huggingface.co/datasets/uitnlp/ViGEText_17to23",
+      "noi_dung": "Câu trắc nghiệm gõ lại từ đề của Bộ GD&ĐT 2017–2023 (chính thức, minh họa, thử nghiệm, tham khảo); 7 môn (không có Tiếng Anh); chỉ câu không cần hình; công thức gõ LaTeX. 4.522 dòng: train 35, validation 765, test 3.722.",
+      "giay_phep": "Thẻ dữ liệu không khai báo giấy phép. Tóm tắt bài báo ghi bộ dữ liệu 'available for research purposes only'.",
+      "robots": "huggingface.co: 'User-agent: * / Allow: /'. datasets-server.huggingface.co: không có luật cấm.",
+      "cach_lay": "tự động, qua API đọc dòng của Hugging Face (python -m src.data.fetch vigetext)",
+      "trich_dan": "Duc-Vu Nguyen, Quoc-Nam Nguyen. Evaluating the Symbol Binding Ability of Large Language Models for Multiple-Choice Questions in Vietnamese General Education. SOICT 2023. doi:10.1145/3628797.3628837",
+      "chua_kiem": [
+        "Đáp án chưa đối chiếu với đáp án chính thức của Bộ (xem mục doi_chieu_cheo)"
+      ],
+      "da_tai": "2026-11-26, đủ 4.522 dòng (mã băm từng phần ở data/raw/vigetext_manifest.jsonl). 4.518 dòng chuyển được; 4 dòng bị loại vì nguồn gõ hai phương án giống hệt nhau.",
+      "da_kiem": [
+        "Từ 2018 nguồn chỉ có hai loại đề: 'actual' (chính thức) và 'sample' (tham khảo); đề 'sample' 2019–2023 trùng nội dung với đề IE cùng năm của VNHSGE",
+        "Nguồn đánh số câu theo tập đề tổ hợp (Hóa 41–80, Sinh 81–120, Địa 41–80, GDCD 81–120)"
+      ]
+    },
+    {
+      "ma": "vnhsge",
+      "ten": "VNHSGE",
+      "dia_chi": "https://github.com/Xdao85/VNHSGE",
+      "noi_dung": "Thư mục 'Dataset/VNHSGE-V/JSON format'. Dùng 74 tệp đề của Bộ (tên bắt đầu bằng MET_): 40 đề tham khảo 2019–2023 của 8 môn trắc nghiệm (README ghi 1.700 câu) và 34 đề chính thức (Toán 2019–2022 mã 101–104 và 2023 mã 101; Tiếng Anh 2020–2022 mã 401, 402; Lịch sử 2022 mã 301–304; Địa lí 2022 mã 301–303; GDCD 2022 mã 301–304). Có câu kèm hình. KHÔNG dùng: 5 tệp Ngữ văn (tự luận) và các đề luyện tập (Math_1, Bio_41, ...).",
+      "giay_phep": "Kho không có tệp giấy phép (API GitHub trả license = null). Chỉ dùng nội bộ cho bài tập, không phát hành lại.",
+      "robots": "github.com cấm chương trình tự động vào /*/raw/ và /*/tree/. Vì vậy lấy bằng git clone, là kênh GitHub cung cấp cho chương trình.",
+      "cach_lay": "tự động, git sparse checkout chỉ các tệp MET_*.json, khoảng 3 MB (python -m src.data.fetch vnhsge)",
+      "trich_dan": "Xuan-Quy Dao và cộng sự. VNHSGE: VietNamese High School Graduation Examination Dataset for Large Language Models. arXiv:2305.12199",
+      "chua_kiem": [
+        "Đáp án chưa đối chiếu với đáp án chính thức của Bộ (xem mục doi_chieu_cheo)"
+      ],
+      "da_tai": "2026-11-26, commit 04c845dccd5bf7b619e1e6b3ddae4d53c1264620, 79 tệp MET_*.json. 3.289 câu trắc nghiệm; 105 câu bị loại do lỗi gõ ở nguồn (85 không tách được 4 phương án, 8 phương án dính chữ thừa, 7 hai phương án giống nhau, 5 không có chỉ dẫn)."
+    },
+    {
+      "ma": "moet",
+      "ten": "Cổng thông tin Bộ Giáo dục và Đào tạo",
+      "dia_chi": "https://moet.gov.vn",
+      "noi_dung": "Đáp án chính thức và đề tham khảo. Dùng để tự số hóa đề 2024–2026 và để đối chiếu đáp án của hai bộ trên.",
+      "giay_phep": "Chân trang ghi 'Bản quyền thuộc về: Bộ Giáo dục và Đào tạo'. Không thấy điều khoản sử dụng riêng trên trang chủ.",
+      "robots": "Cấm chương trình tự động tải /*.pdf$, /*.doc$, /*.docx$, /*.xls$, /content/download/, /data/, /pages/, /portals/ ...",
+      "cach_lay": "thủ công: người trong nhóm mở trình duyệt tải từng tệp, ghi URL và ngày tải vào tệp đề gõ tay",
+      "chua_kiem": [
+        "Bộ có đăng tệp ĐỀ chính thức 2025, 2026 hay chỉ đăng đáp án",
+        "Đường dẫn cụ thể của từng tệp"
+      ]
+    },
+    {
+      "ma": "dgnl-hcm",
+      "ten": "Đề minh họa đánh giá năng lực ĐHQG-HCM 2025 và 2026",
+      "dia_chi": "https://thinangluc.vnuhcm.edu.vn",
+      "noi_dung": "Theo kết quả tìm kiếm: đề minh họa 2026 gồm 120 câu trắc nghiệm 4 phương án; đề minh họa 2025 công bố tháng 11/2024.",
+      "giay_phep": "Chưa rõ.",
+      "robots": "Trang chuyển hướng tới trang đăng nhập, không có robots.txt.",
+      "cach_lay": "thủ công",
+      "chua_kiem": [
+        "Trang chính thức đăng tệp đề ở đâu",
+        "Ngày công bố chính xác của đề 2026 (cần để so với mốc 3/2026 của Qwen3.5)",
+        "Số câu có hình"
+      ]
+    },
+    {
+      "ma": "dgnl-hn",
+      "ten": "Đề tham khảo HSA 2025 của ĐHQG Hà Nội",
+      "dia_chi": "https://www.vnu.edu.vn",
+      "noi_dung": "Theo kết quả tìm kiếm: đề tham khảo công bố ngày 9/8/2024; năm 2026 không công bố đề mới.",
+      "giay_phep": "Chưa rõ.",
+      "robots": "www.vnu.edu.vn: 'Allow: /'. hsa.edu.vn: không có robots.txt (404).",
+      "cach_lay": "thủ công (chỉ một tệp)",
+      "chua_kiem": [
+        "Số câu trắc nghiệm 4 phương án trong đề (đề có cả câu điền đáp án)"
+      ]
+    }
+  ],
+  "khong_dung": [
+    {
+      "ten": "toanmath.com",
+      "ly_do": "robots.txt cấm /toanmath-pdf/ và /toanmath-word/"
+    },
+    {
+      "ten": "hoatieu.vn",
+      "ly_do": "máy chủ trả mã 403 cho chương trình tự động"
+    },
+    {
+      "ten": "vietjack.com và các trang luyện thi",
+      "ly_do": "nội dung gõ lại của bên thứ ba, không phải nguồn chính thức; chưa xem điều khoản"
+    }
+  ],
+  "cau_truc_de_tu_2025": {
+    "can_cu": "Quyết định 764/QĐ-BGDĐT ngày 08/3/2024; năm 2026 giữ nguyên cấu trúc và Bộ không công bố đề tham khảo (theo báo chí).",
+    "so_cau_4_phuong_an_da_xac_minh": {
+      "Toán": 12,
+      "Vật lí": 18,
+      "Địa lí": 18,
+      "Lịch sử": 24,
+      "Ngoại ngữ": 40
+    },
+    "chua_xac_minh": [
+      "Hóa học",
+      "Sinh học",
+      "Giáo dục kinh tế và pháp luật",
+      "Tin học",
+      "Công nghệ"
+    ]
+  },
+  "doi_chieu_cheo": {
+    "mo_ta": "Hai nguồn gõ lại độc lập; câu có ở cả hai nguồn được so đáp án theo nội dung phương án.",
+    "so_cau_co_o_ca_hai_nguon": 1426,
+    "so_cau_hai_nguon_khac_dap_an": 32,
+    "xu_ly": "Loại cả hai bản của 32 câu mâu thuẫn; 1.394 câu còn lại gắn cross_checked = true.",
+    "luu_y": "Xem tay một số câu mâu thuẫn thì thấy cả hai nguồn đều có lỗi đáp án, không nguồn nào đúng hết. Các câu chỉ có ở một nguồn chưa được kiểm."
+  },
+  "muc_do": {
+    "ket_luan": "Bộ GD&ĐT không công bố mức độ của từng câu và chưa từng cụ thể hóa tỉ lệ câu cơ bản/phân hóa. Nhãn mức độ trong bộ dữ liệu là ước lượng hai mức theo vị trí câu trong đề (CB = cơ bản, PH = phân hóa), chỉ áp dụng cho đề THPT 2017–2024 trừ Tiếng Anh. Căn cứ là mô tả của báo chí và phân tích đề của giáo viên, không phải văn bản của Bộ.",
+    "nguong": {
+      "co_ban_den": 0.6,
+      "phan_hoa_tu": 0.75,
+      "vung_giua": "để trống",
+      "so_cau_theo_nguong": {
+        "0.60/0.75": {
+          "CB": 3099,
+          "PH": 1306,
+          "vung_giua": 794
+        },
+        "0.60/0.80": {
+          "CB": 3099,
+          "PH": 1037,
+          "vung_giua": 1063
+        },
+        "ghi_chu": "Dòng 0.60/0.80 chỉ để so sánh; bộ dữ liệu dùng 0.60/0.75."
+      },
+      "quyet_dinh": "Nhóm quyết định giữ ngưỡng phân hóa 0,75 (2026-11-26), sau khi đã biết con số 80% của đề tham khảo Lịch sử 2022.",
+      "han_che": "Ngưỡng 0,75 khớp với phân tích của hai môn (75%) nhưng thấp hơn con số 80% của đề tham khảo Lịch sử 2022. Với đề đó, khoảng 5% số câu (câu 31–32 của đề 40 câu) mang nhãn PH có thể thuộc mức cơ bản. Phải nêu hạn chế này trong báo cáo."
+    },
+    "da_mo_bai_goc": "2026-11-26",
+    "can_cu": [
+      {
+        "noi_dung": "Kỳ thi 2017: 60% kiến thức cơ bản, 40% nâng cao để phân loại, câu hỏi sắp xếp từ dễ đến khó. Bài báo tự viết, không ghi là lời của ai.",
+        "nguon": "https://daidoanket.vn/de-thi-tot-nghiep-thpt-quoc-gia-2018-dieu-chinh-de-phan-hoa-tot-hon-10084865.html",
+        "ngay_dang": "2017-10-07"
+      },
+      {
+        "noi_dung": "Đề 2018 sẽ được thiết kế 60% kiến thức cơ bản, 40% nâng cao để phân hóa.",
+        "nguon": "https://daidoanket.vn/thi-thpt-quoc-gia-2018-yeu-cau-chuan-hoa-de-thi-10083766.html",
+        "ngay_dang": "2017-09-27"
+      },
+      {
+        "noi_dung": "Phóng viên hỏi đề 2019 có theo cấu trúc 60% xét tốt nghiệp, 40% xét tuyển không; Cục trưởng Cục Quản lý chất lượng Mai Văn Trinh trả lời Bộ chưa năm nào cụ thể hóa tỉ lệ này. Bài không nói đề xếp từ dễ đến khó.",
+        "nguon": "https://znews.vn/de-thi-thpt-quoc-gia-2019-se-khong-con-danh-do-post896540.html",
+        "ngay_dang": "2018-12-08",
+        "ghi_chu": "đọc qua công cụ đọc trang (trang chuyển hướng sang lifestyle.zingnews.vn), nên tự mở lại để chắc"
+      },
+      {
+        "noi_dung": "Một số giáo viên Tiếng Anh nhận xét đề tham khảo Tiếng Anh 2019 gồm 60% cơ bản, 40% nâng cao. Chỉ nói về môn Tiếng Anh.",
+        "nguon": "https://tuyensinhso.vn/tuyen-sinh-247/ky-thi-thpt-quoc-gia-2019-de-thi-se-de-tho-hon-nam-2018-c27949.html",
+        "ngay_dang": "2019-06-20"
+      },
+      {
+        "noi_dung": "Phân tích ma trận đề tham khảo 2022 theo từng môn. Lịch sử: đề 2021 có 75% câu nhận biết–thông hiểu, đề tham khảo 2022 có 80%. Một môn khác (đoạn nói về các vùng kinh tế, có vẻ là Địa lí): đề 2021 là 70%/30%, đề tham khảo 2022 là 75%/25%. Sinh học: đề tham khảo 2022 có 30/40 câu nhận biết–thông hiểu và 10/40 câu vận dụng–vận dụng cao. Toán: đề xếp theo thứ tự từ dễ đến khó.",
+        "nguon": "https://tuyensinhso.vn/?p=61308",
+        "ngay_dang": "2022-04-02"
+      },
+      {
+        "noi_dung": "Đề từ 2025: tỉ lệ biết : hiểu : vận dụng là 4 : 3 : 3. Trang viết như một dữ kiện; câu trích được không ghi là lời của ai.",
+        "nguon": "https://tuyensinhso.vn/ban-tin/bat-mi-ve-de-thi-tot-nghiep-thpt-2025-c374062.html",
+        "ngay_dang": "2025-02-20"
+      }
+    ],
+    "da_sua": "Bản ghi trước (dựa trên tóm tắt kết quả tìm kiếm) sai ba chỗ: gán câu '60% cơ bản, xếp từ dễ đến khó' cho kỳ thi 2018 (bài viết về 2017); gán '60/40' năm 2019 cho lời Cục trưởng (thực ra là nhận xét của giáo viên về đề Tiếng Anh, còn Cục trưởng nói Bộ chưa từng nêu tỉ lệ); coi 70% và 75% là tỉ lệ chung của đề (thực ra là phân tích của từng môn).",
+    "chua_kiem": [
+      "Mức khớp giữa nhãn vị trí và nhãn gắn tay (chạy src/data/levels.py)",
+      "Môn của đoạn 70%/75% trong bài ngày 2022-04-02"
+    ],
+    "ket_qua": {
+      "tap_danh_gia_chinh": 5713,
+      "CB": 3099,
+      "PH": 1306,
+      "chua_gan": 1308,
+      "chua_gan_gom": "514 câu Tiếng Anh và 794 câu ở vùng giữa hai ngưỡng"
+    },
+    "mau_gan_tay": "210 câu (7 môn × 2 mức × 15 câu, seed 12) ở data/annotation/phieu_gan_nhan.csv; chưa có ai gắn. Mẫu rút theo nhãn của ngưỡng 0,60/0,75 nên vẫn dùng được."
+  }
+}

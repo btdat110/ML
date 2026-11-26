@@ -1,0 +1,25 @@
+User-agent: *
+Disallow: /data/
+Disallow: /lib/
+Disallow: /packages/
+Disallow: /publish/
+Disallow: /3rdparty/
+Disallow: /portals/
+Disallow: /pages/
+Disallow: /1/
+Disallow: /content/download/
+Disallow: /*.pdf$
+Disallow: /*.gif$
+Disallow: /*.doc$
+Disallow: /*.docx$
+Disallow: /*.xls$
+Disallow: /*.xlsx$
+Disallow: /*.PDF$
+Disallow: /*.GIF$
+Disallow: /*.DOC$
+Disallow: /*.DOCX$
+Disallow: /*.XLS$
+Disallow: /*.XLSX$
+Disallow: /*.txt$
+Disallow: /*.TXT$
+

@@ -1,0 +1,36 @@
+@rem: MẪU cho đề minh họa/tham khảo đánh giá năng lực, một tệp chứa cả đề (nhiều môn).
+@rem: Chép tệp này sang data/raw/manual/, đặt tên theo quy ước (xem HUONG_DAN_GO_DE.md), rồi điền.
+@rem: @organizer: dhqghcm (ĐHQG-HCM), dhqghn (ĐHQG Hà Nội), dhbkhn (ĐH Bách khoa HN), dhsphn (ĐHSP Hà Nội)
+
+@exam_type: dgnl
+@kind: minh_hoa
+@year:
+@organizer:
+@published:
+@source_url:
+@source_file:
+@n_exam:
+
+@rem: Bảng đáp án do đơn vị tổ chức công bố, ví dụ: 1B 2D 3A ...
+@answers:
+
+@rem: Mỗi khi đề sang phần khác thì khai báo lại @section (tên phần in trên đề) và @subject (môn).
+@section:
+@subject:
+
+Câu 1.
+A.
+B.
+C.
+D.
+
+@rem: Nhóm câu dùng chung một đoạn văn hay bảng số liệu: đặt phần chung vào khối dưới đây.
+@context
+
+@end
+Câu 2.
+A.
+B.
+C.
+D.
+@nocontext

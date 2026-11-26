@@ -1,0 +1,9 @@
+# Dữ liệu đề thi: không đưa lên Git. Hai bộ nguồn chỉ cho dùng nghiên cứu hoặc không kèm giấy
+# phép, nên repo chỉ chứa mã tải và mã dựng lại (python -m src.data.fetch, python -m src.data.build).
+data/raw/
+data/processed/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.idea/
+data/annotation/

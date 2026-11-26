@@ -1,0 +1,27 @@
+@rem: MẪU cho đề thi tốt nghiệp THPT, mỗi tệp MỘT môn và MỘT mã đề.
+@rem: Chép tệp này sang data/raw/manual/, đặt tên theo quy ước (xem HUONG_DAN_GO_DE.md), rồi điền.
+@rem: Đề từ 2025: chỉ gõ Phần I (trắc nghiệm 4 phương án). Phần II (đúng/sai) và Phần III (trả lời ngắn) không gõ.
+
+@exam_type: thpt
+@kind: chinh_thuc
+@year:
+@subject:
+@code:
+@published:
+@source_url:
+@source_file:
+
+@rem: Bảng đáp án lấy từ đáp án chính thức của Bộ cho đúng mã đề này, ví dụ: 1B 2D 3A ...
+@answers:
+
+Câu 1.
+A.
+B.
+C.
+D.
+
+Câu 2.
+A.
+B.
+C.
+D.
