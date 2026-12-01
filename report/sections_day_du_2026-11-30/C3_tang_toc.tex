@@ -1,0 +1,90 @@
+
+\subsection{C3. Số token kỳ vọng và hệ số tăng tốc của speculative decoding}
+\label{sec:C3}
+
+\paragraph{Đề bài.}
+Với $a = 0{,}8$ và $\gamma \in \{2, 4, 8\}$, tính số token kỳ vọng mỗi lượt và hệ số tăng tốc lý
+thuyết khi chi phí mỗi lần gọi mô hình nháp bằng $5\%$ mô hình đích.
+
+\paragraph{Công thức.}
+Theo Định lý~\ref{thm:B3} và nhận xét về hệ số tăng tốc ở Mục~\ref{sec:B3}, với tỉ lệ chấp nhận
+$a$, số token nháp mỗi lượt $\gamma$ và chi phí tương đối $c$ của một lần gọi mô hình nháp:
+\[
+  \mathbb{E}[T] = \frac{1 - a^{\gamma+1}}{1 - a},
+  \qquad
+  S = \frac{\mathbb{E}[T]}{\gamma c + 1} .
+\]
+Tử số của $S$ là số token thu được mỗi lượt; mẫu số là chi phí của một lượt, gồm $\gamma$ lần gọi
+mô hình nháp và một lần gọi mô hình đích, tính bằng đơn vị ``một lần gọi mô hình đích''. Giải mã
+thường cho đúng một token mỗi đơn vị, nên $S$ là số lần nhanh hơn.
+
+\paragraph{Thay số} ($a = 0{,}8$, $c = 0{,}05$).
+\begin{table}[h]
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{rrrrr}
+\toprule
+$\gamma$ & $a^{\gamma+1}$ & $\mathbb{E}[T]$ & $\gamma c + 1$ & $S$ \\
+\midrule
+$2$ & $0{,}512000$ & $2{,}4400$ & $1{,}10$ & $2{,}218$ \\
+$4$ & $0{,}327680$ & $3{,}3616$ & $1{,}20$ & $2{,}801$ \\
+$8$ & $0{,}134218$ & $4{,}3289$ & $1{,}40$ & $3{,}092$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Số token kỳ vọng mỗi lượt và hệ số tăng tốc lý thuyết với $a = 0{,}8$, $c = 0{,}05$.}
+\label{tab:C3}
+\end{table}
+
+Chẳng hạn với $\gamma = 2$: $\mathbb{E}[T] = (1 - 0{,}8^{3})/0{,}2 = 0{,}488/0{,}2 = 2{,}44$ và
+$S = 2{,}44 / (2 \cdot 0{,}05 + 1) = 2{,}44/1{,}1 \approx 2{,}218$. Dạng phân số chính xác của ba hệ
+số là $122/55$, $2101/750$ và $1690981/546875$.
+
+\begin{remark}[Lợi ích giảm dần, chi phí tăng đều]
+Số token mỗi lượt bị chặn bởi $1/(1-a) = 5$: tăng $\gamma$ từ $2$ lên $4$ thêm $0{,}92$ token, từ
+$4$ lên $8$ (thêm bốn lần gọi mô hình nháp) chỉ thêm $0{,}97$ token. Trong khi đó chi phí
+$\gamma c + 1$ tăng đều theo $\gamma$. Vì vậy $S$ đạt cực đại ở một $\gamma$ hữu hạn: với
+$a = 0{,}8$, $c = 0{,}05$ đó là $\gamma = 8$ ($S = 3{,}092$, so với $3{,}082$ ở $\gamma = 7$ và
+$3{,}078$ ở $\gamma = 9$), và $S \to 0$ khi $\gamma \to \infty$.
+\end{remark}
+
+\begin{remark}[Mô hình nháp phải rẻ tới mức nào]
+$S > 1$ khi và chỉ khi $c < (\mathbb{E}[T] - 1)/\gamma$. Ngưỡng này là $0{,}7200$; $0{,}5904$;
+$0{,}4161$ với $\gamma = 2, 4, 8$: $\gamma$ càng lớn thì mô hình nháp càng phải rẻ. Với $c = 0{,}05$
+cả ba đều thỏa rất dư. Ngưỡng lỏng nhất là của $\gamma = 1$: $c < a = 0{,}8$; nếu $c \ge a$ thì không
+$\gamma$ nào có lợi (Mục~\ref{sec:B3}).
+\end{remark}
+
+\begin{remark}[``Lý thuyết'' ở đây giả định những gì]
+Ba giả định, cả ba đều nghiêng về phía lạc quan hoặc giản lược:
+\begin{itemize}
+  \item các lần chấp nhận độc lập và cùng xác suất $a$ (dùng để có $\mathbb{E}[T]$);
+  \item một lần gọi mô hình đích để chấm $\gamma + 1$ vị trí tốn bằng một lần gọi trên một vị trí;
+  \item ngoài hai mô hình không còn chi phí nào khác.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[So với số đo của nhóm]
+Trên T4 với mô hình nháp Qwen3.5-0.8B và mô hình đích Qwen3.5-4B (notebook 09), tỉ lệ chấp nhận đo
+được là $0{,}81$--$0{,}82$, gần với $a = 0{,}8$ của đề bài. Khác biệt nằm ở $c$: thay vì $0{,}05$,
+một lần gọi mô hình nháp tốn bằng $0{,}83$ lần một token của mô hình đích FP16, $0{,}68$ lần với đích
+INT4 và $0{,}24$ lần với đích INT8. Bảng dưới áp công thức của bài vào $\hat a$ và $c$ đo được
+($\gamma$ chọn trên tập validation; dấu $\pm$ là độ lệch chuẩn qua $5$ lượt đo).
+\begin{center}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Mô hình đích & $\gamma$ & $\hat a$ & $c$ đo được & $S$ theo công thức & $S$ đo được \\
+\midrule
+FP16 & $3$ & $0{,}824$ & $0{,}828$ & $0{,}878$ & $0{,}737 \pm 0{,}008$ \\
+INT4 & $2$ & $0{,}809$ & $0{,}681$ & $1{,}043$ & $0{,}865 \pm 0{,}010$ \\
+INT8 & $3$ & $0{,}820$ & $0{,}244$ & $1{,}758$ & $1{,}484 \pm 0{,}017$ \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+Với đích FP16, $c \ge \hat a$ nên theo nhận xét trên không $\gamma$ nào có lợi, đúng như số đo. Ở cả
+ba chế độ, $S$ đo được thấp hơn công thức $16$--$17\%$, vì lượt chấm của mô hình đích đắt hơn một
+bước giải mã thường (giả định thứ hai không đúng). Con số $2{,}2$--$3{,}1$ lần của bài C3 vì vậy là
+của một cặp mô hình có $c = 0{,}05$, không phải của cặp mô hình và phần cứng của nhóm.
+\end{remark}

@@ -1,0 +1,26 @@
+
+\subsection{Bổ sung cho C1: tỉ trọng của cache và bộ nhớ trên mô hình thật}
+\label{sec:C1-pl}
+
+\begin{remark}[Trọng số càng nén thì cache càng nặng]
+Cache không nhỏ đi khi lượng tử hóa trọng số, nên tỉ trọng của nó tăng từ $13{,}3\%$ (FP16) lên
+$23{,}5\%$ (INT8) và $38{,}0\%$ (INT4). Sau khi đã nén trọng số, muốn giảm bộ nhớ tiếp thì phải giảm
+cache: rút ngắn ngữ cảnh hoặc giảm $n_{\text{kv}}$. Ví dụ, nếu cùng mô hình dùng GQA với
+$n_{\text{kv}} = 8$ thì cache còn $2^{29}$ byte $= 512$ MiB $\approx 0{,}537$ GB, và FP16 cần
+$14{,}537$ GB, vừa GPU $16$ GB.
+\end{remark}
+
+\begin{remark}[Các con số $14$; $7$; $3{,}5$ GB là trường hợp lý tưởng]
+Trên mô hình thật, bộ nhớ sau lượng tử hóa lớn hơn $1/2$ và $1/4$ của FP16, vì hai lý do.
+\begin{itemize}
+  \item Bộ lượng tử hóa phải lưu thêm tham số của từng nhóm trọng số. Với cách làm ở A3 (nhóm $64$
+        trọng số, mỗi nhóm một bước lượng tử hóa $16$ bit), kiểu đối xứng $4$ bit tốn
+        $4 + 16/64 = 4{,}25$ bit mỗi trọng số, tức $7 \times 10^{9} \times 4{,}25 / 8 = 3{,}719$ GB
+        thay vì $3{,}5$ GB.
+  \item Không phải mọi tham số đều được lượng tử hóa: bảng nhúng, lớp ra và các lớp chuẩn hóa
+        thường được giữ ở FP16.
+\end{itemize}
+Đo trên Qwen3.5-4B với bitsandbytes (notebook 08), dung lượng tham số do thư viện báo ở INT8 và INT4
+bằng $0{,}571$ và $0{,}356$ lần ở FP16, không phải $0{,}5$ và $0{,}25$. Bộ nhớ GPU đã cấp phát ngay sau
+khi tải còn nhỉnh hơn: $0{,}573$ và $0{,}390$ lần.
+\end{remark}

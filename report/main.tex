@@ -1,0 +1,192 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{tgtermes}
+  \usepackage{amsmath,amssymb,amsthm}
+\else
+  \usepackage{amsmath,amssymb,amsthm}
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}[
+    Extension=.otf,
+    UprightFont=texgyretermes-regular,
+    BoldFont=texgyretermes-bold,
+    ItalicFont=texgyretermes-italic,
+    BoldItalicFont=texgyretermes-bolditalic]
+\fi
+\usepackage[vietnamese]{babel}
+
+\usepackage{setspace}
+\setstretch{1.3}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}   % chỉ dùng để vẽ khung viền của trang bìa
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{multicol}
+\usepackage{titlesec}
+\titlespacing*{\paragraph}{0pt}{1.2ex plus 0.5ex minus 0.2ex}{1em}
+\titlespacing*{\subsection}{0pt}{2.2ex plus 0.6ex minus 0.2ex}{1.0ex plus 0.2ex}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}   % danh sách gọn
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Định lý}[section]
+\newtheorem{lemma}[theorem]{Bổ đề}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Nhận xét}
+\renewcommand{\proofname}{Chứng minh}
+
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\Alph{section}}
+
+\setlength{\parskip}{0.3ex plus 0.2ex}
+\emergencystretch=3em   % cho phép giãn chữ thêm để dòng có \texttt dài không tràn lề
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newif\ifbiaphu
+\newif\ifkhungbia   % khung viền của trang bìa: bật cho bìa chính, tắt cho bìa phụ (đặt ngay trước mỗi lần gọi \trangbia)
+\biaphutrue   % đổi thành \biaphufalse để bỏ trang bìa phụ (trang thứ hai, in lại bìa chính, không có khung viền)
+\newif\ifphuluc
+\phuluctrue   % đổi thành \phulucfalse để biên dịch không có phụ lục
+\ifdefined\tatphuluc\phulucfalse\fi   % main_khong_phu_luc.tex đặt \tatphuluc rồi nạp tệp này: cùng nội dung, không có phụ lục
+
+\begin{document}
+
+\newcommand{\trangbia}{%
+\begin{titlepage}
+  \centering
+  \vspace*{0.8cm}
+  \ifkhungbia\begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.4pt] ([xshift=0.9cm,yshift=0.9cm]current page.south west)
+                  rectangle ([xshift=-0.9cm,yshift=-0.9cm]current page.north east);
+    \draw[line width=0.6pt] ([xshift=1.03cm,yshift=1.03cm]current page.south west)
+                  rectangle ([xshift=-1.03cm,yshift=-1.03cm]current page.north east);
+  \end{tikzpicture}\fi%
+  {\large\bfseries TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI\par}
+  {\large\bfseries KHOA ĐÀO TẠO QUỐC TẾ\par}
+  {\large\bfseries {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}\par}
+  \vspace{0.2cm}
+  \includegraphics[width=5.8cm]{hinh/logo_utc.png}\par
+  \vspace{0.5cm}
+  {\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+  \vspace{1.4cm}
+  \begin{flushleft}
+    \large\bfseries
+    ĐỀ TÀI 12 : ĐÁNH GIÁ CÓ BẢO ĐẢM THỐNG KÊ, LƯỢNG TỬ HÓA VÀ SUY LUẬN HIỆU QUẢ CHO MÔ HÌNH NGÔN NGỮ\par
+    \vspace{0.25cm}
+    MÔN HỌC : HỌC MÁY CƠ BẢN\par
+    \vspace{0.25cm}
+    GIẢNG VIÊN : TS. PHẠM VĂN KHÁNH\par
+    \vspace{0.25cm}
+    LỚP : QT(TA)01\par
+    \vspace{0.25cm}
+    \begin{tabular}{@{}l@{\ }l@{\qquad}l@{}}
+      NHÓM 12 : & \mdseries ĐINH VĂN VIỆT HOÀNG & \mdseries 232631003 \\[0.25cm]
+                & \mdseries BÙI TRỌNG ĐẠT       & \mdseries 232630981 \\[0.25cm]
+                & \mdseries NGUYỄN VĂN NHẪN     & \mdseries 232631037 \\
+    \end{tabular}
+  \end{flushleft}
+  \vfill
+  {\large\bfseries HÀ NỘI, THÁNG 12 NĂM 2026\par}
+  \vspace*{0.6cm}
+\end{titlepage}}
+\newgeometry{left=2.5cm,right=2.5cm,top=2cm,bottom=2cm}
+\khungbiatrue\trangbia
+\ifbiaphu\khungbiafalse\trangbia\typeout{SOBIA 2}\else\typeout{SOBIA 1}\fi% tools/do_trang.py đọc dòng này: số trang bìa không đánh số
+\restoregeometry
+
+{\setstretch{1.0}\tableofcontents}% mục lục giãn dòng hẹp hơn để nằm gọn một trang
+\newpage
+
+\IfFileExists{sections/00_mo_dau.tex}{\input{sections/00_mo_dau}}{}
+
+\renewcommand{\thesection}{\Alph{section}}
+\setcounter{section}{0}
+
+\section{Phương pháp và cài đặt}
+\label{sec:A}
+\IfFileExists{sections/A1_khung_danh_gia.tex}{\input{sections/A1_khung_danh_gia}}{}
+\IfFileExists{sections/A2_conformal.tex}{\input{sections/A2_conformal}}{}
+\IfFileExists{sections/A3_luong_tu_hoa.tex}{\input{sections/A3_luong_tu_hoa}}{}
+\IfFileExists{sections/A4_specdec.tex}{\input{sections/A4_specdec}}{}
+
+\section{Chứng minh lý thuyết}
+\label{sec:B}
+\input{sections/B1_conformal}
+\input{sections/B2_specdec}
+\input{sections/B3_tokens_per_round}
+\input{sections/B4_quant_error}
+\input{sections/B5_kv_cache}
+\input{sections/B6_mcnemar}
+
+\section{Bài tập}
+\label{sec:C}
+\input{sections/C1_bo_nho}
+\input{sections/C2_luong_tu_hoa_tay}
+\input{sections/C3_tang_toc}
+\input{sections/C4_conformal_tay}
+
+\section{Ứng dụng: đánh giá và triển khai trên đề trắc nghiệm tiếng Việt}
+\label{sec:D}
+\input{sections/D1_du_lieu}
+\input{sections/D2_ghi_nho}
+\input{sections/D3_danh_gia}
+\input{sections/D4_trien_khai}
+\input{sections/D5_tu_choi}
+
+\IfFileExists{sections/99_ket_luan.tex}{\input{sections/99_ket_luan}}{}
+
+\IfFileExists{refs.bib}{%
+  \begingroup
+  \footnotesize\setstretch{1.0}
+  \patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+  \begin{multicols}{2}[\section*{Tài liệu tham khảo}\addcontentsline{toc}{section}{Tài liệu tham khảo}]
+  \setlength{\itemsep}{0pt}
+  \bibliographystyle{abbrv}
+  \bibliography{refs}
+  \end{multicols}
+  \endgroup
+}{}
+
+\par\typeout{THANBAI \thepage\space\the\pagetotal\space\the\pagegoal}% tools/do_trang.py đọc dòng này: số trang của thân bài (kể cả trang dở cuối)
+
+\ifphuluc
+\clearpage
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}% mục lục chỉ ghi một dòng cho cả phụ lục
+\pagenumbering{roman}
+\renewcommand{\thesection}{PL}
+\section{Phụ lục: chi tiết bổ sung}
+\label{sec:PL}
+Phần này giữ nguyên văn các nhận xét, bảng và phép kiểm đã rút khỏi thân bài cho vừa giới hạn trang. Thân bài
+đọc được mà không cần phụ lục.
+\IfFileExists{appendix/A1_khung_danh_gia.tex}{\input{appendix/A1_khung_danh_gia}}{}
+\IfFileExists{appendix/A2_conformal.tex}{\input{appendix/A2_conformal}}{}
+\IfFileExists{appendix/A3_luong_tu_hoa.tex}{\input{appendix/A3_luong_tu_hoa}}{}
+\IfFileExists{appendix/A4_specdec.tex}{\input{appendix/A4_specdec}}{}
+\IfFileExists{appendix/B1_conformal.tex}{\input{appendix/B1_conformal}}{}
+\IfFileExists{appendix/B2_specdec.tex}{\input{appendix/B2_specdec}}{}
+\IfFileExists{appendix/B3_tokens_per_round.tex}{\input{appendix/B3_tokens_per_round}}{}
+\IfFileExists{appendix/B4_quant_error.tex}{\input{appendix/B4_quant_error}}{}
+\IfFileExists{appendix/B5_kv_cache.tex}{\input{appendix/B5_kv_cache}}{}
+\IfFileExists{appendix/B6_mcnemar.tex}{\input{appendix/B6_mcnemar}}{}
+\IfFileExists{appendix/C1_bo_nho.tex}{\input{appendix/C1_bo_nho}}{}
+\IfFileExists{appendix/C2_luong_tu_hoa_tay.tex}{\input{appendix/C2_luong_tu_hoa_tay}}{}
+\IfFileExists{appendix/C3_tang_toc.tex}{\input{appendix/C3_tang_toc}}{}
+\IfFileExists{appendix/C4_conformal_tay.tex}{\input{appendix/C4_conformal_tay}}{}
+\IfFileExists{appendix/D1_du_lieu.tex}{\input{appendix/D1_du_lieu}}{}
+\IfFileExists{appendix/D2_ghi_nho.tex}{\input{appendix/D2_ghi_nho}}{}
+\IfFileExists{appendix/D3_danh_gia.tex}{\input{appendix/D3_danh_gia}}{}
+\IfFileExists{appendix/D4_trien_khai.tex}{\input{appendix/D4_trien_khai}}{}
+\IfFileExists{appendix/D5_tu_choi.tex}{\input{appendix/D5_tu_choi}}{}
+\fi
+
+\end{document}

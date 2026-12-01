@@ -1,0 +1,56 @@
+# Đề tài 12 – thư viện cần để chạy lại mã, test và notebook.
+#
+# Phiên bản được GHIM theo đúng môi trường Google Colab đã dùng để ra số liệu trong báo cáo. Mỗi con số
+# dưới đây chép từ khối "môi trường" mà notebook tự ghi vào tệp kết quả (không ghi theo trí nhớ):
+#   - phiên GPU (Tesla T4; notebook 04, 05, 07–10, 13, 15, 17), ví dụ trường `meta` của
+#     results/04_cham_chinh/*__trang_thai.json và `thong_tin` của d4_cham.json, d2c.json:
+#       python 3.13.16, torch 2.14.1+cu130, transformers 5.24.1, bitsandbytes 0.50.2,
+#       flash-linear-attention 0.6.0, causal-conv1d KHÔNG cài;
+#   - phiên CPU (notebook 06, 11, 12, 14, 16), trường `thong_tin` của d3.json, d5.json, d2a.json,
+#     d2b_chon.json, d2b_so_sanh.json:
+#       python 3.13.18, numpy 2.4.6, pandas 2.2.3, scipy 1.16.3, statsmodels 0.15.0, mapie 1.6.0.
+# Gói nào notebook KHÔNG ghi lại phiên bản thì để không ghim và nói rõ ở dòng của nó.
+#
+# CHỖ CHƯA KÍN: notebook 00–03 (kiểm tra mô hình và Phần A) cài bằng `pip install -U ...`, tức bản mới
+# nhất lúc chạy, và notebook 01–03 không in phiên bản ra. Chỉ notebook 00 có ghi: lượt đầu (25/11/2026)
+# transformers 5.23.0, lượt v2 transformers 5.24.1, cả hai torch 2.14.1+cu130 và bitsandbytes 0.50.2.
+# Chạy lại Phần A bằng tệp này tức là chạy với 5.24.1.
+#
+# QUAN SÁT SAU (30/11/2026, `python tai_lap.py moi-truong` trên một máy ảo Colab python 3.13.16, torch
+# 2.14.1+cu130): accelerate 1.16.0, pytest 8.4.2, numpy 2.4.6. Đây là bản có trên Colab hôm đó, KHÔNG phải
+# bản được ghi lại trong các phiên đã ra số liệu, nên hai gói ấy vẫn để không ghim.
+#
+# Cài:    pip install -r requirements.txt
+# Kiểm:   python3 tai_lap.py moi-truong        (so phiên bản đang cài với các dòng ghim dưới đây)
+
+# ---- Mô hình và suy luận (cần GPU; chỉ dùng ở các notebook GPU và các test cần torch) ----
+# Colab có sẵn bản 2.14.1+cu130; các notebook không cài lại torch. `==2.14.1` khớp cả bản có đuôi
+# `+cu130`. Cài ở nơi khác thì chọn bản dựng CUDA hợp với máy theo hướng dẫn của PyTorch.
+torch==2.14.1
+transformers==5.24.1
+# INT8 (LLM.int8) và INT4 (NF4) của D4, và phần đối chiếu của A3. Chỉ chạy được trên GPU CUDA.
+bitsandbytes==0.50.2
+# Nhân tối ưu cho lớp Gated DeltaNet của Qwen3.5 (tên khi import: fla).
+flash-linear-attention==0.6.0
+# transformers cần gói này để nạp mô hình với device_map. Notebook cài bằng `pip install accelerate`,
+# KHÔNG ghim và KHÔNG ghi lại phiên bản: chưa biết bản đã dùng.
+accelerate
+
+# ---- Tính toán và phân tích (đủ cho mọi notebook CPU, mọi script trong tools/ và phần lớn test) ----
+# Ghi lại ở phiên CPU. Phiên GPU không ghi phiên bản numpy.
+numpy==2.4.6
+pandas==2.2.3
+# scipy và statsmodels chỉ dùng để ĐỐI CHIẾU phần tự cài (khoảng Wilson, McNemar, CMH) trong test và notebook 06.
+scipy==1.16.3
+statsmodels==0.15.0
+# Đối chiếu tập dự đoán conformal tự cài với thư viện chuẩn (notebook 06, Mục 7; yêu cầu của Phần A).
+mapie==1.6.0
+
+# ---- Test ----
+# Phiên bản pytest trên Colab KHÔNG được ghi lại.
+pytest
+
+# Không nằm trong tệp này:
+#   - causal-conv1d: cố ý không cài (phải biên dịch CUDA rất lâu trên Colab; mã có đường dự phòng).
+#   - Tectonic 0.17.0 (biên dịch báo cáo LaTeX): không phải gói Python; cài bằng trình quản lý gói của máy.
+#   - certifi: src/data/fetch.py dùng nếu có, không bắt buộc.

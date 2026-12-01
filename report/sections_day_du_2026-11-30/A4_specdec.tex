@@ -1,0 +1,93 @@
+
+\subsection{A4. Speculative decoding}
+\label{sec:A4}
+
+\paragraph{Đề bài.}
+Tự cài speculative decoding với mô hình nháp nhỏ và mô hình đích lớn dùng chung tokenizer; kiểm chứng thực
+nghiệm rằng phân phối đầu ra không đổi.
+
+\paragraph{Thuật toán.}
+Mô hình nháp (Qwen3.5-0.8B, phân phối $q$) sinh $\gamma$ token liên tiếp. Mô hình đích (Qwen3.5-4B, phân
+phối $p$) chấm cả $\gamma$ vị trí trong \emph{một} lượt gọi. Duyệt từ trái sang phải: token nháp $x$ được
+nhận với xác suất $\min\{1, p(x)/q(x)\}$; ở lần từ chối đầu tiên, token được lấy lại từ phân phối dư
+$(p - q)_+$ đã chuẩn hóa và các token nháp phía sau bị bỏ; nếu cả $\gamma$ token được nhận thì lấy thêm một
+token từ $p$. Mục~\ref{sec:B2} chứng minh đầu ra có đúng phân phối $p$. Nhiệt độ $0$ được viết thành phân
+phối một điểm, khi đó quy tắc trên trở thành ``nhận nếu token nháp trùng token tham lam của đích''.
+$\gamma = 0$ là giải mã thường bằng cùng vòng lặp, dùng làm mốc đo thời gian.
+
+\paragraph{Ba điểm phải xử lý với cặp mô hình này.}
+(i) Hai mô hình chung từ vựng nhưng khác khuôn hội thoại, nên lời hỏi được dựng một lần bằng khuôn của mô
+hình đích. (ii) Qwen3.5 có các lớp hồi quy (Gated DeltaNet) mà trạng thái không cắt ngược được như KV cache;
+sau mỗi lần từ chối, mã quay lui bằng cách chụp và khôi phục toàn bộ trạng thái, tốn $5$--$7$ ms mỗi lần.
+(iii) Hàm sinh có mô hình trợ giúp của \texttt{transformers} từ chối loại mô hình có trạng thái này, nên
+không có bản speculative decoding của thư viện để so; phép đối chiếu với thư viện là với \texttt{generate}
+thông thường.
+
+\paragraph{Kiểm chứng phân phối đầu ra.}
+\begin{itemize}
+  \item \emph{Trên mô hình nhỏ, so được chính xác} (mô phỏng). Với một mô hình Markov ba token, $12\,000$
+        dãy bốn token do mã của nhóm sinh ra được so với tích $\prod_t p(z_t \mid z_{<t})$ trên cả $81$ dãy
+        có thể: kiểm định khi-bình phương cho $p = 0{,}90$ ($\gamma = 2$) và $0{,}24$ ($\gamma = 3$), không
+        bác bỏ. Phép thử có độ nhạy: ở
+        phép thử một token, thay phân phối dư bằng $p$ thì bị bác bỏ ngay. Bộ kiểm thử có $115$
+        test, gồm các đẳng thức của Định lý~\ref{thm:B2}.
+  \item \emph{Mô hình thật, nhiệt độ $0$.} Trên $10$ câu, $40$ token mỗi câu, vòng lặp của nhóm ở
+        $\gamma = 0$ trùng \texttt{generate} của thư viện $10/10$ câu, và $\gamma = 4$ cũng trùng $10/10$.
+        Trong lượt đo chính, đầu ra trùng giải mã thường ở $48/50$ cặp ($\gamma$, câu); hai cặp lệch thuộc
+        cùng một câu. Logit tính có cache lệch logit tính lại từ đầu tới $0{,}04$ ở mô hình đích, đủ để đổi
+        token khi hai ứng viên gần hòa. Với mô hình đích INT8, độ lệch này lên tới $3{,}4$ và chỉ $5/10$ câu
+        trùng; Mục~\ref{sec:D4} xét riêng hiện tượng đó.
+  \item \emph{Mô hình thật, nhiệt độ $1$.} Tại một vị trí mà mô hình đích còn phân vân (vị trí $20$ của một
+        câu trả lời, xác suất lớn nhất $0{,}40$), $500$ lần lấy mẫu với $\gamma = 1$ cho phân phối không
+        khác $p$ ($\chi^2 = 7{,}0$, $4$ bậc tự do, $p = 0{,}136$) và khác hẳn $q$ ($\chi^2 = 4\,399$,
+        $7$ bậc tự do, $p \approx 0$). Tỉ lệ nhận đo được là $64/500 = 0{,}128$, so với
+        $1 - d_{\mathrm{TV}}(p, q) = 0{,}129$ tính từ hai phân phối. Phép thử này chỉ làm ở một vị trí của
+        một câu.
+\end{itemize}
+
+\paragraph{Chi phí và tốc độ.}
+Lượt đo dùng $10$ câu mẫu tự đặt (không phải câu thi), $40$ token mỗi câu, lặp $5$ lần; số sau dấu $\pm$ là
+độ lệch chuẩn qua $5$ lần.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\hat a$: (token được nhận)/(token được xét). Token mỗi vòng
+theo lý thuyết là $(1 - \hat a^{\gamma+1})/(1 - \hat a)$ (Định lý~\ref{thm:B3}). Tăng tốc so với giải mã thường
+($64{,}3$ ms/token).}
+\label{tab:A4}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+$\gamma$ & $\hat a$ & Token/vòng (đo) & Token/vòng (lý thuyết) & ms/token & Tăng tốc \\
+\midrule
+$1$ & $0{,}798$ & $1{,}77$ & $1{,}80$ & $94{,}1$ & $0{,}683 \pm 0{,}005$ \\
+$2$ & $0{,}784$ & $2{,}34$ & $2{,}40$ & $90{,}9$ & $0{,}707 \pm 0{,}009$ \\
+$3$ & $0{,}801$ & $2{,}80$ & $2{,}95$ & $90{,}8$ & $0{,}708 \pm 0{,}009$ \\
+$4$ & $0{,}809$ & $3{,}23$ & $3{,}42$ & $93{,}3$ & $0{,}689 \pm 0{,}010$ \\
+$6$ & $0{,}812$ & $3{,}77$ & $4{,}08$ & $101{,}2$ & $0{,}635 \pm 0{,}007$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Mô hình nháp đoán đúng khoảng $80\%$ số token, nhưng vẫn chậm hơn giải mã thường.} Với cặp
+        FP16, hệ số tăng tốc nằm trong $0{,}59$--$0{,}71$ ở cả mười cấu hình (hai nhiệt độ, năm giá trị
+        $\gamma$). Lý do là mô hình nháp không rẻ: một bước của nó tốn $c \approx 0{,}70$--$0{,}75$ lần một
+        bước của mô hình đích, trong khi lý thuyết cần $c$ nhỏ hơn hẳn $\hat a$.
+  \item \emph{Hai khoản chi phí mà công thức lý tưởng bỏ qua.} Một lượt gọi mô hình đích trên một token tốn
+        $61$ ms, trên $2$ đến $17$ token tốn $86$--$91$ ms (gấp $1{,}47$ lần); thêm khoản chụp trạng thái.
+        Mô hình chi phí có hai khoản này lệch số đo $1$--$4\%$; công thức lý tưởng thì cao hơn số đo
+        $23$--$55\%$.
+  \item \emph{Có lợi khi mô hình đích chậm.} Với mô hình đích INT8 (chậm hơn FP16 $3{,}4$ lần) và mô hình
+        nháp FP16, hệ số tăng tốc so với INT8 giải mã thường là $1{,}23$--$1{,}41$.
+  \item \emph{Số token mỗi vòng thấp hơn lý thuyết $2$--$8\%$}, lệch nhiều hơn khi $\gamma$ lớn. Hai điều có thể
+        góp phần (chưa tách riêng): tỉ lệ nhận không đều theo vị trí trong vòng, và mỗi câu chỉ sinh $40$ token.
+        Với $160$ token mỗi câu ở D4, độ lệch dưới $1\%$.
+\end{itemize}
+
+\paragraph{Giới hạn.}
+Các số trên đo trên câu mẫu ngắn. Phép đo trên câu thi thật, mức phân hóa, $160$ token mỗi câu nằm ở
+Mục~\ref{sec:D4} (Bảng~\ref{tab:D4-spec}) và cho cùng kết luận: $0{,}737 \pm 0{,}008$ với mô hình đích FP16,
+$1{,}484 \pm 0{,}017$ với INT8. Cài đặt chưa có lấy mẫu top-$k$, top-$p$.

@@ -1,0 +1,368 @@
+% Danh mục tài liệu tham khảo của báo cáo Đề tài 12. DỰNG TỰ ĐỘNG ngày 30/11/2026 từ thông tin lấy ở nguồn gốc:
+% Crossref (theo DOI), arXiv, OpenAlex, trang kỷ yếu PMLR / NeurIPS / JMLR (thẻ meta), OpenReview (ICLR 2024), PyPI,
+% Hugging Face. Không trường nào ghi theo trí nhớ. Những điều cần biết:
+%   - cochran1954some: Crossref và OpenAlex chỉ ghi trang đầu (417), nên không ghi trang cuối;
+%   - dettmers2022llmint8: kỷ yếu NeurIPS ghi tên bài "GPT3.int8(): ...", bản arXiv (camera-ready) ghi "LLM.int8(): ...";
+%   - levin2017markov: Crossref ghi hai tác giả Levin, Peres; trang nhan đề bản 2 còn ghi đóng góp của E. L. Wilmer;
+%   - tên hội nghị ICML/ACML lấy theo thẻ meta của PMLR (không có số thứ tự kỳ hội nghị);
+%   - số định lý trong tài liệu gốc CHƯA được đối chiếu, trừ Mệnh đề 4.7 của levin2017markov (bất đẳng thức ghép cặp).
+% Dựng lại: xem BAN_GIAO_NGAN.md, Mục 0c.
+
+@inproceedings{ainslie2023gqa,
+  author = {Joshua Ainslie and James Lee-Thorp and Michiel de Jong and Yury Zemlyanskiy and Federico Lebrón and Sumit Sanghai},
+  title = {{GQA}: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {4895--4901},
+  year = {2023},
+  doi = {10.18653/v1/2023.emnlp-main.298},
+  eprint = {2305.13245},
+  archiveprefix = {arXiv},
+}
+
+@article{angelopoulos2023conformal,
+  author = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  title = {Conformal Prediction: A Gentle Introduction},
+  journal = {Foundations and Trends in Machine Learning},
+  volume = {16},
+  number = {4},
+  pages = {494--591},
+  year = {2023},
+  doi = {10.1561/2200000101},
+}
+
+@article{bennett1948spectra,
+  author = {Bennett, W. R.},
+  title = {Spectra of Quantized Signals},
+  journal = {Bell System Technical Journal},
+  volume = {27},
+  number = {3},
+  pages = {446--472},
+  year = {1948},
+  doi = {10.1002/j.1538-7305.1948.tb01340.x},
+}
+
+@misc{bitsandbytes,
+  key = {bitsandbytes},
+  title = {{{bitsandbytes} (thư viện Python), phiên bản 0.50.2}},
+  year = {2026},
+  howpublished = {\url{https://github.com/bitsandbytes-foundation/bitsandbytes}},
+  note = {Phát hành trên PyPI ngày 27/8/2026; truy cập ngày 30/11/2026},
+}
+
+@misc{chen2023accelerating,
+  author = {Charlie Chen and Sebastian Borgeaud and Geoffrey Irving and Jean-Baptiste Lespiau and Laurent Sifre and John Jumper},
+  title = {Accelerating Large Language Model Decoding with Speculative Sampling},
+  year = {2023},
+  howpublished = {arXiv:2302.01318},
+  eprint = {2302.01318},
+  archiveprefix = {arXiv},
+}
+
+@article{cochran1954some,
+  author = {Cochran, William G.},
+  title = {Some Methods for Strengthening the Common $\chi^2$ Tests},
+  journal = {Biometrics},
+  volume = {10},
+  number = {4},
+  pages = {417},
+  year = {1954},
+  doi = {10.2307/3001616},
+  note = {Crossref chỉ ghi trang đầu},
+}
+
+@article{cohen1960coefficient,
+  author = {Cohen, Jacob},
+  title = {A Coefficient of Agreement for Nominal Scales},
+  journal = {Educational and Psychological Measurement},
+  volume = {20},
+  number = {1},
+  pages = {37--46},
+  year = {1960},
+  doi = {10.1177/001316446002000104},
+}
+
+@misc{dao2023vnhsge,
+  author = {Xuan-Quy Dao and Ngoc-Bich Le and The-Duy Vo and Xuan-Dung Phan and Bac-Bien Ngo and Van-Tien Nguyen and Thi-My-Thanh Nguyen and Hong-Phuoc Nguyen},
+  title = {{VNHSGE}: {VietNamese} High School Graduation Examination Dataset for Large Language Models},
+  year = {2023},
+  howpublished = {arXiv:2305.12199},
+  eprint = {2305.12199},
+  archiveprefix = {arXiv},
+}
+
+@inproceedings{dettmers2022llmint8,
+  author = {Dettmers, Tim and Lewis, Mike and Belkada, Younes and Zettlemoyer, Luke},
+  title = {{LLM.int8()}: 8-bit Matrix Multiplication for Transformers at Scale},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {35},
+  pages = {30318--30332},
+  year = {2022},
+  eprint = {2208.07339},
+  archiveprefix = {arXiv},
+  note = {Kỷ yếu ghi tên bài là ``GPT3.int8(): 8-bit Matrix Multiplication for Transformers at Scale''},
+}
+
+@inproceedings{dettmers2023qlora,
+  author = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  title = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {36},
+  pages = {10088--10115},
+  year = {2023},
+  eprint = {2305.14314},
+  archiveprefix = {arXiv},
+}
+
+@inproceedings{dettmers2023spqr,
+  author = {Tim Dettmers and Ruslan A. Svirschevski and Vage Egiazarian and Denis Kuznedelev and Elias Frantar and Saleh Ashkboos and Alexander Borzunov and Torsten Hoefler and Dan Alistarh},
+  title = {{SpQR}: A Sparse-Quantized Representation for Near-Lossless {LLM} Weight Compression},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  url = {https://openreview.net/forum?id=Q1u25ahSuy},
+  eprint = {2306.03078},
+  archiveprefix = {arXiv},
+}
+
+@article{dietterich1998approximate,
+  author = {Dietterich, Thomas G.},
+  title = {Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms},
+  journal = {Neural Computation},
+  volume = {10},
+  number = {7},
+  pages = {1895--1923},
+  year = {1998},
+  doi = {10.1162/089976698300017197},
+}
+
+@article{efron1979bootstrap,
+  author = {Efron, B.},
+  title = {Bootstrap Methods: Another Look at the Jackknife},
+  journal = {The Annals of Statistics},
+  volume = {7},
+  number = {1},
+  pages = {1--26},
+  year = {1979},
+  doi = {10.1214/aos/1176344552},
+}
+
+@article{elyaniv2010foundations,
+  author = {Ran El-Yaniv and Yair Wiener},
+  title = {On the Foundations of Noise-free Selective Classification},
+  journal = {Journal of Machine Learning Research},
+  volume = {11},
+  pages = {1605--1641},
+  year = {2010},
+}
+
+@article{fleiss1971measuring,
+  author = {Fleiss, Joseph L.},
+  title = {Measuring nominal scale agreement among many raters},
+  journal = {Psychological Bulletin},
+  volume = {76},
+  number = {5},
+  pages = {378--382},
+  year = {1971},
+  doi = {10.1037/h0031619},
+}
+
+@inproceedings{geifman2017selective,
+  author = {Geifman, Yonatan and El-Yaniv, Ran},
+  title = {Selective Classification for Deep Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {30},
+  year = {2017},
+}
+
+@misc{gemma4card,
+  key = {gemma4card},
+  title = {{Model card của google/gemma-4-E2B-it}},
+  year = {2026},
+  howpublished = {\url{https://huggingface.co/google/gemma-4-E2B-it}},
+  note = {Kho mô hình tạo ngày 2/3/2026; truy cập ngày 30/11/2026},
+}
+
+@inproceedings{guo2017calibration,
+  author = {Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger},
+  title = {On Calibration of Modern Neural Networks},
+  booktitle = {International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {70},
+  pages = {1321--1330},
+  publisher = {PMLR},
+  year = {2017},
+}
+
+@article{lei2018distribution,
+  author = {Lei, Jing and G'Sell, Max and Rinaldo, Alessandro and Tibshirani, Ryan J. and Wasserman, Larry},
+  title = {Distribution-Free Predictive Inference for Regression},
+  journal = {Journal of the American Statistical Association},
+  volume = {113},
+  number = {523},
+  pages = {1094--1111},
+  year = {2018},
+  doi = {10.1080/01621459.2017.1307116},
+}
+
+@inproceedings{leviathan2023fast,
+  author = {Yaniv Leviathan and Matan Kalman and Yossi Matias},
+  title = {Fast Inference from Transformers via Speculative Decoding},
+  booktitle = {International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {202},
+  pages = {19274--19286},
+  publisher = {PMLR},
+  year = {2023},
+}
+
+@book{levin2017markov,
+  author = {Levin, David and Peres, Yuval},
+  title = {Markov Chains and Mixing Times},
+  edition = {2},
+  publisher = {American Mathematical Society},
+  year = {2017},
+  doi = {10.1090/mbk/107},
+}
+
+@article{mantel1959statistical,
+  author = {Nathan Mantel and William M. Haenszel},
+  title = {Statistical Aspects of the Analysis of Data From Retrospective Studies of Disease},
+  journal = {Journal of the National Cancer Institute},
+  volume = {22},
+  number = {4},
+  pages = {719--748},
+  year = {1959},
+  doi = {10.1093/jnci/22.4.719},
+}
+
+@misc{mapie,
+  key = {mapie},
+  title = {{{MAPIE} (thư viện Python), phiên bản 1.6.0}},
+  year = {2026},
+  howpublished = {\url{https://github.com/scikit-learn-contrib/MAPIE}},
+  note = {Phát hành trên PyPI ngày 19/10/2026; truy cập ngày 30/11/2026},
+}
+
+@article{mcnemar1947note,
+  author = {McNemar, Quinn},
+  title = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume = {12},
+  number = {2},
+  pages = {153--157},
+  year = {1947},
+  doi = {10.1007/bf02295996},
+}
+
+@inproceedings{nguyen2023evaluating,
+  author = {Nguyen, Duc-Vu and Nguyen, Quoc-Nam},
+  title = {Evaluating the Symbol Binding Ability of Large Language Models for Multiple-Choice Questions in Vietnamese General Education},
+  booktitle = {Proceedings of the 12th International Symposium on Information and Communication Technology},
+  pages = {379--386},
+  publisher = {ACM},
+  year = {2023},
+  doi = {10.1145/3628797.3628837},
+}
+
+@inproceedings{oren2024proving,
+  author = {Yonatan Oren and Nicole Meister and Niladri S. Chatterji and Faisal Ladhak and Tatsunori Hashimoto},
+  title = {Proving Test Set Contamination in Black-Box Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  url = {https://openreview.net/forum?id=KS8mIvetg2},
+  eprint = {2310.17623},
+  archiveprefix = {arXiv},
+}
+
+@misc{qwen35card,
+  key = {qwen35card},
+  title = {{Model card của Qwen/Qwen3.5-4B}},
+  year = {2026},
+  howpublished = {\url{https://huggingface.co/Qwen/Qwen3.5-4B}},
+  note = {Kho mô hình tạo ngày 27/2/2026; truy cập ngày 30/11/2026},
+}
+
+@inproceedings{romano2020classification,
+  author = {Romano, Yaniv and Sesia, Matteo and Candes, Emmanuel},
+  title = {Classification with Valid and Adaptive Coverage},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {33},
+  pages = {3581--3591},
+  year = {2020},
+}
+
+@article{sadinle2019least,
+  author = {Sadinle, Mauricio and Lei, Jing and Wasserman, Larry},
+  title = {Least Ambiguous Set-Valued Classifiers With Bounded Error Levels},
+  journal = {Journal of the American Statistical Association},
+  volume = {114},
+  number = {525},
+  pages = {223--234},
+  year = {2019},
+  doi = {10.1080/01621459.2017.1395341},
+}
+
+@misc{shazeer2019fast,
+  author = {Noam Shazeer},
+  title = {Fast Transformer Decoding: One Write-Head is All You Need},
+  year = {2019},
+  howpublished = {arXiv:1911.02150},
+  eprint = {1911.02150},
+  archiveprefix = {arXiv},
+}
+
+@inproceedings{vaswani2017attention,
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title = {Attention is All you Need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {30},
+  year = {2017},
+}
+
+@book{vovk2005algorithmic,
+  author = {Vladimir Vovk and Alex Gammerman and Glenn Shafer},
+  title = {Algorithmic Learning in a Random World},
+  publisher = {Springer},
+  year = {2005},
+  doi = {10.1007/b106715},
+}
+
+@inproceedings{vovk2012conditional,
+  author = {Vladimir Vovk},
+  title = {Conditional Validity of Inductive Conformal Predictors},
+  booktitle = {Asian Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {25},
+  pages = {475--490},
+  publisher = {PMLR},
+  year = {2012},
+}
+
+@book{widrow2008quantization,
+  author = {Widrow, Bernard and Kollár, István},
+  title = {Quantization Noise: Roundoff Error in Digital Computation, Signal Processing, Control, and Communications},
+  publisher = {Cambridge University Press},
+  year = {2008},
+  doi = {10.1017/cbo9780511754661},
+}
+
+@article{wilson1927probable,
+  author = {Wilson, Edwin B.},
+  title = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal = {Journal of the American Statistical Association},
+  volume = {22},
+  number = {158},
+  pages = {209--212},
+  year = {1927},
+  doi = {10.1080/01621459.1927.10502953},
+}
+
+@inproceedings{zheng2024large,
+  author = {Chujie Zheng and Hao Zhou and Fandong Meng and Jie Zhou and Minlie Huang},
+  title = {Large Language Models Are Not Robust Multiple Choice Selectors},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  url = {https://openreview.net/forum?id=shr9PXz7T0},
+  eprint = {2309.03882},
+  archiveprefix = {arXiv},
+}
+

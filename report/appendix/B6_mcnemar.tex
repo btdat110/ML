@@ -1,0 +1,76 @@
+
+\subsection{Bổ sung cho B6: kiểm định, ví dụ, mô phỏng và lưu ý khi áp dụng}
+\label{sec:B6-pl}
+
+\begin{remark}[Kiểm định]
+Với $X \sim \mathrm{Bin}(m, 1/2)$ và $m = n_{10} + n_{01}$, giá trị xác suất hai phía chính xác là
+\[
+  p = \Pr\bigl(|X - m/2| \ge |n_{10} - m/2|\bigr)
+    = \min\bigl\{1,\ 2 \Pr\bigl(X \le \min\{n_{10}, n_{01}\}\bigr)\bigr\},
+\]
+đẳng thức sau do $\mathrm{Bin}(m, 1/2)$ đối xứng quanh $m/2$. Khi $m$ lớn, vì
+$\mathbb{E}[X] = m/2$ và $\mathrm{Var}(X) = m/4$,
+\[
+  z = \frac{n_{10} - m/2}{\sqrt{m/4}} = \frac{n_{10} - n_{01}}{\sqrt{n_{10} + n_{01}}}
+\]
+xấp xỉ chuẩn tắc, tức $(n_{10} - n_{01})^2 / (n_{10} + n_{01})$ xấp xỉ khi-bình-phương một bậc tự
+do. Báo cáo dùng giá trị chính xác.
+\end{remark}
+
+\begin{remark}[Vì sao lấy điều kiện theo số câu lệch]
+Hiệu hai độ chính xác là $\mathrm{acc}_A - \mathrm{acc}_B = p_{10} - p_{01}$, không chứa $p_{11}$ và $p_{00}$:
+các câu mà hai mô hình cùng đúng hoặc cùng sai không cho biết mô hình nào hơn. Phân phối của
+$n_{10}$ không điều kiện còn phụ thuộc $\psi$, một tham số chưa biết ngay cả dưới $H_0$. Sau khi
+lấy điều kiện theo $m$, phân phối dưới $H_0$ là $\mathrm{Bin}(m, 1/2)$, không còn tham số chưa biết,
+nên kiểm định là chính xác với mọi cỡ mẫu.
+\end{remark}
+
+\paragraph{Ví dụ giả định.}
+Giả sử $n = 1000$, $A$ đúng $700$ câu, $B$ đúng $670$ câu, với $n_{10} = 115$ và $n_{01} = 85$.
+McNemar: $(115 - 85)^2/200 = 4{,}5$, giá trị xác suất chính xác $0{,}040$; khoảng tin cậy $95\%$ của
+hiệu là $0{,}030 \pm 1{,}96 \cdot 0{,}0141 = [0{,}002;\ 0{,}058]$. Kiểm định hai tỉ lệ độc lập trên
+cùng số liệu cho $z = 1{,}44$, giá trị xác suất $0{,}149$. Cùng một bảng số liệu, cách thứ nhất bác
+bỏ $H_0$ ở mức $5\%$, cách thứ hai thì không.
+
+\paragraph{Mô phỏng.}
+Bảng~\ref{tab:B6} cho tỉ lệ bác bỏ $H_0$ ở mức $5\%$ qua $20\,000$ lần lặp với $n = 2000$ câu, tỉ lệ
+câu lệch $0{,}20$ ($\rho \approx 0{,}52$), sinh bằng hàm \texttt{simulate\_rejection\_rates} với
+seed $12$. Cột $H_0$ là xác suất sai lầm loại I, cột $H_1$ là độ mạnh.
+
+\begin{table}[h]
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Cách làm & $H_0$: $0{,}70$ và $0{,}70$ & $H_1$: $0{,}70$ và $0{,}67$ \\
+\midrule
+McNemar trên cùng $2000$ câu                        & $0{,}047$ & $0{,}855$ \\
+Hai tỉ lệ độc lập, áp lên dữ liệu ghép cặp          & $0{,}004$ & $0{,}554$ \\
+Hai tỉ lệ độc lập, mỗi mô hình $2000$ câu riêng     & $0{,}049$ & $0{,}538$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Tỉ lệ bác bỏ $H_0$ trên dữ liệu giả lập (tham số giả định, không phải kết quả của nhóm).}
+\label{tab:B6}
+\end{table}
+
+\begin{remark}[Khi áp dụng ở D3]
+\begin{itemize}
+  \item Đơn vị ghép cặp là \emph{câu hỏi}: mỗi câu cho một kết quả đúng/sai của mỗi mô hình (sau
+        khi gộp các hoán vị phương án). Không coi mỗi lượt chấm một hoán vị là một quan sát riêng,
+        vì các hoán vị của cùng một câu không độc lập.
+  \item Giả thiết các câu độc lập chỉ gần đúng: những câu dùng chung một đoạn văn, hoặc cùng một đề,
+        có thể phụ thuộc nhau. Đây là hạn chế phải nêu.
+  \item Ba mô hình cho ba cặp so sánh; cần hiệu chỉnh cho so sánh nhiều lần (ví dụ Bonferroni:
+        so từng giá trị xác suất với $0{,}05/3$).
+  \item Kết quả trên dữ liệu thật: Bảng~\ref{tab:D3-mcnemar} ở Mục~\ref{sec:D3}.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Đối chiếu với cài đặt]
+Bộ kiểm thử (\texttt{tests/test\_paired.py}) liệt kê toàn bộ phân phối đa thức với $n = 7$ bằng số
+hữu tỉ và xác nhận Định lý~\ref{thm:B6} cho cả $p_{10} = p_{01}$ lẫn $p_{10} \ne p_{01}$. Hàm
+\texttt{mcnemar} tự cài được đối chiếu với \texttt{scipy.stats.binomtest} và
+\texttt{statsmodels} (giá trị chính xác, bản khi-bình-phương có và không có hiệu chỉnh liên tục).
+Các đẳng thức của Định lý~\ref{thm:B6var} và tỉ số hai thống kê $z$ cũng được kiểm trên số liệu.
+\end{remark}

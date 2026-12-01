@@ -1,0 +1,54 @@
+
+\subsection{C3. Số token kỳ vọng và hệ số tăng tốc của speculative decoding}
+\label{sec:C3}
+
+\paragraph{Đề bài.}
+Với $a = 0{,}8$ và $\gamma \in \{2, 4, 8\}$, tính số token kỳ vọng mỗi lượt và hệ số tăng tốc lý
+thuyết khi chi phí mỗi lần gọi mô hình nháp bằng $5\%$ mô hình đích.
+
+\paragraph{Công thức.}
+Theo Định lý~\ref{thm:B3} và nhận xét về hệ số tăng tốc ở Mục~\ref{sec:B3}, với tỉ lệ chấp nhận
+$a$, số token nháp mỗi lượt $\gamma$ và chi phí tương đối $c$ của một lần gọi mô hình nháp:
+\[
+  \mathbb{E}[T] = \frac{1 - a^{\gamma+1}}{1 - a},
+  \qquad
+  S = \frac{\mathbb{E}[T]}{\gamma c + 1} .
+\]
+Tử số của $S$ là số token thu được mỗi lượt; mẫu số là chi phí của một lượt, gồm $\gamma$ lần gọi
+mô hình nháp và một lần gọi mô hình đích, tính bằng đơn vị ``một lần gọi mô hình đích''. Giải mã
+thường cho đúng một token mỗi đơn vị, nên $S$ là số lần nhanh hơn.
+
+\paragraph{Thay số} ($a = 0{,}8$, $c = 0{,}05$).
+\begin{table}[h]
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{rrrrr}
+\toprule
+$\gamma$ & $a^{\gamma+1}$ & $\mathbb{E}[T]$ & $\gamma c + 1$ & $S$ \\
+\midrule
+$2$ & $0{,}512000$ & $2{,}4400$ & $1{,}10$ & $2{,}218$ \\
+$4$ & $0{,}327680$ & $3{,}3616$ & $1{,}20$ & $2{,}801$ \\
+$8$ & $0{,}134218$ & $4{,}3289$ & $1{,}40$ & $3{,}092$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Số token kỳ vọng mỗi lượt và hệ số tăng tốc lý thuyết với $a = 0{,}8$, $c = 0{,}05$.}
+\label{tab:C3}
+\end{table}
+
+Chẳng hạn với $\gamma = 2$: $\mathbb{E}[T] = (1 - 0{,}8^{3})/0{,}2 = 0{,}488/0{,}2 = 2{,}44$ và
+$S = 2{,}44 / (2 \cdot 0{,}05 + 1) = 2{,}44/1{,}1 \approx 2{,}218$. Dạng phân số chính xác của ba hệ
+số là $122/55$, $2101/750$ và $1690981/546875$.
+
+\begin{remark}[``Lý thuyết'' ở đây giả định những gì]
+Ba giả định, cả ba đều nghiêng về phía lạc quan hoặc giản lược:
+\begin{itemize}
+  \item các lần chấp nhận độc lập và cùng xác suất $a$ (dùng để có $\mathbb{E}[T]$);
+  \item một lần gọi mô hình đích để chấm $\gamma + 1$ vị trí tốn bằng một lần gọi trên một vị trí;
+  \item ngoài hai mô hình không còn chi phí nào khác.
+\end{itemize}
+\end{remark}
+
+Trên cặp mô hình và phần cứng của nhóm, $c$ đo được là $0{,}24$--$0{,}83$ (không phải $0{,}05$) và $S$ đo được
+chỉ $0{,}737$--$1{,}484$; chi tiết ở Phụ lục (phần bổ sung cho C3).
+

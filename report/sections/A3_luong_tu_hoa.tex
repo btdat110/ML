@@ -1,0 +1,88 @@
+
+\subsection{A3. Lượng tử hóa trọng số theo nhóm}
+\label{sec:A3}
+
+\paragraph{Đề bài.}
+Tự cài lượng tử hóa trọng số sau huấn luyện theo nhóm, $8$ bit và $4$ bit, đối xứng và bất đối xứng; đo sai
+số tái tạo theo từng lớp; đối chiếu với thư viện chuẩn.
+
+\paragraph{Phương pháp.}
+Mỗi ma trận trọng số được cắt thành các nhóm $g = 64$ trọng số liên tiếp, mỗi nhóm có tham số riêng.
+\begin{itemize}
+  \item \emph{Đối xứng}: $Q = 2^{b-1} - 1$, bước $\Delta = \max_i |w_i| / Q$, mã
+        $q_i = \mathrm{round}(w_i/\Delta) \in \{-Q, \dots, Q\}$, khôi phục $\hat w_i = q_i \Delta$.
+  \item \emph{Bất đối xứng}: gốc $w_{\min}$, bước $\Delta = (w_{\max} - w_{\min})/(2^b - 1)$, mã
+        $q_i = \mathrm{round}((w_i - w_{\min})/\Delta) \in \{0, \dots, 2^b - 1\}$, khôi phục
+        $\hat w_i = w_{\min} + q_i \Delta$.
+\end{itemize}
+Tham số nhóm được tính $16$ bit, nên chi phí lưu trữ là $b + 16/g$ bit mỗi trọng số ở kiểu đối xứng và
+$b + 32/g$ ở kiểu bất đối xứng. Cỡ nhóm $64$ được chốt trước khi đo. Chỉ các lớp tuyến tính được lượng tử
+hóa; bảng nhúng và lớp ra giữ nguyên. Phần được lượng tử hóa chiếm $69{,}8\%$; $85{,}9\%$; $45{,}8\%$ số
+tham số của Qwen3.5-0.8B, Qwen3.5-4B, Gemma 4 E2B (Gemma có bảng nhúng rất lớn). Mã
+(\texttt{src/quant/ptq.py}) là lượng tử hóa \emph{mô phỏng}: $\hat w$ được ghi lại vào mô hình ở kiểu số
+thực, đủ để đo sai số nhưng không giảm bộ nhớ; bộ nhớ và tốc độ thật được đo với bitsandbytes ở
+Mục~\ref{sec:D4}.
+
+\paragraph{Sai số tái tạo theo lớp.}
+Với mỗi lớp, sai số tương đối là $\|W - \hat W\|_F / \|W\|_F$. Bảng~\ref{tab:A3} báo trung vị qua các lớp
+tuyến tính của tháp ngôn ngữ ($186$; $248$; $276$ lớp).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Sai số tái tạo trên trọng số, nhóm $64$: trung vị qua các lớp của tháp ngôn ngữ. Cột cuối là trung
+vị của tỉ số $\mathrm{MSE} / (\Delta^2/12)$ (ba mô hình cho cùng giá trị tới hai chữ số) và giá trị mà
+Mục~\ref{sec:B4} dự đoán.}
+\label{tab:A3}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Sai số tương đối trung vị (\%)} & \multicolumn{2}{c}{$\mathrm{MSE}/(\Delta^2/12)$} \\
+Cấu hình & Bit/trọng số & Qwen3.5-0.8B & Qwen3.5-4B & Gemma 4 E2B & đo được & dự đoán \\
+\midrule
+8 bit đối xứng & $8{,}25$ & $0{,}62$ & $0{,}61$ & $0{,}63$ & $0{,}99$ & $63/64$ \\
+8 bit bất đối xứng & $8{,}5$ & $0{,}54$ & $0{,}54$ & $0{,}55$ & $0{,}97$ & $62/64$ \\
+4 bit đối xứng & $4{,}25$ & $11{,}3$ & $11{,}0$ & $11{,}4$ & $0{,}98$ & $63/64$ \\
+4 bit bất đối xứng & $4{,}5$ & $9{,}3$ & $9{,}1$ & $9{,}4$ & $0{,}97$ & $62/64$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Sai số tỉ lệ với bước.} Từ $8$ bit xuống $4$ bit, sai số trung vị tăng khoảng $18{,}1$ lần ở
+        kiểu đối xứng và $17{,}0$ lần ở kiểu bất đối xứng, đúng bằng tỉ số của bước: $127/7 \approx 18{,}1$
+        và $255/15 = 17$.
+  \item \emph{Khớp dự đoán của B4.} Trung vị của $\mathrm{MSE}/(\Delta^2/12)$ nằm trong $0{,}97$--$0{,}99$,
+        sát $(g-1)/g$ và $(g-2)/g$: phần tử đặt bước được biểu diễn chính xác nên không đóng góp sai số.
+        Từng lớp riêng lẻ thì dao động rộng hơn.
+  \item \emph{Kiểu bất đối xứng lợi hơn ở cùng dung lượng.} Ở cùng $4{,}5$ bit mỗi trọng số, $4$ bit bất đối
+        xứng nhóm $64$ (sai số $9{,}3$; $9{,}1$; $9{,}4\%$) tốt hơn $4$ bit đối xứng nhóm $32$
+        ($10{,}0$; $9{,}9$; $10{,}2\%$).
+\end{itemize}
+
+Đánh đổi theo cỡ nhóm và sai số theo độ sâu: xem Phụ lục, phần bổ sung cho A3.
+
+\paragraph{Đối chiếu với thư viện chuẩn.}
+Phép so làm trên cùng từng ma trận trọng số, với bitsandbytes.
+Thư viện:~\cite{bitsandbytes}; kiểu INT8 theo~\cite{dettmers2022llmint8}, kiểu NF4 theo~\cite{dettmers2023qlora}.
+\begin{itemize}
+  \item \emph{INT8.} Mã nguyên $8$ bit của bản tự cài (đối xứng, mỗi hàng một nhóm) trùng mã của hàm lượng
+        tử hóa theo hàng của thư viện ở ít nhất $99{,}96\%$ số phần tử, tại mọi lớp của hai mô hình Qwen và
+        của tháp ngôn ngữ Gemma; chỗ lệch luôn lệch đúng một mức. Ngoại lệ là hai tháp không dùng tới trong
+        báo cáo này của Gemma: tháp thị giác (thấp nhất $99{,}92\%$) và tháp âm thanh (thấp nhất $86{,}2\%$).
+        Nguyên nhân ở tháp âm thanh chưa được kiểm chứng.
+  \item \emph{NF4.} Dùng bảng mức của thư viện, bản tự cài tái hiện trọng số NF4 ở cả $1\,107$ lớp của ba mô
+        hình, lệch không quá $3{,}5 \times 10^{-4}$ lần $\max |W|$. NF4 có sai số bình phương nhỏ hơn $4$
+        bit đối xứng đều ở mọi lớp ngôn ngữ (trung vị tỉ số MSE $1{,}45$; $1{,}42$; $1{,}48$), còn $4$ bit
+        bất đối xứng thì ngang NF4 ($0{,}98$; $0{,}97$; $0{,}99$).
+  \item \emph{Mã độc lập.} Một bản cài lại bằng NumPy cho mã trùng \texttt{src/quant/ptq.py} ở cả $240$
+        trường hợp thử, và $|w - \hat w| \le \Delta/2$ ở mọi phần tử. Bộ kiểm thử có $91$ test.
+\end{itemize}
+
+\paragraph{Sai số đầu ra và ảnh hưởng lên cả mô hình.}
+Đo trên câu hỏi thật của bộ chính (bảng và cách đo ở Phụ lục, phần bổ sung cho A3). Trên $16$ câu, sai số
+tương đối trung vị trên \emph{đầu ra} của lớp là $0{,}40$; $0{,}51$; $0{,}51\%$ ở $8$ bit đối xứng và $7{,}5$;
+$9{,}2$; $9{,}1\%$ ở $4$ bit đối xứng; cận của Mục~\ref{sec:B4} đúng ở mọi lớp. Trên $500$ câu, so với FP16,
+$8$ bit giữ nguyên lựa chọn ở $96{,}6$--$99{,}4\%$ số câu và đổi số câu đúng không quá $2$ câu; $4$ bit chỉ
+giữ $66{,}6$--$84{,}8\%$ và mất $9$ đến $32$ câu đúng. Phép đo trên cả bộ đề, với bitsandbytes, ở Mục~\ref{sec:D4}.

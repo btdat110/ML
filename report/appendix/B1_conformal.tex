@@ -1,0 +1,40 @@
+
+\subsection{Bổ sung cho B1: các nhận xét và đối chiếu với cài đặt}
+\label{sec:B1-pl}
+
+\begin{remark}[Vì sao là $n+1$ chứ không phải $n$]
+Điểm kiểm tra là một trong $n+1$ điểm hoán đổi được, nên thứ hạng của nó nhận $n+1$ giá trị.
+Nếu lấy $k' = \lceil n(1-\alpha) \rceil$ thì khi điểm phân biệt, độ phủ bằng $k'/(n+1)$, có thể
+nhỏ hơn $1-\alpha$. Ví dụ $n = 20$, $\alpha = 0{,}1$: $k' = 18$ cho độ phủ $18/21 \approx 0{,}857$,
+còn $k = \lceil 21 \cdot 0{,}9 \rceil = 19$ cho $19/21 \approx 0{,}905$.
+\end{remark}
+
+\begin{remark}[Vai trò của (H3)]
+Cận dưới không cần (H3). Cận trên thì cần: nếu mọi điểm bằng nhau (chẳng hạn mô hình luôn trả về
+phân phối đều trên bốn phương án) thì $S_{n+1} \le \hat q$ luôn đúng và độ phủ bằng $1$, vượt
+$1 - \alpha + 1/(n+1)$. Điểm trùng nhau chỉ làm độ phủ tăng, không làm giảm.
+Trong bài này điểm trùng nhau có thể xuất hiện khi xác suất bị làm tròn, hoặc ở bản APS tất định.
+Trên dữ liệu thật (D3), điểm LAC của đáp án đúng đôi một khác nhau ở cả $5\,713$ câu với hai mô hình Qwen3.5;
+với Gemma 4 E2B có $8$ điểm trùng nhau, là tám câu không còn lượt chấm dùng được nên nhận phân phối đều.
+\end{remark}
+
+\begin{remark}[Bảo đảm là bảo đảm biên]
+Xác suất trong Định lý~\ref{thm:B1} lấy trên cả tập hiệu chuẩn lẫn điểm kiểm tra. Định lý không
+nói gì về độ phủ trong từng môn, cũng không nói gì về độ phủ của một tập hiệu chuẩn cụ thể.
+Nếu các điểm độc lập, cùng phân phối với hàm phân phối $F$ liên tục, thì độ phủ có điều kiện theo
+tập hiệu chuẩn bằng $F(S_{(k)})$, tức thống kê thứ tự thứ $k$ của $n$ biến đều trên $[0, 1]$, có
+phân phối $\mathrm{Beta}(k,\, n+1-k)$ với kỳ vọng $k/(n+1)$. Với $n = 100$, $\alpha = 0{,}1$:
+$\mathrm{Beta}(91, 10)$, độ lệch chuẩn khoảng $0{,}030$. Vì vậy độ phủ đo trên một lần chia có thể
+lệch khỏi $1-\alpha$ vài điểm phần trăm, và phải báo cáo trung bình qua nhiều lần chia.
+\end{remark}
+
+\begin{remark}[Đối chiếu với cài đặt ở A2]
+Với $n = 100$, $\alpha = 0{,}1$ thì $k = 91$ và Định lý~\ref{thm:B1} cho độ phủ đúng bằng
+$91/101 \approx 0{,}9010$. Mô phỏng bằng \texttt{coverage\_experiment} ($2000$ lần lặp, mỗi lần
+$200$ điểm kiểm tra, seed $0$) cho $0{,}9018$ với LAC và $0{,}8998$ với APS ngẫu nhiên hóa, sai số
+chuẩn $0{,}0008$. Độ lệch chuẩn của độ phủ giữa các lần lặp là $0{,}036$ với LAC và $0{,}037$ với APS ngẫu nhiên hóa, khớp với giá trị
+$0{,}036$ tính từ phân phối $\mathrm{Beta}(91, 10)$ cộng nhiễu nhị thức của $200$ điểm kiểm tra.
+Ngoài mô phỏng, bộ kiểm thử liệt kê toàn bộ hoán vị của các tập điểm nhỏ và xác nhận độ phủ bằng
+đúng $k/(n+1)$ khi điểm phân biệt, không nhỏ hơn $k/(n+1)$ khi có điểm trùng nhau
+(\texttt{tests/test\_conformal.py}).
+\end{remark}

@@ -146,31 +146,71 @@ def test_gemma4_sliding_window_global_heads_and_shared_layers(n_shared):
     assert grow == kv_cache_bytes(n_full, 7, n_kv=1, d_head=16, bytes_per_value=4)
 
 
-def test_predictions_for_the_three_project_models():
-    """Dự đoán cho ba mô hình của nhóm ở n_ctx = 4096, phần tử 16 bit. Cấu hình chép từ config.json
-    trên Hugging Face Hub ngày 26/11/2026. Đây là số TÍNH từ cấu hình, chưa phải số đo trên Colab."""
-    pattern = ["linear_attention"] * 3 + ["full_attention"]
-    qwen_small = dict(num_hidden_layers=24, num_attention_heads=8, num_key_value_heads=2, head_dim=256,
-                      hidden_size=1024, linear_key_head_dim=128, linear_value_head_dim=128,
-                      linear_num_key_heads=16, linear_num_value_heads=16, linear_conv_kernel_dim=4,
-                      layer_types=pattern * 6)
-    qwen_large = dict(num_hidden_layers=32, num_attention_heads=16, num_key_value_heads=4, head_dim=256,
-                      hidden_size=2560, linear_key_head_dim=128, linear_value_head_dim=128,
-                      linear_num_key_heads=16, linear_num_value_heads=32, linear_conv_kernel_dim=4,
-                      layer_types=pattern * 8)
-    gemma = dict(num_hidden_layers=35, num_attention_heads=8, num_key_value_heads=1, head_dim=256,
+# Cấu hình phần văn bản của ba mô hình của nhóm, chép từ config.json trên Hugging Face Hub ngày 26/11/2026
+_QWEN_PATTERN = ["linear_attention"] * 3 + ["full_attention"]
+QWEN_08B = dict(num_hidden_layers=24, num_attention_heads=8, num_key_value_heads=2, head_dim=256,
+                hidden_size=1024, linear_key_head_dim=128, linear_value_head_dim=128,
+                linear_num_key_heads=16, linear_num_value_heads=16, linear_conv_kernel_dim=4,
+                layer_types=_QWEN_PATTERN * 6)
+QWEN_4B = dict(num_hidden_layers=32, num_attention_heads=16, num_key_value_heads=4, head_dim=256,
+               hidden_size=2560, linear_key_head_dim=128, linear_value_head_dim=128,
+               linear_num_key_heads=16, linear_num_value_heads=32, linear_conv_kernel_dim=4,
+               layer_types=_QWEN_PATTERN * 8)
+GEMMA_E2B = dict(num_hidden_layers=35, num_attention_heads=8, num_key_value_heads=1, head_dim=256,
                  global_head_dim=512, num_global_key_value_heads=None, hidden_size=1536,
                  sliding_window=512, num_kv_shared_layers=20,
                  layer_types=(["sliding_attention"] * 4 + ["full_attention"]) * 7)
 
-    p = predict_cache_bytes(qwen_small, 4096)
-    assert (p["kv_bytes"], p["state_bytes"]) == (kv_cache_bytes(6, 4096, 2, 256), 18 * 573_440)
-    assert p["total_bytes"] == 60_653_568
+# Số byte ĐO được trên cache thật của Qwen3.5-4B, Colab T4, ngày 27/11/2026 (notebook 08, phiên ee23e50a):
+# {số token trong cache: số byte}. Bốn prompt, đo sau khi đọc prompt và sau khi sinh thêm 95 token.
+# FP16, INT4 (NF4), INT8 và FP16 đo lại cuối phiên đều cho ĐÚNG các số này.
+QWEN_4B_MEASURED = {84: 54_657_024, 125: 56_000_512, 134: 56_295_424, 179: 57_769_984,
+                    214: 58_916_864, 220: 59_113_472, 229: 59_408_384, 309: 62_029_824}
 
-    p = predict_cache_bytes({"text_config": qwen_large}, 4096)       # cũng nhận cấu hình lồng text_config
-    assert (p["kv_bytes"], p["state_bytes"]) == (kv_cache_bytes(8, 4096, 4, 256), 24 * 1_114_112)
-    assert p["total_bytes"] == 160_956_416
 
-    p = predict_cache_bytes(gemma, 4096)
+def test_qwen35_4b_prediction_equals_colab_measurement():
+    for n_ctx, measured in QWEN_4B_MEASURED.items():
+        p = predict_cache_bytes(QWEN_4B, n_ctx)
+        assert p["total_bytes"] == measured
+        assert p["kv_bytes"] == kv_cache_bytes(8, n_ctx, n_kv=4, d_head=256) == 32_768 * n_ctx
+        # Giả định cũ (trạng thái hồi quy cũng 16 bit) thiếu đúng 24 MiB ở mọi độ dài ngữ cảnh
+        old = predict_cache_bytes(QWEN_4B, n_ctx, recurrent_bytes_per_value=2)["total_bytes"]
+        assert measured - old == 24 * 2 ** 20
+    # Phần cố định: 24 lớp × (32 · 128 · 128 phần tử × 4 byte) + 24 lớp × (32 768 phần tử × 2 byte)
+    assert (p["recurrent_bytes"], p["conv_bytes"]) == (24 * 524_288 * 4, 24 * 32_768 * 2) == (50_331_648, 1_572_864)
+    assert p["state_bytes"] == p["recurrent_bytes"] + p["conv_bytes"] == 51_904_512
+
+
+def test_recurrent_state_width_does_not_follow_model_dtype():
+    # Đổi kiểu dữ liệu của mô hình (16 bit ↔ 32 bit) làm K, V và bộ đệm tích chập đổi gấp đôi,
+    # còn trạng thái hồi quy thì giữ nguyên ở 4 byte mỗi phần tử
+    p16, p32 = predict_cache_bytes(QWEN_4B, 1000), predict_cache_bytes(QWEN_4B, 1000, bytes_per_value=4)
+    assert p32["kv_bytes"] == 2 * p16["kv_bytes"] and p32["conv_bytes"] == 2 * p16["conv_bytes"]
+    assert p32["recurrent_bytes"] == p16["recurrent_bytes"]
+    # Mô hình 32 bit toàn bộ (như các mô hình tí hon ở trên): hai cách tính trùng nhau, nên test trên
+    # mô hình tí hon không phân biệt được hai giả định. Chỉ số đo trên mô hình 16 bit mới phân biệt.
+    assert p32 == predict_cache_bytes(QWEN_4B, 1000, bytes_per_value=4, recurrent_bytes_per_value=4)
+    # Mô hình không có lớp linear_attention thì tham số này không có tác dụng
+    assert predict_cache_bytes(GEMMA_E2B, 1000) == predict_cache_bytes(GEMMA_E2B, 1000, recurrent_bytes_per_value=2)
+    # batch nhân vào mọi phần
+    p = predict_cache_bytes(QWEN_4B, 1000, batch=3)
+    assert (p["kv_bytes"], p["state_bytes"]) == (3 * p16["kv_bytes"], 3 * p16["state_bytes"])
+
+
+def test_predictions_for_the_three_project_models():
+    """Dự đoán cho ba mô hình của nhóm ở n_ctx = 4096, mô hình 16 bit. Qwen3.5-4B đã được ĐO và khớp
+    (test ở trên, tới 309 token). Qwen3.5-0.8B và Gemma 4 vẫn là số TÍNH từ cấu hình, chưa đo trên Colab."""
+    p = predict_cache_bytes(QWEN_08B, 4096)
+    assert p["kv_bytes"] == kv_cache_bytes(6, 4096, 2, 256) == 50_331_648
+    assert (p["recurrent_bytes"], p["conv_bytes"]) == (18 * 262_144 * 4, 18 * 24_576 * 2)
+    assert p["total_bytes"] == 70_090_752                             # 66,8 MiB (bản tính 16 bit: 57,8 MiB)
+
+    p = predict_cache_bytes({"text_config": QWEN_4B}, 4096)           # cũng nhận cấu hình lồng text_config
+    assert p["kv_bytes"] == kv_cache_bytes(8, 4096, 4, 256) == 134_217_728
+    assert (p["recurrent_bytes"], p["conv_bytes"]) == (24 * 524_288 * 4, 24 * 32_768 * 2)
+    assert p["total_bytes"] == 186_122_240                            # 177,5 MiB (bản tính 16 bit: 153,5 MiB)
+
+    p = predict_cache_bytes(GEMMA_E2B, 4096)
     assert p["layers"] == {"full": 3, "sliding": 12, "linear": 0, "shared": 20}
+    assert p["state_bytes"] == 0
     assert p["total_bytes"] == kv_cache_bytes(3, 4096, 1, 512) + kv_cache_bytes(12, 511, 1, 256) == 31_444_992

@@ -15,6 +15,9 @@ from .schema import LETTERS, coarse_level, eligible_for_main_eval, is_after_cuto
 # Mốc dữ liệu dùng cho D2 (xem BAN_GIAO.md): Gemma 4 công bố mốc 1/2025; Qwen3.5 không công
 # bố nên lấy tháng phát hành 3/2026 làm cận trên.
 MODEL_CUTOFFS = {"gemma-4-E2B": "2025-01", "qwen3.5": "2026-03"}
+# Loại mốc: "cong_bo" = mốc do nhà phát triển công bố; "can_tren" = chỉ biết mốc không muộn hơn ngày này
+# (tháng phát hành mô hình). Với mốc "can_tren", câu công bố trước ngày đó CHƯA CHẮC nằm trước mốc thật.
+CUTOFF_KIND = {"gemma-4-E2B": "cong_bo", "qwen3.5": "can_tren"}
 
 
 def _count(records, key) -> dict:

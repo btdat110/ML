@@ -1,0 +1,42 @@
+
+\section*{Kết luận}
+\addcontentsline{toc}{section}{Kết luận}
+\label{sec:ket-luan}
+
+\paragraph{Những điều đo được.}
+\begin{itemize}
+  \item \emph{Thứ tự phương án quyết định một phần điểm số.} Độ chính xác chênh $0{,}12$--$0{,}31$ tùy vị trí
+        của đáp án đúng. Trung bình xác suất qua bốn hoán vị cho độ chính xác $0{,}499$; $0{,}724$;
+        $0{,}599$, cao hơn chấm một thứ tự $1{,}7$ đến $3{,}4$ điểm phần trăm. Ba mô hình khác nhau có ý
+        nghĩa theo kiểm định McNemar ghép cặp.
+  \item \emph{Không thấy dấu hiệu ghi nhớ đề, trong giới hạn độ nhạy của phép thử.} Cả ba phép thử (hoán vị
+        phương án, viết lại đề bài, so câu trước và sau mốc dữ liệu) đều cho kết quả không khác có ý nghĩa.
+        Phép thử viết lại đề phát hiện được mức tụt từ $0{,}0226$; $0{,}0183$; $0{,}0217$; phép thử sau mốc
+        kém nhạy hơn nhiều ($0{,}152$; $0{,}099$; $0{,}096$).
+  \item \emph{Conformal giữ đúng độ phủ trên cả bộ, nhưng không đều giữa các môn.} Ở $\alpha = 0{,}1$, tập dự
+        đoán LAC đạt độ phủ $0{,}900$; $0{,}903$; $0{,}900$ với trung bình $2{,}69$; $1{,}69$; $2{,}27$
+        phương án. Lịch sử và Địa lí bị phủ thiếu; hiệu chuẩn riêng từng môn đưa số ô phủ thiếu rõ về không.
+  \item \emph{Lượng tử hóa bằng bitsandbytes giảm bộ nhớ nhưng làm chậm trên T4.} Với Qwen3.5-4B ở FP16,
+        INT4, INT8: bộ nhớ sau khi tải là $8{,}455$; $3{,}293$; $4{,}848$ GiB; độ chính xác $0{,}7236$;
+        $0{,}7119$; $0{,}7208$; giải mã tốn $63{,}5$; $82{,}5$; $216{,}6$ ms mỗi token. INT4 thấp hơn FP16 có ý
+        nghĩa thống kê; INT8 thì không khác FP16 có ý nghĩa.
+  \item \emph{Speculative decoding giữ đúng phân phối nhưng chỉ có lợi khi mô hình đích chậm.} Hệ số tăng tốc
+        đo được là $0{,}737 \pm 0{,}008$ với mô hình đích FP16 và $1{,}484 \pm 0{,}017$ với INT8. Phần số
+        token mỗi lượt của lý thuyết khớp số đo; phần chi phí thì không, vì mô hình nháp không đủ rẻ và một
+        lượt chấm nhiều token đắt hơn một bước giải mã.
+  \item \emph{Kích thước tập dự đoán dùng được làm quy tắc từ chối.} Chỉ trả lời khi tập có đúng một phương
+        án, với ngưỡng riêng từng môn, mô hình trả lời $15{,}7\%$; $54{,}8\%$; $36{,}6\%$ số câu với độ
+        chính xác $0{,}903$; $0{,}942$; $0{,}888$. Quy tắc này không hơn việc xếp hạng theo độ tự tin; cái
+        nó thêm vào là một bảo đảm về tỉ lệ trả lời sai.
+\end{itemize}
+
+\paragraph{Giới hạn.}
+Kết quả là của ba mô hình nhỏ trên một loại GPU. Trong bộ đánh giá chính, $75{,}7\%$ số câu chỉ có đáp án từ
+một nguồn. Nguyên nhân khiến mô hình đích INT8 không tái lập được giải mã thường chưa được xác định. Sai số
+trên đầu ra từng lớp của bản lượng tử hóa tự cài chưa được đo trên câu hỏi thật. Speculative decoding mới
+được đo trên một số ít câu. Lựa chọn ngưỡng riêng từng môn cho quy tắc từ chối được đưa ra sau khi xem số
+liệu, nên cần được kiểm lại trên dữ liệu mới.
+
+\paragraph{Hướng tiếp.}
+Đo quy tắc từ chối và ảnh hưởng của lượng tử hóa lên tập dự đoán trên các đề 2025--2026; thử một mô hình
+nháp rẻ hơn hẳn cho speculative decoding; đối chiếu đáp án của các câu chỉ có ở một nguồn.

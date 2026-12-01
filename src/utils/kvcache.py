@@ -13,7 +13,14 @@ Công thức của đề bài (mệnh đề B5), cho mô hình mà MỌI lớp �
 
 Ba mô hình của nhóm KHÔNG thuộc dạng đó, nên có thêm `predict_cache_bytes` đọc cấu hình:
   - Qwen3.5: cứ 4 lớp thì 3 lớp là "linear_attention" (Gated DeltaNet). Lớp này không giữ K, V theo
-    từng token mà giữ một trạng thái có kích thước CỐ ĐỊNH, không tăng theo n_ctx.
+    từng token mà giữ một trạng thái có kích thước CỐ ĐỊNH, không tăng theo n_ctx. Trạng thái gồm
+    hai phần có số byte mỗi phần tử KHÁC NHAU:
+      + trạng thái hồi quy (hv, dk, dv): LUÔN là float32 (4 byte) dù mô hình chạy 16 bit. Trong
+        transformers 5.24.1 (modeling_qwen3_5.py), hai hàm gated delta rule ép mọi tensor sang
+        float32, chỉ đổi đầu ra của lớp về kiểu gốc còn trạng thái thì trả về nguyên ở 32 bit;
+      + bộ đệm tích chập: theo kiểu dữ liệu của mô hình, như K và V.
+    Đo trên Colab T4 ngày 27/11/2026 (notebook 08, Qwen3.5-4B ở FP16, INT4, INT8): dự đoán trùng số
+    đo đến từng byte ở 8 độ dài ngữ cảnh. Bản trước tính cả hai phần ở 16 bit nên thiếu đúng 24 MiB.
   - Gemma 4: lớp "sliding_attention" chỉ giữ (sliding_window − 1) token gần nhất; lớp
     "full_attention" dùng số chiều đầu riêng (global_head_dim); `num_kv_shared_layers` lớp cuối
     dùng lại K, V của lớp trước nên không lưu gì.
@@ -44,14 +51,21 @@ def _get(cfg, name, default=None):
     return default if value is None else value
 
 
-def predict_cache_bytes(config, n_ctx: int, bytes_per_value: int = 2, batch: int = 1) -> dict:
+def predict_cache_bytes(config, n_ctx: int, bytes_per_value: int = 2, batch: int = 1,
+                        recurrent_bytes_per_value: int = 4) -> dict:
     """Dự đoán kích thước cache khi đã đọc n_ctx token, từ cấu hình phần văn bản của mô hình.
 
+    bytes_per_value            số byte mỗi phần tử của K, V và bộ đệm tích chập (kiểu dữ liệu của mô hình)
+    recurrent_bytes_per_value  số byte mỗi phần tử của trạng thái hồi quy ở lớp linear_attention.
+                               Mặc định 4 vì thư viện luôn giữ trạng thái này ở float32 (xem đầu tệp).
+
     Trả về dict:
-        kv_bytes      phần K, V (tăng theo n_ctx, trừ các lớp cửa sổ trượt đã đầy)
-        state_bytes   phần trạng thái cố định của các lớp linear_attention
-        total_bytes   tổng
-        layers        số lớp theo từng loại: full, sliding, linear, shared (không lưu gì)
+        kv_bytes         phần K, V (tăng theo n_ctx, trừ các lớp cửa sổ trượt đã đầy)
+        recurrent_bytes  trạng thái hồi quy của các lớp linear_attention (cố định)
+        conv_bytes       bộ đệm tích chập của các lớp linear_attention (cố định)
+        state_bytes      recurrent_bytes + conv_bytes
+        total_bytes      kv_bytes + state_bytes
+        layers           số lớp theo từng loại: full, sliding, linear, shared (không lưu gì)
     """
     # Đối tượng cấu hình: lấy phần văn bản, giữ lại "cấu hình theo từng lớp" rồi đổi thành dict.
     # Phải làm vậy vì cấu hình của Gemma 4 báo lỗi khi đọc thẳng thuộc tính khác nhau giữa các lớp
@@ -83,7 +97,7 @@ def predict_cache_bytes(config, n_ctx: int, bytes_per_value: int = 2, batch: int
         return per_layer[i].to_dict().get("head_dim") or default
 
     counts = {"full": 0, "sliding": 0, "linear": 0, "shared": 0}
-    kv_values = state_values = 0
+    kv_values = recurrent_values = conv_values = 0
     for i, kind in enumerate(layer_types):
         if i >= n_layers - n_shared:
             counts["shared"] += 1
@@ -98,13 +112,15 @@ def predict_cache_bytes(config, n_ctx: int, bytes_per_value: int = 2, batch: int
             hk, dk = _get(cfg, "linear_num_key_heads"), _get(cfg, "linear_key_head_dim")
             hv, dv = _get(cfg, "linear_num_value_heads"), _get(cfg, "linear_value_head_dim")
             kernel = _get(cfg, "linear_conv_kernel_dim", 4)
-            # trạng thái hồi quy (hv, dk, dv) + bộ đệm tích chập trên (q, k, v) ghép lại, dài `kernel`
-            state_values += hv * dk * dv + (2 * hk * dk + hv * dv) * kernel
+            recurrent_values += hv * dk * dv                      # trạng thái hồi quy (hv, dk, dv)
+            conv_values += (2 * hk * dk + hv * dv) * kernel       # bộ đệm tích chập trên (q, k, v) ghép lại, dài `kernel`
         else:
             raise ValueError(f"Không biết loại lớp: {kind}")
     kv = kv_values * bytes_per_value * batch
-    state = state_values * bytes_per_value * batch
-    return {"kv_bytes": kv, "state_bytes": state, "total_bytes": kv + state, "layers": counts}
+    recurrent = recurrent_values * recurrent_bytes_per_value * batch
+    conv = conv_values * bytes_per_value * batch
+    return {"kv_bytes": kv, "recurrent_bytes": recurrent, "conv_bytes": conv, "state_bytes": recurrent + conv,
+            "total_bytes": kv + recurrent + conv, "layers": counts}
 
 
 # --------------------------------------------------------------------------------------

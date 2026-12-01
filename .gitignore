@@ -7,3 +7,12 @@ __pycache__/
 .DS_Store
 .idea/
 data/annotation/
+# Tệp kết quả (bản ghi chấm, số đo): lưu trên Drive của nhóm, không đưa lên Git. Các bảng số chính dùng để so
+# khi chạy lại nằm ở tools/tham_chieu_tai_lap.json.
+results/
+# Tệp để ở máy, không đưa lên Git (nhóm quyết 01/12/2026): PDF của báo cáo (dựng lại bằng
+# `python3 tai_lap.py bao-cao`), ghi chú bàn giao, và các báo cáo kiểm dữ liệu trong lúc làm việc.
+report/*.pdf
+BAN_GIAO*.md
+data/BAO_CAO_KIEM_TRA_LAN_*.md
+data/BAO_CAO_LOI_GOI_DU_LIEU_*.md

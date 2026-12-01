@@ -237,6 +237,17 @@ def is_after_cutoff(published: str, cutoff: str) -> bool:
     return date_bounds(published)[0] > date_bounds(cutoff)[1]
 
 
+def is_before_cutoff(published: str, cutoff: str) -> bool:
+    """True nếu câu hỏi CHẮC CHẮN được công bố trước mốc dữ liệu của mô hình.
+
+    Đối xứng với `is_after_cutoff`: lấy ngày muộn nhất có thể của `published` so với ngày sớm nhất có
+    thể của `cutoff`. Một câu có thể không chắc trước mà cũng không chắc sau (công bố đúng tháng của
+    mốc): cả hai hàm khi đó trả về False, và câu không được xếp vào phía nào."""
+    if not published:
+        return False
+    return date_bounds(published)[1] < date_bounds(cutoff)[0]
+
+
 # --------------------------------------------------------------------------------------
 # Tạo và kiểm tra bản ghi
 # --------------------------------------------------------------------------------------

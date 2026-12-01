@@ -18,6 +18,7 @@ của mô hình đích nếu $N = \gamma$ (xem B2).
 
 \paragraph{Giả thiết.} $A_1, \dots, A_\gamma$ độc lập và $\Pr(A_i = 1) = a$ với mọi $i$.
 
+Công thức sau có trong~\cite{leviathan2023fast}; ở đây chứng minh lại.
 \begin{theorem}\label{thm:B3}
 Dưới giả thiết trên,
 \[
@@ -46,60 +47,9 @@ $N = \sum_{j=1}^{\gamma} \mathbf{1}\{N \ge j\}$. Lấy kỳ vọng hai vế:
 tổng bằng $(1 - a^{\gamma+1})/(1 - a)$; với $a = 1$ tổng có $\gamma + 1$ số hạng bằng $1$.
 \end{proof}
 
-\begin{remark}[Phân phối của $N$]
-$N$ có phân phối hình học bị chặn tại $\gamma$:
-$\Pr(N = j) = a^j (1 - a)$ với $j < \gamma$ và $\Pr(N = \gamma) = a^\gamma$. Tính
-$\sum_j j \Pr(N = j)$ trực tiếp cho cùng kết quả, nhưng cách dùng $\Pr(N \ge j)$ ngắn hơn.
-\end{remark}
+\emph{Hệ số tăng tốc.} Gọi $c$ là thời gian một lượt gọi mô hình nháp, tính theo thời gian một lượt gọi
+mô hình đích. Nếu mỗi lượt tốn $\gamma c + 1$ và không có chi phí nào khác, hệ số tăng tốc là
+$\mathbb{E}[T]/(\gamma c + 1)$; tồn tại $\gamma \ge 1$ cho hệ số lớn hơn $1$ khi và chỉ khi $a > c$.
+Chứng minh, các nhận xét khác và phần đối chiếu với số đo ở A4, D4 (phần số token mỗi lượt của lý
+thuyết đúng, phần chi phí thì không) nằm ở Phụ lục (phần bổ sung cho B3).
 
-\begin{remark}[Tính chất]
-$\mathbb{E}[T]$ tăng theo $a$ và theo $\gamma$, và
-$\mathbb{E}[T] \le \min\{\gamma + 1,\ 1/(1-a)\}$. Token nháp thứ $\gamma$ chỉ thêm $a^\gamma$ vào
-kỳ vọng, nên lợi ích của việc tăng $\gamma$ giảm theo cấp số nhân. Ví dụ với $a = 0{,}8$:
-$\gamma = 2, 4, 8$ cho $2{,}44$; $3{,}36$; $4{,}33$, còn giới hạn khi $\gamma \to \infty$ là $5$.
-\end{remark}
-
-\begin{remark}[Hệ số tăng tốc]
-Lấy thời gian một lượt gọi mô hình đích làm đơn vị và gọi $c$ là thời gian một lượt gọi mô hình
-nháp. Nếu một lượt gọi mô hình đích trên $\gamma + 1$ vị trí tốn bằng một lượt gọi trên một vị trí
-và không có chi phí nào khác, thì mỗi lượt tốn $\gamma c + 1$ và cho $\mathbb{E}[T]$ token, trong
-khi giải mã thường cho một token mỗi đơn vị thời gian. Hệ số tăng tốc là
-\[
-  \frac{\mathbb{E}[T]}{\gamma c + 1} = \frac{1 - a^{\gamma+1}}{(1 - a)(\gamma c + 1)} .
-\]
-Tồn tại $\gamma \ge 1$ cho hệ số lớn hơn $1$ khi và chỉ khi $a > c$. Thật vậy, hệ số lớn hơn $1$
-tương đương với $\sum_{j=1}^{\gamma} a^j > \gamma c$. Nếu $a \le c$ thì
-$\sum_{j=1}^{\gamma} a^j \le \gamma a \le \gamma c$ với mọi $\gamma$; nếu $a > c$ thì $\gamma = 1$
-đã thỏa.
-\end{remark}
-
-\begin{remark}[Khi các lần chấp nhận không độc lập]
-Đẳng thức $\mathbb{E}[T] = 1 + \sum_{j=1}^{\gamma} \Pr(A_1 = \dots = A_j = 1)$ luôn đúng; giả thiết
-độc lập chỉ dùng để thay $\Pr(A_1 = \dots = A_j = 1)$ bằng $a^j$. Trong thực tế xác suất chấp nhận
-tại mỗi vị trí là $1 - d_{\mathrm{TV}}(p, q)$ và phụ thuộc ngữ cảnh: đoạn dễ đoán thì nhận liên
-tiếp, đoạn khó thì từ chối liên tiếp. Xét trường hợp cực đoan: trong một lượt mọi vị trí có cùng xác
-suất chấp nhận $B$, và $B$ thay đổi giữa các lượt với $\mathbb{E}[B] = a$. Khi đó
-$\mathbb{E}[T] = \mathbb{E}[f(B)]$ với $f(b) = \sum_{j=0}^{\gamma} b^j$. Hàm $f$ lồi trên $[0, 1]$
-nên theo bất đẳng thức Jensen $\mathbb{E}[f(B)] \ge f(a)$: công thức của Định lý~\ref{thm:B3} với
-tỉ lệ chấp nhận trung bình \emph{đánh giá thấp} số token mỗi lượt.
-\end{remark}
-
-\begin{remark}[Ước lượng $a$ từ số đo]
-Trong một lượt, các token nháp đứng sau lần từ chối đầu tiên không được xét. Số token được xét là
-$\min\{N + 1, \gamma\}$, với kỳ vọng $\sum_{j=0}^{\gamma-1} a^j$; số token được nhận là $N$, với kỳ
-vọng $\sum_{j=1}^{\gamma} a^j = a \sum_{j=0}^{\gamma-1} a^j$. Tỉ số của hai kỳ vọng bằng đúng $a$,
-nên tỉ lệ (tổng số token được nhận)/(tổng số token được xét) là ước lượng của $a$. Đây là đại lượng
-\texttt{alpha\_hat} ở A4.
-\end{remark}
-
-\begin{remark}[Đối chiếu với cài đặt và số đo ở A4]
-Bộ kiểm thử (\texttt{tests/test\_specdec.py}) liệt kê toàn bộ $2^\gamma$ dãy nhận/từ chối bằng số
-hữu tỉ và xác nhận $\Pr(N \ge j) = a^j$, $\mathbb{E}[T] = \sum_{j=0}^{\gamma} a^j$ và tỉ số ở nhận
-xét trước, rồi so với hàm \texttt{expected\_tokens\_per\_round}.
-
-Trên T4 với cặp mô hình FP16, $c \approx 0{,}70$--$0{,}75$, nên điều kiện $a > c$ rất khó thỏa. Hai
-giả định về chi phí ở trên cũng không đúng: một lượt gọi mô hình đích trên nhiều token tốn gấp
-$1{,}47$ lần lượt gọi trên một token, và mỗi lần sao chép trạng thái tốn $5$--$9$ ms. Số đo cho hệ số
-tăng tốc $0{,}59$--$0{,}71$, tức chậm hơn giải mã thường; mô hình chi phí có tính hai khoản này khớp
-số đo trong $1$--$4\%$. Tỉ lệ chấp nhận trên dữ liệu thật: \textbf{[CHỜ CHẠY D4]}.
-\end{remark}

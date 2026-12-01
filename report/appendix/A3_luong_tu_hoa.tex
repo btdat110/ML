@@ -1,0 +1,134 @@
+
+\subsection{Bổ sung cho A3: cỡ nhóm và độ sâu}
+\label{sec:A3-pl}
+
+\begin{itemize}
+  \item \emph{Cỡ nhóm là một đánh đổi.} Với $4$ bit đối xứng, nhóm $16$ cho sai số $8{,}7$; $8{,}6$;
+        $8{,}8\%$ nhưng tốn $5$ bit mỗi trọng số; mỗi hàng một nhóm chỉ tốn khoảng $4{,}01$ bit nhưng sai số
+        lên $17{,}3$; $18{,}5$; $17{,}3\%$.
+  \item \emph{Gần như phẳng theo độ sâu.} Sai số trung bình của khối lớn nhất chỉ gấp $1{,}10$; $1{,}06$;
+        $1{,}18$ lần khối nhỏ nhất ($4$ bit đối xứng).
+\end{itemize}
+
+\subsection{Bổ sung cho A3: sai số đầu ra và ảnh hưởng lên cả mô hình, đo trên câu hỏi thật}
+\label{sec:A3-pl-that}
+
+\paragraph{Cách đo.}
+Notebook 18, chạy trên Colab Tesla T4 ngày 30/11/2026. Bộ câu, bốn cấu hình nhóm $64$ và hai chế độ của
+bitsandbytes được ghi trong notebook trước khi chạy.
+\begin{itemize}
+  \item \emph{Câu hỏi.} $500$ câu ở vị trí $101$--$600$ của thứ tự xáo cố định (seed $12$) của bộ chính; $100$
+        câu đầu là câu thử đã dùng để chọn tiền tố trả lời nên bị bỏ. Thứ tự phương án gốc, cùng tiền tố với
+        lượt chấm chính.
+  \item \emph{Sai số đầu ra của lớp.} Trên $16$ câu đầu trong $500$ câu, với mỗi lớp tuyến tính, đo
+        $\|\hat W x - W x\| / \|W x\|$ cộng dồn qua mọi vị trí token. Ở đây $x$ là đầu vào của lớp trong mô
+        hình FP16, nên đây là sai số của từng lớp riêng rẽ, không tích lũy qua các lớp.
+  \item \emph{Cả mô hình.} Thay $\hat W$ vào mọi lớp tuyến tính được lượng tử hóa, rồi so phân phối của token
+        kế tiếp với FP16 trên từng câu: $\mathrm{KL}(p_{\mathrm{FP16}} \,\|\, p_q)$ trên cả từ vựng (đơn vị nat),
+        tỉ lệ câu giữ nguyên chữ cái được chọn, số câu đúng, và phép kiểm McNemar chính xác bắt cặp theo câu.
+        Làm tương tự với mô hình tải qua bitsandbytes.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Sai số tương đối trên đầu ra của lớp, nhóm $64$, qua các lớp của tháp ngôn ngữ ($186$; $248$; $276$
+lớp), đo trên $16$ câu. Ba cột cuối: trung vị, qua các lớp, của sai số đầu ra chia cho sai số trên trọng số
+của cùng lớp.}
+\label{tab:A3-dau-ra}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Trung vị (\%)} & \multicolumn{3}{c}{Lớn nhất (\%)} & \multicolumn{3}{c}{Đầu ra / trọng số} \\
+Cấu hình & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+8 bit đối xứng & $0{,}40$ & $0{,}51$ & $0{,}51$ & $1{,}46$ & $0{,}94$ & $2{,}43$ & $0{,}66$ & $0{,}81$ & $0{,}81$ \\
+8 bit bất đối xứng & $0{,}36$ & $0{,}44$ & $0{,}44$ & $1{,}29$ & $0{,}84$ & $1{,}75$ & $0{,}66$ & $0{,}79$ & $0{,}80$ \\
+4 bit đối xứng & $7{,}5$ & $9{,}2$ & $9{,}1$ & $26{,}6$ & $17{,}1$ & $39{,}6$ & $0{,}66$ & $0{,}81$ & $0{,}80$ \\
+4 bit bất đối xứng & $6{,}1$ & $7{,}5$ & $7{,}5$ & $21{,}4$ & $14{,}2$ & $30{,}3$ & $0{,}66$ & $0{,}80$ & $0{,}81$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Sai số trên đầu ra nhỏ hơn sai số trên trọng số của cùng lớp (trung vị của tỉ số: $0{,}66$ ở Qwen3.5-0.8B,
+$0{,}79$--$0{,}81$ ở hai mô hình kia) và cũng tăng $17$--$18$ lần khi đi từ $8$ bit xuống $4$ bit. Lớp xấu nhất
+lệch xa trung vị: ở $4$ bit đối xứng, sai số đầu ra lớn nhất là $26{,}6$; $17{,}1$; $39{,}6\%$. Cận của
+Mục~\ref{sec:B4} đúng ở mọi lớp và mọi cấu hình (chi tiết ở phần bổ sung cho B4).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Ảnh hưởng lên cả mô hình trên $500$ câu, so với FP16 chấm trong cùng phiên. KL tính bằng
+$10^{-3}$ nat. $n_{10}$: số câu FP16 đúng mà bản lượng tử hóa sai; $n_{01}$: ngược lại; $p$: McNemar chính xác,
+chưa hiệu chỉnh đa so sánh.}
+\label{tab:A3-ca-mo-hinh}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Mô hình & Cấu hình & KL trung bình & KL trung vị & Giữ lựa chọn (\%) & Câu đúng & $n_{10}$ & $n_{01}$ & $p$ \\
+\midrule
+Qwen3.5-0.8B & FP16 & -- & -- & -- & $233$ & -- & -- & -- \\
+ & 8 bit đối xứng & $0{,}45$ & $0{,}30$ & $96{,}6$ & $231$ & $5$ & $3$ & $0{,}727$ \\
+ & 8 bit bất đối xứng & $0{,}29$ & $0{,}16$ & $98{,}2$ & $231$ & $3$ & $1$ & $0{,}625$ \\
+ & 4 bit đối xứng & $116{,}35$ & $62{,}12$ & $66{,}6$ & $201$ & $68$ & $36$ & $0{,}002$ \\
+ & 4 bit bất đối xứng & $67{,}79$ & $40{,}74$ & $74{,}8$ & $224$ & $43$ & $34$ & $0{,}362$ \\
+ & bitsandbytes INT8 & $9{,}34$ & $6{,}08$ & $89{,}6$ & $229$ & $17$ & $13$ & $0{,}585$ \\
+ & bitsandbytes INT4 & $67{,}98$ & $41{,}40$ & $72{,}2$ & $221$ & $49$ & $37$ & $0{,}235$ \\
+\midrule
+Qwen3.5-4B & FP16 & -- & -- & -- & $348$ & -- & -- & -- \\
+ & 8 bit đối xứng & $0{,}29$ & $0{,}07$ & $99{,}0$ & $347$ & $2$ & $1$ & $1{,}000$ \\
+ & 8 bit bất đối xứng & $0{,}27$ & $0{,}09$ & $99{,}4$ & $348$ & $1$ & $1$ & $1{,}000$ \\
+ & 4 bit đối xứng & $71{,}48$ & $23{,}91$ & $83{,}4$ & $339$ & $33$ & $24$ & $0{,}289$ \\
+ & 4 bit bất đối xứng & $64{,}42$ & $20{,}13$ & $84{,}8$ & $329$ & $36$ & $17$ & $0{,}013$ \\
+ & bitsandbytes INT8 & $14{,}17$ & $3{,}40$ & $92{,}8$ & $344$ & $14$ & $10$ & $0{,}541$ \\
+ & bitsandbytes INT4 & $54{,}65$ & $23{,}08$ & $89{,}0$ & $340$ & $20$ & $12$ & $0{,}215$ \\
+\midrule
+Gemma 4 E2B & FP16 & -- & -- & -- & $304$ & -- & -- & -- \\
+ & 8 bit đối xứng & $2{,}44$ & $0{,}04$ & $98{,}2$ & $304$ & $3$ & $3$ & $1{,}000$ \\
+ & 8 bit bất đối xứng & $1{,}75$ & $0{,}02$ & $99{,}0$ & $304$ & $1$ & $1$ & $1{,}000$ \\
+ & 4 bit đối xứng & $740{,}99$ & $60{,}94$ & $73{,}2$ & $281$ & $57$ & $34$ & $0{,}021$ \\
+ & 4 bit bất đối xứng & $628{,}88$ & $16{,}13$ & $79{,}4$ & $278$ & $51$ & $25$ & $0{,}004$ \\
+ & bitsandbytes INT8 & $84{,}73$ & $0{,}65$ & $93{,}8$ & $300$ & $12$ & $8$ & $0{,}503$ \\
+ & bitsandbytes INT4 & $531{,}90$ & $13{,}40$ & $80{,}6$ & $287$ & $41$ & $24$ & $0{,}046$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{itemize}
+  \item \emph{$8$ bit tự cài gần như không đổi mô hình.} KL trung bình từ $0{,}27$ đến $2{,}44$ (đơn vị
+        $10^{-3}$ nat); $96{,}6$--$99{,}4\%$ số câu giữ nguyên lựa chọn; số câu đúng lệch FP16 không quá $2$
+        câu ($p \ge 0{,}62$).
+  \item \emph{$4$ bit tự cài đổi mô hình rõ rệt.} Chỉ $66{,}6$--$84{,}8\%$ số câu giữ nguyên lựa chọn; số câu
+        đúng giảm $9$ đến $32$ câu. Kiểu bất đối xứng có KL trung bình thấp hơn và giữ lựa chọn nhiều hơn kiểu
+        đối xứng ở cả ba mô hình, cùng chiều với sai số trên trọng số; số câu đúng thì không theo thứ tự đó ở
+        Qwen3.5-4B và Gemma 4 E2B. Bốn trong sáu phép so có $p < 0{,}05$; nếu hiệu chỉnh Bonferroni cho cả
+        $18$ phép so của bảng thì chỉ còn Qwen3.5-0.8B ở $4$ bit đối xứng ($p = 0{,}002$).
+  \item \emph{bitsandbytes.} INT8 của thư viện lệch FP16 nhiều hơn $8$ bit tự cài: KL trung bình $9{,}34$;
+        $14{,}17$; $84{,}73$, giữ lựa chọn ở $89{,}6$--$93{,}8\%$ số câu, mỗi mô hình mất $4$ câu đúng
+        ($p \ge 0{,}50$). INT4 của thư viện ở cùng cỡ với $4$ bit tự cài: giữ lựa chọn ở $72{,}2$--$89{,}0\%$ số
+        câu, mất $8$ đến $17$ câu đúng. Hai cách làm khác nhau ở nhiều điểm (cỡ nhóm, bảng mức, cách xử lý kích
+        hoạt), và phép đo này không tách được phần nào do đâu. Với Qwen3.5-4B, thay đổi độ chính xác cùng
+        chiều với phép đo trên cả bộ đề ở Mục~\ref{sec:D4}, là phép đo chính xác hơn nhiều.
+  \item \emph{Gemma 4 E2B có đuôi nặng.} Ở $4$ bit, KL trung bình ($628{,}88$ và $740{,}99$) lớn gấp hàng chục
+        lần KL trung vị ($16{,}13$ và $60{,}94$): một số ít câu chiếm phần lớn giá trị trung bình.
+\end{itemize}
+
+\paragraph{Kiểm môi trường và giới hạn.}
+Notebook chấm lại FP16 trên $500$ câu này và so log-xác suất bốn chữ cái với bản ghi của lượt chấm chính. Với
+Gemma 4 E2B, độ lệch không quá $1{,}1 \times 10^{-6}$; một câu đổi lựa chọn, là một thế hòa (hai phương án dẫn đầu cách nhau dưới $10^{-7}$ nat). Với hai mô hình
+Qwen thì không trùng: độ lệch lớn nhất là $0{,}031$ và $0{,}038$ nat, chỉ $144$ và $133$ câu lệch dưới $10^{-5}$,
+và mỗi mô hình có $3$ câu đổi lựa chọn. Cả sáu câu này là thế gần hòa: hai phương án dẫn đầu cách nhau không
+quá $1/64$ nat ở cả hai lần chấm. Số câu đúng theo lượt chấm chính là $231$; $348$; $305$, theo lần chấm này
+là $233$; $348$; $304$. Nguyên nhân chưa được xác định: cùng hàm chấm của dự án, và phiên bản torch, transformers,
+bitsandbytes và flash-linear-attention trùng với lượt chấm chính. Hệ quả cho cách đọc:
+\begin{itemize}
+  \item Mọi phép so ở Bảng~\ref{tab:A3-ca-mo-hinh} dùng chuẩn FP16 tính trong chính phiên đó, nên không bị
+        độ lệch này làm sai.
+  \item $3$ trên $500$ câu là mức nền: một bản lượng tử hóa chỉ đổi lựa chọn ở chừng ấy câu (như $8$ bit bất
+        đối xứng ở Qwen3.5-4B) thì không phân biệt được với việc chấm lại FP16 ở một phiên khác.
+  \item $500$ câu, một thứ tự phương án: khoảng tin cậy Wilson $95\%$ của mỗi độ chính xác rộng khoảng
+        $\pm 4$ điểm phần trăm, nên phép đo này chỉ thấy được thay đổi lớn. Sai số đầu ra của lớp chỉ đo
+        trên $16$ câu.
+\end{itemize}

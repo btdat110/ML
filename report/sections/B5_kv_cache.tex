@@ -56,19 +56,8 @@ $2 \cdot n_{\text{layer}} \cdot n_{\text{ctx}} \cdot n_{\text{kv}}$ vectơ. Mỗ
 $d_{\text{head}}$ phần tử, mỗi phần tử $b$ byte.
 \end{proof}
 
-\begin{remark}[Các hệ quả trực tiếp]
-\begin{itemize}
-  \item $M$ tăng tuyến tính theo $n_{\text{ctx}}$; với lô $B$ chuỗi thì nhân thêm $B$. Bộ nhớ của
-        trọng số thì không đổi theo $n_{\text{ctx}}$.
-  \item $M$ không phụ thuộc số bit của trọng số: lượng tử hóa trọng số xuống INT8 hay INT4 không làm
-        cache nhỏ đi, vì $k$, $v$ là kích hoạt và vẫn được lưu ở kiểu số của kích hoạt. Trọng số
-        càng nén thì cache càng chiếm tỉ trọng lớn (bài C1).
-  \item Công thức chỉ đếm dữ liệu của cache. Bộ nhớ đỉnh khi chạy còn gồm phần tạm thời của lượt
-        truyền thẳng, và phần dôi ra của bộ cấp phát khi cache được nối dài từng bước.
-\end{itemize}
-\end{remark}
-
 \paragraph{So sánh MHA, GQA và MQA.}
+(MHA:~\cite{vaswani2017attention}; MQA:~\cite{shazeer2019fast}; GQA:~\cite{ainslie2023gqa}.)
 Ba kiểu chỉ khác nhau ở số đầu khóa/giá trị $n_{\text{kv}}$; số đầu truy vấn vẫn là
 $n_{\text{head}}$.
 \begin{itemize}
@@ -89,68 +78,10 @@ GQA cũng làm hai ma trận chiếu $W_K$, $W_V$ nhỏ đi cùng tỉ lệ. Nó
 $d_{\text{head}}$ chiều. Cái được là bộ nhớ và lượng dữ liệu phải đọc mỗi bước; cái mất là các đầu
 trong một nhóm không còn khóa và giá trị riêng, nên chất lượng có thể giảm.
 
-Ví dụ với mô hình của bài C1 ($32$ lớp, $d_{\text{model}} = 4096$, $n_{\text{ctx}} = 4096$, FP16,
-$n_{\text{head}} = 32$, $d_{\text{head}} = 128$): MHA cần
-$2 \cdot 32 \cdot 4096 \cdot 4096 \cdot 2 = 2^{31}$ byte $= 2$ GiB; GQA với $n_{\text{kv}} = 8$ cần
-$2^{29}$ byte $= 512$ MiB.
+\emph{Hệ quả.} $M$ tăng tuyến tính theo $n_{\text{ctx}}$ và không phụ thuộc số bit của trọng số ($k$,
+$v$ là kích hoạt). Với lớp cửa sổ trượt, lớp hồi quy hoặc lớp dùng chung khóa, giá trị, phải áp dụng
+công thức cho từng lớp rồi cộng lại; cả ba mô hình của nhóm đều thuộc trường hợp này, và cache tính từ
+cấu hình nhỏ hơn khoảng $11{,}5$ lần ở Qwen3.5 và $37$ lần ở Gemma 4 so với áp thẳng công thức của đề
+bài. Bảng theo từng mô hình, ví dụ số và phần đối chiếu với số đo (chỉ Qwen3.5-4B đã được đo) nằm ở Phụ
+lục (phần bổ sung cho B5).
 
-\begin{remark}[Khi nào công thức không áp dụng nguyên dạng]\label{rem:B5limits}
-Định lý~\ref{thm:B5} giả thiết mọi lớp là attention nhìn toàn bộ ngữ cảnh. Phần ``cần'' của chứng
-minh dựa vào việc mọi vị trí cũ đều có trọng số dương. Ba kiểu lớp sau phá giả thiết đó:
-\begin{itemize}
-  \item \emph{Attention cửa sổ trượt} chỉ nhìn $W$ vị trí gần nhất, nên cache của lớp đó chỉ giữ
-        $\min\{n_{\text{ctx}}, W - 1\}$ vị trí.
-  \item \emph{Lớp hồi quy} (như Gated DeltaNet) không giữ khóa và giá trị theo từng token mà giữ một
-        trạng thái tóm tắt có kích thước cố định, không tăng theo $n_{\text{ctx}}$.
-  \item \emph{Dùng chung khóa, giá trị giữa các lớp}: lớp dùng lại cache của lớp khác thì không lưu
-        thêm gì.
-\end{itemize}
-Khi đó phải áp dụng công thức cho từng lớp rồi cộng lại.
-\end{remark}
-
-\paragraph{Ba mô hình của nhóm.}
-Cả ba đều thuộc Nhận xét~\ref{rem:B5limits}:
-\begin{itemize}
-  \item Qwen3.5: cứ bốn lớp thì ba lớp là Gated DeltaNet và một lớp là attention toàn cục dùng GQA.
-        Mỗi lớp Gated DeltaNet giữ một trạng thái hồi quy cỡ
-        $H_v \times d_k \times d_v$ và một bộ đệm tích chập cỡ $(2 H_k d_k + H_v d_v) \times K$, với
-        $H_k, H_v$ là số đầu khóa và giá trị của lớp, $d_k, d_v$ là số chiều mỗi đầu, $K$ là độ dài
-        nhân tích chập.
-  \item Gemma 4 E2B: $n_{\text{kv}} = 1$ (MQA); $28$ lớp cửa sổ trượt ($W = 512$,
-        $d_{\text{head}} = 256$) và $7$ lớp toàn cục ($d_{\text{head}} = 512$); $20$ lớp cuối không
-        lưu cache riêng (tham số \texttt{num\_kv\_shared\_layers} $= 20$; theo tên gọi, chúng dùng
-        lại khóa và giá trị của lớp trước), nên chỉ $15$ lớp đầu có cache riêng ($12$ lớp cửa sổ
-        trượt và $3$ lớp toàn cục).
-\end{itemize}
-Các quy tắc trên rút ra từ cấu trúc cache của transformers 5.24.1 trên mô hình thu nhỏ
-(\texttt{tests/test\_kvcache.py}), và được cài trong \texttt{predict\_cache\_bytes}.
-Bảng~\ref{tab:B5} tính cho $n_{\text{ctx}} = 4096$, $b = 2$. Cột cuối là kích thước nếu mọi lớp là
-MHA nhìn toàn bộ ngữ cảnh với $d_{\text{head}} = 256$, tức áp thẳng công thức của đề bài.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{lrrrrr}
-\toprule
-Mô hình & Lớp có K, V & K, V (MiB) & Trạng thái (MiB) & Tổng (MiB) & Nếu toàn MHA (MiB) \\
-\midrule
-Qwen3.5-0.8B & $6$ / $24$   & $48{,}0$  & $9{,}8$  & $57{,}8$  & $768$  \\
-Qwen3.5-4B   & $8$ / $32$   & $128{,}0$ & $25{,}5$ & $153{,}5$ & $2048$ \\
-Gemma 4 E2B  & $15$ / $35$  & $30{,}0$  & $0$      & $30{,}0$  & $1120$ \\
-\bottomrule
-\end{tabular}
-\caption{Kích thước cache \emph{tính từ cấu hình} ở $n_{\text{ctx}} = 4096$, phần tử $16$ bit.
-Số đo trên Colab bằng \texttt{measure\_cache\_bytes}: \textbf{[CHỜ ĐO]}.}
-\label{tab:B5}
-\end{table}
-
-Mỗi token thêm vào làm cache tăng $12\,288$ byte (Qwen3.5-0.8B), $32\,768$ byte (Qwen3.5-4B) và
-$6\,144$ byte (Gemma 4 E2B, khi các lớp cửa sổ trượt đã đầy). So với áp thẳng công thức của đề bài,
-cache thật nhỏ hơn khoảng $13$ lần ở Qwen3.5 và $37$ lần ở Gemma 4.
-
-\begin{remark}[Đối chiếu với cài đặt]
-Bộ kiểm thử dựng mô hình thu nhỏ, chạy một lượt có cache rồi cộng số byte của mọi tensor trong
-cache. Với GPT-2 (toàn MHA) số đo bằng đúng công thức của Định lý~\ref{thm:B5}. Với Qwen3.5 thu nhỏ,
-mỗi token thêm đúng lượng của công thức tính trên riêng các lớp attention, phần còn lại không đổi
-theo số token; đổi $n_{\text{kv}}$ từ $4$ xuống $2$ rồi $1$ làm phần tăng giảm đúng $2$ và $4$ lần.
-Với Gemma 4 thu nhỏ, số đo khớp dự đoán cả khi có lớp dùng chung khóa, giá trị.
-\end{remark}

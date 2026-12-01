@@ -1,0 +1,33 @@
+
+\subsection{Bổ sung cho C2: vì sao sai số giảm, cái giá của việc tách, tách hay cắt}
+\label{sec:C2-pl}
+
+\begin{remark}[Vì sao giảm nhiều như vậy]
+Theo Định lý~\ref{thm:B4mse}, MSE tỉ lệ với $\Delta^2$, và $\Delta$ do phần tử lớn nhất của nhóm
+quyết định. Một phần tử ngoại lai làm $\Delta$ của cả nhóm tăng $4{,}8$ lần, tức làm mức sai số dự
+đoán $\Delta^2/12$ tăng $4{,}8^2 \approx 23$ lần (từ $0{,}000425$ lên $0{,}009796$), dù chính nó được
+biểu diễn chính xác. Tỉ số đo được ở đây là $36{,}1$, khác $23$ vì chỉ có bốn phần tử: sai số của
+từng phần tử phụ thuộc nó rơi vào đâu giữa hai mức, chưa đủ nhiều để lấy trung bình.
+\end{remark}
+
+\begin{remark}[Cái giá của việc tách]
+Phải lưu thêm giá trị ngoại lai và vị trí của nó. Tính như ở A3 (tham số nhóm và giá trị giữ nguyên
+đều $16$ bit):
+\begin{itemize}
+  \item với vectơ $4$ phần tử của bài: $4 \cdot 4 + 16 = 32$ bit trước khi tách, và
+        $3 \cdot 4 + 16 + 16 + 2 = 46$ bit sau khi tách ($2$ bit cho vị trí);
+  \item với một nhóm $64$ trọng số có một phần tử ngoại lai: $64 \cdot 4 + 16 = 272$ bit
+        ($4{,}25$ bit mỗi trọng số) trước, và $63 \cdot 4 + 16 + 16 + 6 = 290$ bit
+        ($4{,}53$ bit mỗi trọng số) sau.
+\end{itemize}
+Ở vectơ quá ngắn thì phần lưu thêm lấn át; ở nhóm có kích thước thực tế thì chỉ tốn thêm khoảng
+$7\%$ dung lượng.
+\end{remark}
+
+\begin{remark}[Tách chứ không cắt]
+Cách khác để thu nhỏ $\Delta$ là cắt: vẫn dùng $\Delta' = 1/14$ cho cả bốn phần tử và ép $2{,}4$ về
+mức lớn nhất $0{,}5$. Khi đó $e_4 = 1{,}9$ và $\mathrm{MSE} = 0{,}9028$, tệ hơn $90$ lần so với không
+làm gì. Cắt chỉ có lợi khi phần tử bị cắt không quan trọng; với trọng số lớn thì thường ngược lại.
+Cũng cần phân biệt với ngoại lai trong \emph{kích hoạt} (Nhận xét~\ref{rem:outlier}): ở đó $\Delta$
+không đổi, cái tăng là $\|x\|$ trong cận sai số đầu ra.
+\end{remark}

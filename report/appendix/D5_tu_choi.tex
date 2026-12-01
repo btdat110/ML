@@ -1,0 +1,115 @@
+
+\subsection{Bổ sung cho D5: nhóm câu, ngưỡng riêng từng môn, độ nhạy}
+\label{sec:D5-pl}
+
+\paragraph{Thiết lập (bổ sung).}
+\begin{itemize}
+  \item \textbf{Dữ liệu và tập dự đoán} lấy nguyên từ D3: ba mô hình ở FP16, $5\,713$ câu, xác suất khử thiên
+        lệch $\bar p$, hàm điểm LAC, $5$ cách chia hiệu chuẩn/kiểm tra. Mức chính $\alpha = 0{,}1$ được chốt
+        trước khi tính. Không có siêu tham số nào được dò theo kết quả; lựa chọn duy nhất đưa ra sau khi xem số
+        liệu là hiệu chuẩn theo môn, nêu ở cuối mục.
+  \item \textbf{Thước đo độ bất định} của một câu là kích thước tập dự đoán $|C(x)|$: tập càng nhiều phương án
+        thì mô hình càng không phân biệt được chúng. Entropy của $\bar p$ được dùng để đối chiếu.
+  \item \textbf{Nhóm câu}: theo môn; theo mức độ CB/PH (nhãn theo vị trí câu, Mục~\ref{sec:D1}); theo dạng
+        phương án (bốn phương án đều là một chữ số, đều là số khác, hoặc không phải số).
+\end{itemize}
+
+\paragraph{Nhóm nào bất định cao (bổ sung).}
+\begin{itemize}
+  \item \textbf{Theo môn}: Toán, Hóa học và Vật lí là ba môn có tập lớn nhất ở cả ba mô hình; Giáo dục công
+        dân có tập nhỏ nhất.
+  \item \textbf{Theo dạng câu}: câu mức PH bất định hơn câu mức CB, và câu có phương án là con số bất định hơn
+        hẳn câu có phương án là chữ. Với Qwen3.5-0.8B, không câu nào có bốn phương án là một chữ số nhận
+        được tập một phương án.
+  \item \textbf{Ô bất định nhất} khi chia theo môn $\times$ mức độ là Vật lí PH và Hóa học PH, ở cả ba mô
+        hình. Với Gemma 4 E2B, $96{,}2\%$ số câu Vật lí PH nhận tập đủ bốn phương án, và độ chính xác ở ô đó
+        là $0{,}271$, sát mức đoán mò.
+  \item \textbf{Bất định đi cùng độ khó.} Giữa $8$ môn, tương quan hạng Spearman của kích thước tập với độ
+        chính xác là $-0{,}86$ / $-0{,}98$ / $-0{,}95$ (thứ tự ba mô hình), với entropy là $+0{,}95$ /
+        $+1{,}00$ / $+0{,}98$: mô hình ``biết là mình không biết''.
+  \item \textbf{Ngoại lệ đáng lo} là Lịch sử và Địa lí: tập nhỏ (Qwen3.5-4B: $1{,}42$ và $1{,}39$ phương án)
+        nhưng bị phủ thiếu (Bảng~\ref{tab:D3-cp-mon}). Ở đó mô hình tự tin mà sai.
+\end{itemize}
+
+\paragraph{Quy tắc từ chối (bổ sung).}
+\begin{itemize}
+  \item \textbf{Bảo đảm được thỏa, với khoảng cách lớn.} Với $\alpha = 0{,}1$, tỉ lệ trả lời sai trên tổng số
+        câu là $0{,}018$ / $0{,}030$ / $0{,}047$. Trên lưới $\alpha$ từ $0{,}01$ đến $0{,}3$, cả $21$ tổ hợp
+        (mô hình, $\alpha$) đều dưới $\alpha$.
+  \item \textbf{Đánh đổi.} Với $\alpha = 0{,}1$, độ chính xác trong các câu được trả lời là $0{,}889$ /
+        $0{,}945$ / $0{,}876$, so với $0{,}500$ / $0{,}722$ / $0{,}597$ khi trả lời mọi câu của cùng phần kiểm tra.
+        Giá phải trả là
+        số câu bị bỏ: mô hình yếu nhất chỉ còn trả lời $16{,}1\%$ số câu. Với Qwen3.5-4B, khi $\alpha$ đi từ
+        $0{,}01$ lên $0{,}3$ thì tỉ lệ trả lời tăng từ $33{,}0\%$ lên $79{,}3\%$, còn độ chính xác khi trả
+        lời giảm từ $0{,}987$ xuống $0{,}816$.
+  \item \textbf{Quy tắc không ``thông minh hơn'' việc xếp hạng theo độ tự tin}: ở cùng số câu trả lời, mốc
+        ngang hoặc nhỉnh hơn quy tắc (cột ``Mốc''). Cái quy tắc có thêm là một ngưỡng được chọn có nguyên
+        tắc và bảo đảm ở trên.
+  \item \textbf{Trả lời cả khi tập có hai phương án thì mất bảo đảm}: với $\alpha = 0{,}1$ tỉ lệ trả lời lên
+        $41{,}9\%$ / $81{,}0\%$ / $60{,}4\%$, nhưng tỉ lệ trả lời sai trên tổng số câu là $0{,}128$ /
+        $0{,}154$ / $0{,}149$, vượt $\alpha$.
+  \item \textbf{Ngưỡng $c$ phụ thuộc mô hình.} Gemma 4 E2B dồn xác suất rất mạnh: để phủ được $90\%$ đáp án
+        đúng, tập của nó phải nhận mọi phương án có xác suất từ $0{,}013$ trở lên. Conformal tự bù mức quá
+        tự tin đó, nên không dùng chung một ngưỡng xác suất cho các mô hình được.
+\end{itemize}
+
+\paragraph{Ngưỡng chung so với ngưỡng riêng từng môn.}
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Độ phủ (mục tiêu $0{,}90$)} & \multicolumn{3}{c}{Trả lời sai / số câu của nhóm} \\
+Nhóm & Ngưỡng & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+Lịch sử & chung & $0{,}839^{\ast}$ & $0{,}872$ & $0{,}832^{\ast}$ & $0{,}033$ & $0{,}080$ & $0{,}095$ \\
+Lịch sử & riêng & $0{,}908$ & $0{,}895$ & $0{,}911$ & $0{,}014$ & $0{,}058$ & $0{,}047$ \\
+Địa lí & chung & $0{,}811^{\ast}$ & $0{,}871$ & $0{,}810^{\ast}$ & $0{,}059$ & $0{,}072$ & $0{,}128$ \\
+Địa lí & riêng & $0{,}903$ & $0{,}914$ & $0{,}894$ & $0{,}015$ & $0{,}042$ & $0{,}057$ \\
+\midrule
+Cả bộ & chung & $0{,}900$ & $0{,}903$ & $0{,}900$ & $0{,}018$ & $0{,}030$ & $0{,}047$ \\
+Cả bộ & riêng & $0{,}902$ & $0{,}902$ & $0{,}903$ & $0{,}015$ & $0{,}032$ & $0{,}041$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D5: ngưỡng chung so với ngưỡng riêng từng môn, $\alpha = 0{,}1$, LAC, trung bình qua $5$ lần chia.
+$^{\ast}$Thấp hơn mục tiêu quá hai sai số chuẩn của một lần chia (dấu hiệu để xem xét, không phải kiểm định).}
+\label{tab:D5-mon}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Với ngưỡng chung, mức $\alpha$ không giữ được ở môn bị phủ thiếu.} Gemma 4 E2B trả lời sai
+        $12{,}8\%$ số câu Địa lí, cao hơn $\alpha$ (dù chưa quá hai sai số chuẩn), và $9{,}5\%$ số câu Lịch
+        sử. Độ chính xác khi trả lời ở Địa lí chỉ là $0{,}694$ / $0{,}893$ / $0{,}762$.
+  \item \textbf{Ngưỡng riêng sửa được điều đó.} Số ô (mô hình, môn) bị phủ thiếu rõ giảm từ $4$ xuống $0$
+        trên $24$ ô, và tỉ lệ trả lời sai lớn nhất trong $24$ ô còn $7{,}0\%$. Trên cả bộ, các con số gần như
+        không đổi.
+  \item \textbf{Giá phải trả.} Ở môn bị siết, hệ thống trả lời ít đi: tỉ lệ trả lời ở Địa lí giảm từ
+        $19{,}5\%$ / $66{,}5\%$ / $54{,}2\%$ xuống $9{,}3\%$ / $58{,}9\%$ / $40{,}7\%$. Ở môn vốn được phủ
+        thừa, ngưỡng nới ra và sai tăng: với Qwen3.5-4B ở Tiếng Anh, tỉ lệ trả lời sai tăng từ $1{,}4\%$ lên
+        $5{,}4\%$. Mỗi ngưỡng cũng được ước lượng từ ít câu hơn, từ $195$ đến $620$ câu thay vì $2\,856$.
+\end{itemize}
+
+\paragraph{Quy tắc đề xuất (bổ sung).}
+\begin{itemize}
+  \item \textbf{Điều kiện dùng.} Quy tắc cần biết môn của câu hỏi. Khi không có nhãn môn thì lùi về ngưỡng
+        chung, và chỉ được hứa mức $\alpha$ trên cả bộ đề. Không nới sang tập hai phương án.
+  \item \textbf{Lựa chọn này được đưa ra sau khi xem số liệu}: D3 cho thấy hai môn bị phủ thiếu rồi nhóm mới
+        chọn hiệu chuẩn theo môn. Bảo đảm theo tầng là kết quả lý thuyết nên không phụ thuộc lựa chọn đó,
+        nhưng các con số ở Bảng~\ref{tab:D5-mon} được đo trên chính dữ liệu đã dẫn tới lựa chọn.
+\end{itemize}
+
+\paragraph{Độ nhạy và giới hạn.}
+\begin{itemize}
+  \item \textbf{Độ nhạy.} Bỏ $100$ câu thử thì tỉ lệ trả lời đổi không quá $0{,}005$ và tỉ lệ trả lời sai
+        đổi không quá $0{,}004$. Không lọc lượt khối xác suất thấp thì cả hai không đổi tới chữ số thứ tư.
+  \item \textbf{Giả thiết hoán đổi được.} Câu hiệu chuẩn và câu kiểm tra cùng rút từ đề 2017--2023. Với đề của
+        năm khác, như tập đề 2025--2026 ở D2, bảo đảm không tự động còn đúng; điều này chưa được đo.
+  \item \textbf{Năm nửa kiểm tra chồng lấn nhau}, nên độ lệch chuẩn qua các lần chia không phải sai số chuẩn
+        của trung bình, và dấu $^{\ast}$ chỉ là dấu hiệu.
+  \item \textbf{``Dạng câu''} chỉ gồm các đặc trưng có trong dữ liệu; nhãn mức độ suy từ vị trí câu, và nhãn
+        PH của Địa lí kém tin cậy (D1).
+  \item \textbf{Phạm vi.} Quy tắc được đo trên FP16 và trên cách chấm đọc chữ cái đáp án. Nó chưa được đo cho
+        INT4, INT8 (D4), và không nói gì về chất lượng lời giải mà mô hình sinh ra.
+\end{itemize}

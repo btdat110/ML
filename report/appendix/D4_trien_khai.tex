@@ -1,0 +1,113 @@
+
+\subsection{Bổ sung cho D4: cách đo, câu đổi dự đoán, cách chia lượt gọi}
+\label{sec:D4-pl}
+
+\paragraph{Thiết lập (bổ sung).}
+\begin{itemize}
+  \item \textbf{Ba chế độ.} FP16 là bản gốc. INT8 và INT4 là hai chế độ của thư viện bitsandbytes: INT8
+        theo thuật toán LLM.int8 (ngưỡng cột ngoại lai $6{,}0$), INT4 theo kiểu NF4, tính ở FP16. Thư viện
+        lượng tử hóa $346$ ma trận trọng số của các lớp tuyến tính và giữ $377$ tensor tham số còn lại ở
+        FP16. Phần tự cài ở A3 không dùng được cho phép đo này: nó lượng tử hóa mô phỏng, trọng số vẫn lưu
+        ở dạng số thực nên không giảm bộ nhớ.
+  \item \textbf{Độ chính xác và ECE.} Chấm lại đúng $5\,713$ câu với $4$ phép dịch vòng như ở D3, cùng tiền
+        tố trả lời, cùng quy tắc khối xác suất (không lượt nào của ba chế độ dưới ngưỡng). ECE tính với
+        $10$ khoảng đều, độ tự tin là $\max_y \bar p(y \mid x)$. Ba chế độ dùng chung bộ câu nên được so
+        ghép cặp bằng McNemar (Định lý~\ref{thm:B6}), hiệu chỉnh Bonferroni cho ba cặp.
+  \item \textbf{Độ trễ và bộ nhớ.} Ba chế độ được đo trong cùng một phiên, trên cùng các prompt, có lượt
+        làm nóng và có đồng bộ GPU trước mỗi lần bấm giờ; kết quả là trung bình $\pm$ độ lệch chuẩn qua
+        $5$ lượt. Một lượt chấm đo trên $100$ câu (trung bình $152{,}8$ token mỗi prompt); giải mã đo trên
+        $4$ câu, mỗi câu sinh đúng $96$ token. FP16 được đo lại ở cuối phiên để biết máy trôi bao nhiêu.
+        Log-xác suất của mô hình đang được bấm giờ trùng bản ghi của lượt chấm ở cả $100$ câu.
+\end{itemize}
+
+\paragraph{Độ chính xác và hiệu chuẩn (bổ sung).}
+\begin{itemize}
+  \item \textbf{INT8 giữ được độ chính xác, INT4 mất khoảng một điểm.} So ghép cặp (hiệu, khoảng tin cậy ở
+        mức $1 - 0{,}05/3$, $p$ đã nhân ba):
+        FP16 $-$ INT4 $= +0{,}0117$ $[+0{,}0035;\ +0{,}0199]$, $p = 0{,}0022$;
+        FP16 $-$ INT8 $= +0{,}0028$ $[-0{,}0029;\ +0{,}0085]$, $p = 0{,}82$;
+        INT4 $-$ INT8 $= -0{,}0089$ $[-0{,}0176;\ -0{,}0003]$, $p = 0{,}046$.
+        Mức mất của INT4 có ý nghĩa thống kê nhưng nhỏ: chưa bằng một phần mười khoảng cách giữa Qwen3.5-4B
+        và Gemma 4 E2B ở D3 ($0{,}1245$).
+  \item \textbf{Hiệu độ chính xác che mất phần lớn thay đổi.} INT4 đổi phương án ở $562$ câu: $226$ câu đúng
+        thành sai, $159$ câu sai thành đúng, $177$ câu sai thành sai khác; hiệu ròng chỉ là $-67$ câu. INT8
+        đổi $290$ câu ($102$, $86$, $102$), hiệu ròng $-16$.
+  \item \textbf{Câu bị đổi là câu vốn gần hòa.} $82{,}4\%$ số câu bị đổi của INT4 và $93{,}1\%$ của INT8 có
+        độ tự tin FP16 không quá $0{,}5$. Trong $1\,159$ câu FP16 tự tin không quá $0{,}4$, INT4 đổi
+        $30{,}1\%$ và INT8 đổi $17{,}6\%$; trong $2\,134$ câu FP16 tự tin trên $0{,}9$, INT4 đổi $3$ câu và
+        INT8 không đổi câu nào. Đây là điều B4 gợi ý: lượng tử hóa cộng một nhiễu nhỏ vào đầu ra của từng
+        lớp (Định lý~\ref{thm:B4bound}), và nhiễu nhỏ trên logit chỉ lật được thứ tự khi hai phương án dẫn
+        đầu sát nhau.
+  \item \textbf{Hiệu chuẩn đổi theo hai hướng.} Cả ba chế độ đều thiếu tự tin và có ECE dưới $0{,}04$. So
+        với FP16, ECE của INT4 thấp hơn $0{,}0133$ (khoảng bootstrap ghép cặp $95\%$:
+        $[-0{,}0197;\ -0{,}0047]$), của INT8 cao hơn $0{,}0098$ ($[+0{,}0029;\ +0{,}0148]$). ECE thấp hơn
+        của INT4 không có nghĩa là mô hình tốt lên: độ chính xác tụt trong khi độ tự tin trung bình nhích
+        từ $0{,}699$ lên $0{,}704$, nên phần thiếu tự tin sẵn có của FP16 được bù lại.
+(Phương pháp bootstrap:~\cite{efron1979bootstrap}.)
+\end{itemize}
+
+\paragraph{Độ trễ và bộ nhớ (bổ sung).}
+\begin{itemize}
+  \item \textbf{bitsandbytes đổi tốc độ lấy bộ nhớ.} Bộ nhớ sau khi tải còn $0{,}390$ (INT4) và $0{,}573$
+        (INT8) lần FP16, nhưng giải mã chậm đi $1{,}30$ và $3{,}41$ lần, một lượt chấm chậm đi $1{,}34$ và
+        $2{,}10$ lần. Cách giải thích thông thường: mỗi lượt truyền thẳng phải làm thêm việc (đưa trọng số
+        $4$ bit về FP16; lượng tử hóa kích hoạt ở INT8) chứ không bớt việc; nhóm không đo riêng các khoản
+        này. Trên T4, INT4 hơn INT8 ở cả bộ nhớ lẫn tốc độ; INT8 chỉ hơn ở độ chính xác ($0{,}9$ điểm phần
+        trăm).
+  \item \textbf{Bộ nhớ không giảm đúng $2$ và $4$ lần} vì chỉ ma trận của lớp tuyến tính được lượng tử hóa
+        (Mục~\ref{sec:C1}). KV cache thì không đổi: số đo ở ba chế độ trùng nhau đến từng byte,
+        $32\,768\, n_{\text{ctx}} + 51\,904\,512$ byte, tức $59{,}2$ MiB ở $309$ token, vì cache chứa kích
+        hoạt chứ không chứa trọng số (Mục~\ref{sec:B5}). Đỉnh bộ nhớ khi sinh cao hơn mức sau khi tải từ
+        $644$ đến $789$ MiB.
+  \item \textbf{Nhiễu của phép đo.} Hai lần đo FP16 lệch nhau $+0{,}9\%$ (một lượt chấm), $-1{,}8\%$ (TTFT)
+        và $-2{,}3\%$ (giải mã). Các hiệu giữa ba chế độ đều từ $30\%$ trở lên, lớn hơn hẳn mức trôi này.
+\end{itemize}
+
+\paragraph{Speculative decoding (bổ sung).}
+\begin{itemize}
+  \item \textbf{Chỉ mô hình đích INT8 được tăng tốc.} Với đích FP16 và INT4, speculative decoding làm chậm
+        đi. Điều này đã thấy ngay trên validation, nơi không $\gamma$ nào có lợi (tốt nhất $0{,}730$ và
+        $0{,}847$), và tập kiểm tra xác nhận.
+  \item \textbf{Nguyên nhân nằm ở chi phí, không ở tỉ lệ chấp nhận.} $\hat a$ quanh $0{,}81$--$0{,}82$ và số
+        token mỗi vòng khớp Định lý~\ref{thm:B3}. Nhưng mô hình nháp không rẻ: một lượt gọi nó tốn $53$ ms,
+        bằng $0{,}83$ lần một token của đích FP16, dù theo tên gọi nó nhỏ hơn năm lần. Khi $c \ge \hat a$
+        thì không $\gamma$ nào có lợi (Mục~\ref{sec:B3}). Mô hình đích càng chậm thì $c$ càng nhỏ: $0{,}68$
+        với INT4, $0{,}24$ với INT8. Với INT4, $c < \hat a$ mà vẫn chậm đi, vì một lượt chấm nhiều token
+        của mô hình đích tốn gấp $1{,}46$ lần một bước giải mã thường, khoản mà công thức bỏ qua
+        (Mục~\ref{sec:C3}).
+  \item \textbf{Tăng tốc của INT8 là tăng tốc cho một mô hình đã bị làm chậm.} INT8 có speculative decoding
+        đạt $147{,}1$ ms/token, vẫn chậm hơn giải mã thường của FP16 ($64{,}5$) và của INT4 ($84{,}4$). Trên
+        T4, cấu hình nhanh nhất là FP16 giải mã thường.
+  \item \textbf{Bộ nhớ.} Giữ cả hai mô hình cần $10{,}04$ / $4{,}88$ / $6{,}44$ GiB (đích FP16 / INT4 /
+        INT8), trong đó mô hình nháp chiếm $1{,}6$ GiB.
+\end{itemize}
+
+\paragraph{Tính đúng ở nhiệt độ $0$ và cách chia lượt gọi (bổ sung).}
+Ở nhiệt độ $0$, speculative decoding phải cho đúng dãy token của giải mã thường (Định lý~\ref{thm:B2} với
+phân phối dồn vào một token). Điều đó đúng với đích FP16: $6$ trên $6$ câu, $960$ token. Với INT4 có một câu
+lệch sau $14$ token đầu, tại một thế hòa: hai token dẫn đầu có logit bằng nhau. Với INT8 cả $6$ câu đều lệch,
+sớm nhất sau $9$ token đầu, và lệch giống hệt nhau ở cả $5$ lượt đo, nên không phải do ngẫu nhiên.
+
+Phép kiểm bổ sung đưa lại đúng $960$ token của giải mã thường vào mô hình đích theo hai cách chia lượt gọi,
+mỗi lượt một token và mỗi lượt bốn token (như lượt chấm với $\gamma = 3$), rồi so logit ở từng vị trí.
+\begin{itemize}
+  \item \textbf{FP16 và INT4 không phụ thuộc cách chia}: $0$ trên $960$ vị trí đổi token; khoảng cách giữa
+        hai logit dẫn đầu xê dịch nhiều nhất $0{,}05$ và $0{,}06$, cỡ sai số làm tròn.
+  \item \textbf{INT8 phụ thuộc cách chia}: $14$ trên $960$ vị trí đổi token; mức xê dịch có trung vị
+        $0{,}219$ và lớn nhất $3{,}45$.
+\end{itemize}
+Hệ quả: với INT8 của bitsandbytes, phân phối của mô hình đích không còn là hàm của riêng tiền tố, nên phép
+so dãy token không kiểm được Định lý~\ref{thm:B2}; hai dãy là đầu ra của cùng bộ trọng số dưới hai cách chia
+lượt gọi. Độ chính xác và ECE của INT8 ở Bảng~\ref{tab:D4-acc} đúng cho cách chấm đã dùng (mỗi câu một lượt
+gọi); gom lô khác đi thì con số có thể đổi nhẹ, điều này chưa được đo.
+
+\paragraph{Giới hạn (bổ sung).}
+\begin{itemize}
+  \item \textbf{Phạm vi của số đo.} Một GPU T4, mỗi phép đo một phiên Colab, lô một chuỗi; độ lệch chuẩn chỉ
+        là dao động giữa các lượt trong phiên. Kết luận về tốc độ là của bitsandbytes bản 0.50.2 trên T4,
+        không phải của lượng tử hóa nói chung. Speculative decoding chỉ được đo trên $6$ câu, ở nhiệt độ
+        $0$; tỉ lệ chấp nhận theo môn dao động từ $0{,}75$ đến $0{,}89$, nên bộ câu khác có thể cho con số
+        khác.
+  \item \textbf{Chưa làm.} Tập dự đoán conformal (D3) và quy tắc từ chối (D5) mới tính trên FP16; ảnh hưởng
+        của lượng tử hóa lên chúng chưa được đo.
+\end{itemize}

@@ -135,11 +135,17 @@ def assign_levels_by_position(records: list, cuts=DEFAULT_LEVEL_CUTS) -> dict:
     return counts
 
 
-def build(raw_dir, out_dir, level_cuts=DEFAULT_LEVEL_CUTS, near_threshold: float = 0.85) -> dict:
-    """Chạy toàn bộ quy trình và ghi tệp. Trả về bản thống kê.
-    `level_cuts=None` thì không ước lượng mức độ theo vị trí."""
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+def prepare(raw_dir, level_cuts=DEFAULT_LEVEL_CUTS, near_threshold: float = 0.85) -> dict:
+    """Chạy quy trình tới ngay trước bước ghi tệp, KHÔNG ghi gì xuống đĩa.
+
+    Trả về dict:
+      records      mọi bản ghi chuyển được về lược đồ chung (trước khi kiểm tra hợp lệ)
+      kept         bản ghi hợp lệ còn lại sau khi bỏ bản trùng nguồn gốc, đã đánh dấu trùng nội dung,
+                   gần giống và mức độ theo vị trí; xếp theo id
+      rejects      các dòng bị loại kèm lý do
+      files        các tệp thô đã đọc
+      cross_check, n_exact, n_near, n_levels   số liệu của từng bước, để ghi vào stats.json
+    Dùng chung cho `build` (ghi cả bộ) và src/data/after_cutoff.py (chỉ ghi phần câu mới)."""
     records, rejects, files = load_raw(raw_dir)
 
     valid = []
@@ -159,6 +165,24 @@ def build(raw_dir, out_dir, level_cuts=DEFAULT_LEVEL_CUTS, near_threshold: float
     n_levels = assign_levels_by_position(kept, level_cuts) if level_cuts else {}
 
     kept.sort(key=lambda r: r["id"])
+    return {"records": records, "kept": kept, "rejects": rejects, "files": files, "cross_check": cross_check,
+            "n_exact": n_exact, "n_near": n_near, "n_levels": n_levels}
+
+
+def build(raw_dir, out_dir, level_cuts=DEFAULT_LEVEL_CUTS, near_threshold: float = 0.85) -> dict:
+    """Chạy toàn bộ quy trình và ghi tệp. Trả về bản thống kê.
+    `level_cuts=None` thì không ước lượng mức độ theo vị trí.
+
+    LƯU Ý: lệnh này GHI ĐÈ eval_main.jsonl trong `out_dir`. Mọi kết quả D2–D5 gắn với tệp eval_main.jsonl
+    đã dùng khi chấm (5 713 câu); thêm đề mới rồi dựng lại vào cùng thư mục sẽ làm đổi thứ tự xáo cố định
+    (`fixed_order`), tức đổi tập thử và mọi phép "N câu đầu". Câu công bố sau mốc dữ liệu được dựng thành
+    tệp riêng bằng src/data/after_cutoff.py."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    p = prepare(raw_dir, level_cuts, near_threshold)
+    records, kept, rejects, files = p["records"], p["kept"], p["rejects"], p["files"]
+    cross_check, n_exact, n_near, n_levels = p["cross_check"], p["n_exact"], p["n_near"], p["n_levels"]
+
     main = [to_mcq_dict(r) for r in kept if eligible_for_main_eval(r)]
     _write_jsonl(out_dir / "questions.jsonl", kept)
     _write_jsonl(out_dir / "eval_main.jsonl", main)

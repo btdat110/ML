@@ -1,0 +1,43 @@
+
+\subsection{Bổ sung cho C3: lợi ích giảm dần, điều kiện có lợi, so với số đo của nhóm}
+\label{sec:C3-pl}
+
+\begin{remark}[Lợi ích giảm dần, chi phí tăng đều]
+Số token mỗi lượt bị chặn bởi $1/(1-a) = 5$: tăng $\gamma$ từ $2$ lên $4$ thêm $0{,}92$ token, từ
+$4$ lên $8$ (thêm bốn lần gọi mô hình nháp) chỉ thêm $0{,}97$ token. Trong khi đó chi phí
+$\gamma c + 1$ tăng đều theo $\gamma$. Vì vậy $S$ đạt cực đại ở một $\gamma$ hữu hạn: với
+$a = 0{,}8$, $c = 0{,}05$ đó là $\gamma = 8$ ($S = 3{,}092$, so với $3{,}082$ ở $\gamma = 7$ và
+$3{,}078$ ở $\gamma = 9$), và $S \to 0$ khi $\gamma \to \infty$.
+\end{remark}
+
+\begin{remark}[Mô hình nháp phải rẻ tới mức nào]
+$S > 1$ khi và chỉ khi $c < (\mathbb{E}[T] - 1)/\gamma$. Ngưỡng này là $0{,}7200$; $0{,}5904$;
+$0{,}4161$ với $\gamma = 2, 4, 8$: $\gamma$ càng lớn thì mô hình nháp càng phải rẻ. Với $c = 0{,}05$
+cả ba đều thỏa rất dư. Ngưỡng lỏng nhất là của $\gamma = 1$: $c < a = 0{,}8$; nếu $c \ge a$ thì không
+$\gamma$ nào có lợi (Mục~\ref{sec:B3}).
+\end{remark}
+
+\begin{remark}[So với số đo của nhóm]
+Trên T4 với mô hình nháp Qwen3.5-0.8B và mô hình đích Qwen3.5-4B (notebook 09), tỉ lệ chấp nhận đo
+được là $0{,}81$--$0{,}82$, gần với $a = 0{,}8$ của đề bài. Khác biệt nằm ở $c$: thay vì $0{,}05$,
+một lần gọi mô hình nháp tốn bằng $0{,}83$ lần một token của mô hình đích FP16, $0{,}68$ lần với đích
+INT4 và $0{,}24$ lần với đích INT8. Bảng dưới áp công thức của bài vào $\hat a$ và $c$ đo được
+($\gamma$ chọn trên tập validation; dấu $\pm$ là độ lệch chuẩn qua $5$ lượt đo).
+\begin{center}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Mô hình đích & $\gamma$ & $\hat a$ & $c$ đo được & $S$ theo công thức & $S$ đo được \\
+\midrule
+FP16 & $3$ & $0{,}824$ & $0{,}828$ & $0{,}878$ & $0{,}737 \pm 0{,}008$ \\
+INT4 & $2$ & $0{,}809$ & $0{,}681$ & $1{,}043$ & $0{,}865 \pm 0{,}010$ \\
+INT8 & $3$ & $0{,}820$ & $0{,}244$ & $1{,}758$ & $1{,}484 \pm 0{,}017$ \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+Với đích FP16, $c \ge \hat a$ nên theo nhận xét trên không $\gamma$ nào có lợi, đúng như số đo. Ở cả
+ba chế độ, $S$ đo được thấp hơn công thức $16$--$17\%$, vì lượt chấm của mô hình đích đắt hơn một
+bước giải mã thường (giả định thứ hai không đúng). Con số $2{,}2$--$3{,}1$ lần của bài C3 vì vậy là
+của một cặp mô hình có $c = 0{,}05$, không phải của cặp mô hình và phần cứng của nhóm.
+\end{remark}

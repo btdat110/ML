@@ -1,0 +1,137 @@
+
+\subsection{Bổ sung cho D1: nguồn, các bước lọc, mức độ và tập đề 2025--2026}
+\label{sec:D1-pl}
+
+\paragraph{Nguồn.}
+Bảng~\ref{tab:D1-nguon} liệt kê năm nhóm nguồn. Hai bộ đầu là dữ liệu nghiên cứu đã có người số hóa; ba
+nhóm sau do nhóm gõ lại từ tệp đề.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{p{3.15cm}p{4.25cm}p{2.2cm}p{3.6cm}r}
+\toprule
+Nguồn & Nội dung & Cách lấy & Đáp án & Số câu \\
+\midrule
+ViGEText\_17to23 & Đề của Bộ $2017$--$2023$, bảy môn (không có Tiếng Anh), chỉ câu không cần hình & tự động, qua API của nơi lưu trữ & theo nguồn & $4\,466$ \\
+VNHSGE & $74$ đề của Bộ $2019$--$2023$, tám môn & tự động, bằng \texttt{git} & theo nguồn & $1\,247$ \\
+Đề tham khảo THPT 2025 & $11$ đề, chỉ Phần I & gõ tay & bảng đáp án kèm đề, lấy qua bản đăng lại & $211$ \\
+Đề chính thức THPT 2025, 2026 & $22$ đề, chỉ Phần I & gõ tay & bảng đáp án của Bộ, khớp $488/488$ câu & $454$ \\
+Đề ĐGNL & ĐHQG-HCM 2025, 2026 (minh họa); ĐHQGHN 2025 (tham khảo) & gõ tay & chưa tìm được đáp án chính thức; nhóm xác định & $407$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D1: nguồn của bộ dữ liệu. ``Số câu'' là số câu vào đánh giá, sau các bước lọc. Hai dòng đầu là tập
+đánh giá chính ($5\,713$ câu); ba dòng sau là tập đề 2025--2026 ($1\,072$ câu).}
+\label{tab:D1-nguon}
+\end{table}
+
+Về điều khoản sử dụng và robots.txt: nhóm chỉ tải tự động hai bộ dữ liệu nghiên cứu, qua kênh mà nơi lưu
+trữ dành cho chương trình, có kiểm robots.txt trước mỗi yêu cầu; nhóm không cào trang web nào. Hai bộ này
+không kèm giấy phép cho phép phát hành lại, nên kho mã không chứa nội dung đề, và các tệp kết quả chỉ ghi
+mã câu cùng số liệu. Đề 2025--2026 do thành viên nhóm tải bằng trình duyệt. Chỉ ba đề ĐGNL lấy từ trang của
+đơn vị tổ chức; đề THPT lấy từ một trang của Chính phủ, từ báo điện tử và từ các trang đăng lại tệp đề của
+Bộ, tức không phải nguồn chính thức.
+
+\paragraph{Chuẩn hóa định dạng.}
+Mỗi câu là một dòng JSON gồm nội dung (đề bài, bốn phương án, đáp án, đoạn văn dùng chung nếu có), nhãn
+(môn, năm, mức độ) và nguồn gốc (kỳ thi, loại đề, mã đề, số câu, ngày công bố, nơi lấy). Mã câu được tạo
+từ nguồn gốc, ví dụ \texttt{thpt-2023-chinhthuc-toan-101-q007}, nên hai bản gõ của cùng một câu ở hai nguồn
+mang cùng một mã. Văn bản được đưa về Unicode dựng sẵn (NFC); công thức giữ dạng \LaTeX{} như nguồn. Dòng
+không có đúng bốn phương án khác nhau hoặc thiếu đáp án không bị sửa tay mà bị loại, kèm lý do.
+
+\paragraph{Từ dữ liệu thô đến tập đánh giá chính.}
+Bảng~\ref{tab:D1-loc} ghi số dòng còn lại sau từng bước.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lr}
+\toprule
+Bước & Số dòng \\
+\midrule
+Dòng đọc từ hai nguồn (ViGEText\_17to23: $4\,522$; VNHSGE: $3\,319$) & $7\,841$ \\
+\quad bỏ: câu tự luận Ngữ văn & $-30$ \\
+\quad bỏ: lỗi gõ ở nguồn (không tách được bốn phương án, hai phương án giống hệt, \dots) & $-109$ \\
+Bản ghi hợp lệ & $7\,702$ \\
+\quad bỏ: bản thứ hai của câu có ở cả hai nguồn, hai nguồn cùng đáp án & $-1\,394$ \\
+\quad bỏ: câu hai nguồn ghi khác đáp án ($32$ câu, loại cả hai bản) & $-64$ \\
+Câu phân biệt theo nguồn gốc & $6\,244$ \\
+\quad bỏ: câu cần hình & $-256$ \\
+\quad bỏ: câu Địa lí cần Atlat & $-121$ \\
+\quad bỏ: câu trùng nội dung với một câu khác & $-154$ \\
+Tập đánh giá chính & $5\,713$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D1: các bước lọc của bộ đề $2017$--$2023$. Có $166$ câu trùng nội dung; $12$ câu trong đó đã bị
+loại vì cần hình hoặc cần Atlat nên dòng ``trùng nội dung'' ghi $154$.}
+\label{tab:D1-loc}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Trùng nội dung}: các mã đề của một môn dùng chung câu hỏi và chỉ đảo thứ tự phương án. Hai
+        câu bị coi là trùng khi đề bài và \emph{tập} bốn phương án giống nhau sau khi bỏ dấu và hoa thường;
+        chỉ giữ một bản. Không làm bước này thì cỡ mẫu bị thổi phồng và cùng một
+        câu có thể rơi vào cả tập hiệu chuẩn lẫn tập kiểm tra của conformal.
+  \item \textbf{Gần giống}: $142$ câu của tập chính giống một câu khác trên $85\%$ (độ tương tự Jaccard của
+        các bộ bốn ký tự). Chúng chỉ được đánh dấu, không bị loại: hai mã đề Toán thường chỉ khác con số,
+        tức là hai câu khác nhau.
+  \item \textbf{Câu cần hình} tập trung ở Toán ($208$ trong $256$ câu), nên phần Toán thiếu các câu đồ thị
+        và hình học có hình.
+\end{itemize}
+
+\paragraph{Đối chiếu đáp án giữa hai nguồn.}
+Hai nguồn gõ lại độc lập, nên câu có ở cả hai nguồn là dịp kiểm đáp án. Đáp án được so theo \emph{nội dung}
+của phương án được chọn chứ không theo chữ cái, vì có nguồn xếp phương án khác thứ tự. Trong $1\,426$ câu
+chung, $32$ câu ($2{,}2\%$) bị hai nguồn ghi khác đáp án; không biết nguồn nào đúng nên cả hai bản bị loại.
+Trong tập chính, $1\,390$ câu ($24{,}3\%$) đã qua phép đối chiếu này; $4\,323$ câu còn lại ($75{,}7\%$) chỉ
+có ở một nguồn và \emph{chưa được kiểm đáp án}.
+
+\begin{remark}[Ước lượng tỉ lệ đáp án sai còn sót]
+Giả sử mỗi nguồn ghi sai đáp án của một câu với xác suất $e$, độc lập với nguồn kia. Hai nguồn lệch nhau
+với xác suất xấp xỉ $2e$ khi $e$ nhỏ. Từ $32/1\,426$ suy ra $e \approx 1{,}1\%$; khoảng Wilson $95\%$ của
+tỉ lệ lệch là $1{,}6\%$ đến $3{,}2\%$, ứng với $e$ từ $0{,}8\%$ đến $1{,}6\%$. Áp cho $4\,323$ câu chỉ có ở
+một nguồn thì có khoảng $50$ câu mang đáp án sai, cùng cỡ với nửa độ rộng khoảng tin cậy của độ chính xác ở
+D3. Nếu hai nguồn cùng chép một bảng đáp án sai thì $e$ thật lớn hơn con số này.
+\end{remark}
+
+\textbf{Mức độ.} Bộ GD\&ĐT không công bố mức độ của từng câu. Theo mô tả của báo chí và phân tích đề của
+giáo viên, đề giai đoạn này xếp câu từ dễ đến khó, và phần câu cơ bản chiếm từ $60\%$ đến $80\%$ tùy năm
+và môn. Vì tỉ lệ không cố định, nhóm chỉ gắn nhãn ở hai đầu. Với câu thứ $q$ của một đề $n$ câu:
+\[
+  \text{mức độ} =
+  \begin{cases}
+    \text{CB (cơ bản)} & \text{nếu } q/n \le 0{,}60,\\
+    \text{PH (phân hóa)} & \text{nếu } q/n > 0{,}75,\\
+    \text{để trống} & \text{trong các trường hợp còn lại.}
+  \end{cases}
+\]
+Nhãn này không gắn cho Tiếng Anh (đề xếp theo dạng bài) và cho đề từ 2025 cùng đề ĐGNL (không có căn cứ
+rằng câu xếp từ dễ đến khó). Kết quả: $3\,099$ câu CB, $1\,306$ câu PH, $1\,308$ câu để trống ($514$ câu
+Tiếng Anh và $794$ câu ở vùng giữa).
+
+\paragraph{Tập đề 2025--2026.}
+Nhóm gõ lại $36$ tệp đề: $11$ đề tham khảo THPT 2025, $11$ đề chính thức THPT 2025, $11$ đề chính thức
+THPT 2026 và ba đề ĐGNL; với đề THPT chỉ lấy Phần I, là phần trắc nghiệm bốn phương án. Trong $1\,191$ câu
+đã gõ, $23$ câu bị gác lại ($16$ câu ĐGNL chưa xác định được đáp án, $5$ câu có phương án là hình, $2$ câu
+lặp lại giữa hai đề ĐGNL), còn $1\,168$ bản ghi; loại tiếp $96$ câu cần hình, còn $1\,072$ câu. Phân bố
+theo đề ở Bảng~\ref{tab:D2c-du-lieu}. Các câu này có môn và năm nhưng \emph{không có nhãn mức độ}.
+
+Tập này được kiểm theo ba hướng. Đáp án của $22$ đề chính thức khớp bảng đáp án của Bộ ở cả $488/488$ câu.
+Lời đề của $626$ trong $665$ câu THPT đã được so từng câu với đề gốc đúng mã. Mỗi câu còn được một trợ lý
+AI, không thuộc ba mô hình được đánh giá, giải mà không cho xem đáp án; chỗ lệch được dùng để tìm lỗi gõ.
+Với đề ĐGNL, đáp án xuất phát từ bảng tham khảo không chính thức; nhóm chỉ đổi đáp án ở câu có lời giải
+khách quan, không đổi theo trợ lý ở câu đọc hiểu, để bộ đề không thiên về chính các mô hình ngôn ngữ.
+
+\paragraph{Các giới hạn khác.}
+\begin{itemize}
+  \item \textbf{Phạm vi}: không có đề 2024; không có Tiếng Anh trước 2019; câu cần hình và câu cần Atlat
+        bị loại, nên bộ đề không đại diện cho toàn bộ đề thi, nhất là ở Toán và Địa lí.
+  \item \textbf{Còn câu cần người xem lại}: $65$ câu của tập chính có nhắc tới hình hoặc bảng nhưng không
+        bị nguồn đánh dấu là cần hình; $142$ câu gần giống một câu khác vẫn nằm trong tập.
+  \item \textbf{Tập đề 2025--2026} nhỏ, mỗi ô (đề, môn) chỉ có $6$ đến $49$ câu; $39$ câu THPT chưa so được
+        với đề gốc.
+\end{itemize}

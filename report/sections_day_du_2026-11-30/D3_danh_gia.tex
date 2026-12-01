@@ -1,0 +1,193 @@
+
+\subsection{D3. Độ chính xác, so sánh ghép cặp và tập dự đoán conformal}
+\label{sec:D3}
+
+\paragraph{Đề bài.}
+Đánh giá ít nhất 3 mô hình mã nguồn mở; báo cáo độ chính xác kèm khoảng tin cậy, so sánh ghép cặp bằng
+McNemar; tập dự đoán conformal với $\alpha \in \{0{,}05;\ 0{,}1\}$, kiểm tra độ phủ theo từng môn.
+
+\paragraph{Thiết lập.}
+Ba mô hình là Qwen3.5-0.8B, Qwen3.5-4B và Gemma 4 E2B, chạy ở FP16 trên tập đánh giá chính $5\,713$ câu
+(Mục~\ref{sec:D1}). Mỗi câu được chấm theo cách của A1: đọc log-xác suất của bốn chữ cái ngay sau tiền tố
+trả lời, với bốn phép dịch vòng thứ tự phương án. Xác suất khử thiên lệch $\bar p(y \mid x)$ là trung bình
+của bốn lượt sau khi đưa về phương án gốc; dự đoán là phương án có $\bar p$ lớn nhất.
+\begin{itemize}
+  \item \textbf{Lượt khối xác suất thấp.} Lượt mà bốn chữ cái nhận tổng xác suất dưới $0{,}5$ bị loại khỏi
+        trung bình; ngưỡng được chốt trước khi tính. Quy tắc này chỉ đụng tới Gemma 4 E2B: $56$ lượt bị
+        loại, $8$ câu không còn lượt nào. Tám câu đó tính là sai, và nhận phân phối đều khi làm conformal.
+  \item \textbf{``Năm lần chạy''.} Cách chấm là tất định, nên chạy lại cho đúng các con số cũ. Dao động được
+        báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson cho việc bộ câu là một mẫu hữu hạn, và
+        trung bình $\pm$ độ lệch chuẩn qua $5$ cách chia hiệu chuẩn/kiểm tra của conformal.
+  \item \textbf{Lựa chọn dựa trên dữ liệu.} Chỉ có một: tiền tố trả lời, chọn trên $100$ câu thử theo khối
+        xác suất chứ không theo độ chính xác. $100$ câu đó nằm trong $5\,713$ câu; bỏ chúng ra thì độ chính
+        xác đổi $+0{,}0009$ / $+0{,}0011$ / $+0{,}0007$ (thứ tự ba mô hình như trên).
+\end{itemize}
+
+\paragraph{Độ chính xác.}
+Bảng~\ref{tab:D3-acc} ghi độ chính xác khử thiên lệch. Khoảng Wilson $95\%$ trên cả bộ là
+$[0{,}486;\ 0{,}512]$, $[0{,}712;\ 0{,}735]$ và $[0{,}586;\ 0{,}612]$. Khoảng này đo độ bất định do chọn câu
+hỏi, không đo dao động của mô hình.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Môn & Số câu & Qwen3.5-0.8B & Qwen3.5-4B & Gemma 4 E2B \\
+\midrule
+Toán & $1\,235$ & $0{,}399$ & $0{,}612$ & $0{,}477$ \\
+Vật lí & $640$ & $0{,}489$ & $0{,}680$ & $0{,}525$ \\
+Hóa học & $693$ & $0{,}466$ & $0{,}651$ & $0{,}449$ \\
+Sinh học & $642$ & $0{,}463$ & $0{,}726$ & $0{,}569$ \\
+Lịch sử & $789$ & $0{,}487$ & $0{,}745$ & $0{,}653$ \\
+Địa lí & $419$ & $0{,}518$ & $0{,}761$ & $0{,}630$ \\
+Giáo dục công dân & $781$ & $0{,}665$ & $0{,}851$ & $0{,}800$ \\
+Tiếng Anh & $514$ & $0{,}593$ & $0{,}883$ & $0{,}813$ \\
+\midrule
+Cả bộ & $5\,713$ & $0{,}499$ & $0{,}724$ & $0{,}599$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ chính xác khử thiên lệch theo môn. Mức đoán mò là $0{,}25$.}
+\label{tab:D3-acc}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Khử thiên lệch có lợi.} Chỉ chấm thứ tự phương án gốc thì độ chính xác là $0{,}465$ /
+        $0{,}698$ / $0{,}582$; lấy trung bình xác suất qua bốn phép dịch vòng đưa lên $0{,}499$ / $0{,}724$ /
+        $0{,}599$, tức thêm $1{,}7$ đến $3{,}4$ điểm phần trăm.
+  \item \textbf{Theo môn}: cả ba mô hình làm tốt nhất ở Giáo dục công dân và Tiếng Anh, kém nhất ở Toán.
+        Riêng ở Hóa học, Gemma 4 E2B ($0{,}449$) không hơn Qwen3.5-0.8B ($0{,}466$).
+  \item \textbf{Theo mức độ}: từ nhãn CB sang nhãn PH, độ chính xác tụt từ $0{,}565$ xuống $0{,}349$, từ
+        $0{,}821$ xuống $0{,}485$ và từ $0{,}669$ xuống $0{,}420$. Bỏ Địa lí, môn có nhãn PH kém tin cậy,
+        thì các con số là $0{,}561$ và $0{,}348$, $0{,}819$ và $0{,}468$, $0{,}665$ và $0{,}412$: kết luận
+        không đổi.
+\end{itemize}
+
+\paragraph{So sánh ghép cặp.}
+Ba mô hình được chấm trên cùng $5\,713$ câu, nên mỗi cặp mô hình được so bằng kiểm định McNemar chính xác
+(Định lý~\ref{thm:B6}): chỉ $n_{10}$ câu A đúng B sai và $n_{01}$ câu A sai B đúng mới mang thông tin. Ba
+cặp là ba phép thử, hiệu chỉnh Bonferroni; khoảng tin cậy của hiệu lấy ở mức $1 - 0{,}05/3$.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrcrrr}
+\toprule
+A & B & $n_{10}$ & $n_{01}$ & Hiệu A $-$ B & Khoảng tin cậy & $p$ Bonf. & SE ghép cặp & SE độc lập \\
+\midrule
+Qwen3.5-0.8B & Qwen3.5-4B & $355$ & $1\,638$ & $-0{,}2246$ & $[-0{,}2419;\ -0{,}2073]$ & $6{,}9 \times 10^{-196}$ & $0{,}0072$ & $0{,}0089$ \\
+Qwen3.5-0.8B & Gemma 4 E2B & $558$ & $1\,130$ & $-0{,}1001$ & $[-0{,}1170;\ -0{,}0832]$ & $2{,}8 \times 10^{-44}$ & $0{,}0071$ & $0{,}0093$ \\
+Qwen3.5-4B & Gemma 4 E2B & $1\,123$ & $412$ & $+0{,}1245$ & $[+0{,}1085;\ +0{,}1404]$ & $1{,}0 \times 10^{-75}$ & $0{,}0067$ & $0{,}0088$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: so sánh ghép cặp. $p$ là giá trị chính xác hai phía của McNemar, đã nhân ba. ``SE độc lập'' là
+sai số chuẩn của hiệu nếu coi hai mô hình được chấm trên hai bộ câu độc lập (công thức thứ hai của
+Định lý~\ref{thm:B6var}), tức áp sai công thức cho dữ liệu này.}
+\label{tab:D3-mcnemar}
+\end{table}
+
+Cả ba hiệu đều có ý nghĩa: Qwen3.5-4B hơn Gemma 4 E2B, và Gemma 4 E2B hơn Qwen3.5-0.8B. Sai số chuẩn ghép
+cặp nhỏ hơn sai số chuẩn ``độc lập'' từ $19\%$ đến $24\%$. Theo Định lý~\ref{thm:B6var}, phần giảm này đến
+từ hiệp phương sai dương giữa hai mô hình: chúng cùng đúng hoặc cùng sai ở phần lớn số câu.
+
+\paragraph{Tập dự đoán conformal.}
+Mỗi lần chia, $5\,713$ câu được chia ngẫu nhiên thành $2\,856$ câu hiệu chuẩn và $2\,857$ câu kiểm tra. Ngưỡng
+$\hat q$ là giá trị nhỏ thứ $\lceil (n+1)(1-\alpha) \rceil$ của điểm không phù hợp trên phần hiệu chuẩn, và
+tập dự đoán là $C(x) = \{y : s(x, y) \le \hat q\}$. Hàm điểm chính là LAC của đề bài,
+$s(x, y) = 1 - \bar p(y \mid x)$; bản thích nghi APS được chạy kèm để so. Cách chia chỉ phụ thuộc seed, nên
+ba mô hình dùng chung các tập kiểm tra.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{LAC} & \multicolumn{2}{c}{APS} \\
+Mô hình & $\alpha$ & Độ phủ & Kích thước & Tập một phương án & Độ phủ & Kích thước \\
+\midrule
+Qwen3.5-0.8B & $0{,}05$ & $0{,}948 \pm 0{,}007$ & $3{,}05 \pm 0{,}05$ & $11{,}6\%$ & $0{,}951 \pm 0{,}004$ & $3{,}31 \pm 0{,}02$ \\
+Qwen3.5-0.8B & $0{,}10$ & $0{,}900 \pm 0{,}007$ & $2{,}69 \pm 0{,}03$ & $16{,}1\%$ & $0{,}897 \pm 0{,}008$ & $2{,}86 \pm 0{,}03$ \\
+Qwen3.5-4B & $0{,}05$ & $0{,}951 \pm 0{,}005$ & $1{,}99 \pm 0{,}01$ & $47{,}5\%$ & $0{,}950 \pm 0{,}004$ & $2{,}26 \pm 0{,}03$ \\
+Qwen3.5-4B & $0{,}10$ & $0{,}903 \pm 0{,}012$ & $1{,}69 \pm 0{,}04$ & $54{,}8\%$ & $0{,}903 \pm 0{,}006$ & $1{,}93 \pm 0{,}03$ \\
+Gemma 4 E2B & $0{,}05$ & $0{,}951 \pm 0{,}005$ & $2{,}65 \pm 0{,}02$ & $30{,}9\%$ & $0{,}951 \pm 0{,}004$ & $2{,}67 \pm 0{,}03$ \\
+Gemma 4 E2B & $0{,}10$ & $0{,}900 \pm 0{,}007$ & $2{,}27 \pm 0{,}02$ & $37{,}9\%$ & $0{,}897 \pm 0{,}007$ & $2{,}27 \pm 0{,}02$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ phủ và kích thước trung bình của tập dự đoán trên phần kiểm tra, trung bình $\pm$ độ lệch
+chuẩn qua $5$ lần chia. Theo Định lý~\ref{thm:B1}, độ phủ kỳ vọng của một lần chia là $0{,}9503$ với
+$\alpha = 0{,}05$ và $0{,}9002$ với $\alpha = 0{,}1$, với độ lệch chuẩn $0{,}0057$ và $0{,}0079$.}
+\label{tab:D3-cp}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Độ phủ đạt mục tiêu trên cả bộ.} Cả $12$ độ phủ trung bình lệch giá trị lý thuyết không quá
+        $0{,}0035$, nhỏ hơn độ lệch chuẩn lý thuyết của một lần chia.
+  \item \textbf{Mô hình chính xác hơn cho tập nhỏ hơn.} Với $\alpha = 0{,}1$, tập LAC có trung bình $2{,}69$ /
+        $1{,}69$ / $2{,}27$ phương án, và tỉ lệ tập chỉ có một phương án là $16{,}1\%$ / $54{,}8\%$ /
+        $37{,}9\%$. Tập đủ bốn phương án, tức tập không nói lên điều gì, chiếm $27{,}0\%$ / $4{,}4\%$ /
+        $25{,}3\%$.
+  \item \textbf{LAC so với APS.} Hai hàm điểm cho độ phủ như nhau; tập của APS không nhỏ hơn tập của LAC ở
+        dòng nào. Bản APS ngẫu nhiên hóa còn để trống một phần nhỏ số câu (nhiều nhất $3{,}3\%$).
+  \item \textbf{Đối chiếu thư viện.} Với cùng một lần chia và hàm điểm LAC, tập dự đoán của phần tự cài
+        trùng tập của MAPIE ở cả $17\,142$ trên $17\,142$ câu kiểm tra của sáu cấu hình.
+\end{itemize}
+
+\paragraph{Độ phủ theo môn.}
+Bảo đảm của conformal là bảo đảm \emph{biên}: trung bình trên cả bộ. Nó không hứa gì cho riêng từng môn,
+nên Bảng~\ref{tab:D3-cp-mon} là một phép kiểm thực nghiệm.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$\alpha = 0{,}05$ (mục tiêu $0{,}95$)} & \multicolumn{3}{c}{$\alpha = 0{,}1$ (mục tiêu $0{,}90$)} \\
+Môn & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+Toán & $0{,}976$ & $0{,}956$ & $0{,}970$ & $0{,}933$ & $0{,}892$ & $0{,}920$ \\
+Vật lí & $0{,}964$ & $0{,}963$ & $0{,}979$ & $0{,}930$ & $0{,}903$ & $0{,}911$ \\
+Hóa học & $0{,}962$ & $0{,}974$ & $0{,}981$ & $0{,}930$ & $0{,}915$ & $0{,}940$ \\
+Sinh học & $0{,}946$ & $0{,}944$ & $0{,}949$ & $0{,}894$ & $0{,}901$ & $0{,}909$ \\
+Lịch sử & $0{,}912^{\ast}$ & $0{,}907^{\ast}$ & $0{,}907^{\ast}$ & $0{,}839^{\ast}$ & $0{,}872$ & $0{,}832^{\ast}$ \\
+Địa lí & $0{,}889^{\ast}$ & $0{,}920^{\ast}$ & $0{,}870^{\ast}$ & $0{,}811^{\ast}$ & $0{,}871$ & $0{,}810^{\ast}$ \\
+Giáo dục công dân & $0{,}959$ & $0{,}959$ & $0{,}952$ & $0{,}924$ & $0{,}924$ & $0{,}901$ \\
+Tiếng Anh & $0{,}930$ & $0{,}983$ & $0{,}967$ & $0{,}886$ & $0{,}962$ & $0{,}943$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ phủ của tập LAC theo môn, trung bình qua $5$ lần chia. $^{\ast}$Thấp hơn mục tiêu quá hai sai số
+chuẩn của một lần chia. Đây là dấu hiệu để xem xét, không phải kiểm định chính thức, vì năm tập kiểm tra
+chồng lấn nhau.}
+\label{tab:D3-cp-mon}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Lịch sử và Địa lí bị phủ thiếu} ở $10$ trên $12$ ô của hai môn này; hai ô còn lại, của
+        Qwen3.5-4B với $\alpha = 0{,}1$, cũng dưới mục tiêu ($0{,}872$ và $0{,}871$). Ngược lại, Toán, Vật
+        lí và Hóa học được phủ thừa ở hầu hết các ô.
+  \item \textbf{Vì sao.} Một ngưỡng $\hat q$ chung được áp cho mọi môn. Ở Lịch sử và Địa lí mô hình tự tin
+        nên tập nhỏ, nhưng tự tin sai nhiều hơn mức trung bình; ở Toán mô hình phân vân nên tập lớn. Với
+        $\alpha = 0{,}1$, tập LAC của Qwen3.5-0.8B có trung bình $2{,}51$ phương án ở Lịch sử và $3{,}23$ ở
+        Toán.
+  \item \textbf{Hệ quả.} Ai dùng tập dự đoán cho riêng một môn thì không được dựa vào con số $90\%$ của cả
+        bộ. Cách hiệu chuẩn riêng từng môn được xét ở D5.
+\end{itemize}
+
+\paragraph{Độ nhạy và giới hạn.}
+\begin{itemize}
+  \item \textbf{Ngưỡng khối xác suất} chỉ ảnh hưởng tới Gemma 4 E2B: không lọc thì độ chính xác là $0{,}5997$,
+        với ngưỡng $0{,}5$ là $0{,}5992$, với ngưỡng $0{,}9$ là $0{,}5985$.
+  \item \textbf{Khoảng tin cậy coi các câu là độc lập.} Câu cùng một đề, và $142$ câu gần giống nhau nêu ở
+        D1, không hẳn độc lập, nên khoảng thật có thể rộng hơn.
+  \item \textbf{Đáp án còn sai sót} cỡ $1\%$ (ước lượng ở D1), cùng cỡ với nửa độ rộng của khoảng Wilson.
+        Nó kéo mọi mô hình xuống gần như nhau nên ít ảnh hưởng tới các hiệu ở Bảng~\ref{tab:D3-mcnemar}.
+  \item \textbf{Cách chấm} đọc thẳng chữ cái, không cho mô hình viết lời giải. Các con số ở đây là năng lực
+        trả lời ngay, không phải mức cao nhất mà mô hình đạt được khi được suy luận từng bước.
+\end{itemize}

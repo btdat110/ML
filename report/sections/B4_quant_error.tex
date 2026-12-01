@@ -21,6 +21,7 @@ Khi không có trọng số nào bị cắt, $|e| \le \Delta/2$.
 $|t - \operatorname{round}(t)| \le 1/2$, và $e = \Delta\,(t - \operatorname{round}(t))$.
 \end{proof}
 
+Sai số phân phối đều là mô hình nhiễu lượng tử hóa cổ điển~\cite{bennett1948spectra,widrow2008quantization}.
 \begin{theorem}[Sai số bình phương trung bình]\label{thm:B4mse}
 Nếu $e$ có phân phối đều trên $[-\Delta/2, \Delta/2]$ thì $\mathbb{E}[e] = 0$ và
 \[
@@ -38,18 +39,6 @@ $\mathbb{E}[e] = 0$, còn
   = \frac{\Delta^2}{12}. \qedhere
 \]
 \end{proof}
-
-\begin{remark}[Khi nào giả thiết phân phối đều hợp lý]
-Giả thiết gần đúng khi mật độ của trọng số gần như không đổi trên mỗi khoảng rộng $\Delta$: khi đó
-vị trí của $w$ trong khoảng chứa nó gần như đều. Có một sai lệch có hệ thống: phần tử dùng để đặt
-$\Delta$ được biểu diễn chính xác (sai số $0$), đó là phần tử có trị tuyệt đối lớn nhất ở kiểu đối
-xứng, và cả phần tử nhỏ nhất lẫn lớn nhất ở kiểu bất đối xứng. Với nhóm $g$ trọng số, tỉ số
-$\mathrm{MSE} / (\Delta^2/12)$ vì thế xấp xỉ $(g-1)/g$ và $(g-2)/g$. Mô phỏng với trọng số Gauss,
-$g = 64$, cho $0{,}984$ (đối xứng) và $0{,}969$ (bất đối xứng) ở cả $8$ bit và $4$ bit, so với
-$63/64 \approx 0{,}984$ và $62/64 \approx 0{,}969$. Trên trọng số thật ở A3 tỉ số này nằm trong
-khoảng $0{,}97$--$0{,}99$. Khi mỗi nhóm có bước riêng $\Delta_g$, đại lượng so sánh là trung bình của
-$\Delta_g^2/12$ trên các trọng số.
-\end{remark}
 
 \begin{theorem}[Cận sai số đầu ra]\label{thm:B4bound}
 Cho $w, \hat w, x \in \mathbb{R}^d$ với $|w_i - \hat w_i| \le \Delta/2$ với mọi $i$. Khi đó
@@ -72,12 +61,6 @@ $w_i - \hat w_i = s\,(\Delta/2)\operatorname{sign}(x_i)$ với mọi $i$ có $x_
 Bất đẳng thức thứ hai thành đẳng thức khi $|e_i| = \Delta/2$ ở mọi $i$ có $x_i \ne 0$; bất đẳng
 thức thứ nhất thành đẳng thức khi mọi số hạng $e_i x_i$ khác $0$ cùng dấu.
 \end{proof}
-
-\begin{remark}[Bước riêng cho từng nhóm]
-Nếu trọng số thứ $i$ dùng bước $\Delta_i$ (bước của nhóm chứa nó) thì cùng lập luận cho
-$|w^\top x - \hat w^\top x| \le \sum_i (\Delta_i/2)\,|x_i|$. Đây là cận mà hàm
-\texttt{output\_error\_bound} ở A3 tính.
-\end{remark}
 
 \begin{theorem}[Sai số đầu ra điển hình]\label{thm:B4typical}
 Nếu $e_1, \dots, e_d$ độc lập, có kỳ vọng $0$ và phương sai $\Delta^2/12$, thì với mọi $x$ cố định
@@ -112,31 +95,10 @@ tương ứng. Bước $\Delta$ chỉ được đặt theo trọng số, nên m�
   \item Tọa độ ngoại lai làm nhiễu tăng ở \emph{mọi} đầu ra của lớp, kể cả những đầu ra mà thông
         tin cần thiết nằm ở các tọa độ khác.
 \end{itemize}
-Mô phỏng ($d = 1024$, $x$ Gauss chuẩn, đặt một tọa độ bằng $50$, $4000$ hàng trọng số Gauss, một
-bước cho mỗi hàng): $\|x\|_1$ chỉ tăng $6\%$ ($806{,}7 \to 855{,}4$) nhưng $\|x\|_2$ tăng $88\%$
-($31{,}5 \to 59{,}1$). Căn của trung bình bình phương sai số đầu ra tăng từ $0{,}0898$ lên
-$0{,}168$ ở $4$ bit và từ $0{,}0049$ lên $0{,}0091$ ở $8$ bit, khớp với
-$(\Delta/\sqrt{12})\,\|x\|_2$; riêng tọa độ ngoại lai chiếm khoảng $72\%$ phương sai của sai số.
-
-Cần phân biệt với ngoại lai trong \emph{trọng số} (bài C2): ngoại lai trong trọng số làm tăng
-$\Delta$ của cả nhóm, còn ngoại lai trong kích hoạt làm tăng $\|x\|$. Hai đại lượng này nhân với
-nhau trong cận $(\Delta/2)\,\|x\|_1$.
 \end{remark}
 
-\begin{remark}[Cách xử lý và liên hệ với bitsandbytes]
-Nếu các cột ứng với tọa độ ngoại lai $O$ được giữ ở độ chính xác gốc thì $e_j = 0$ với $j \in O$
-và cận chỉ còn $(\Delta/2) \sum_{i \notin O} |x_i|$. Theo mô tả của LLM.int8 (Dettmers và cộng sự
-2022), chế độ INT8 của bitsandbytes làm đúng việc này: các cột có kích hoạt vượt một ngưỡng
-(tham số \texttt{llm\_int8\_threshold}) được tính bằng FP16, phần còn lại bằng số nguyên $8$ bit.
-Chế độ đó còn lượng tử hóa cả kích hoạt; khi ấy một ngoại lai trong $x$ làm tăng bước lượng tử của
-\emph{mọi} tọa độ của $x$, là lý do thứ hai khiến ngoại lai gây hại.
-\end{remark}
+Giả thiết phân phối đều chỉ gần đúng: phần tử dùng để đặt $\Delta$ có sai số $0$, nên với nhóm $g$ trọng
+số, tỉ số $\mathrm{MSE} / (\Delta^2/12)$ xấp xỉ $(g-1)/g$ (đối xứng) và $(g-2)/g$ (bất đối xứng). Mô
+phỏng, cách xử lý cột ngoại lai và phần đối chiếu với cài đặt ở A3 (kể cả phép kiểm cận trên từng lớp của
+mô hình thật) nằm ở Phụ lục (phần bổ sung cho B4).
 
-\begin{remark}[Đối chiếu với cài đặt ở A3]
-Bộ kiểm thử (\texttt{tests/test\_quant.py}) kiểm: $|e| \le \Delta/2$ ở mọi cấu hình; tỉ số
-$\mathrm{MSE}/(\Delta^2/12)$ bằng $1$ khi trọng số phân bố đều và bằng $(g-1)/g$, $(g-2)/g$ với
-trọng số Gauss chia nhóm; cận của Định lý~\ref{thm:B4bound} đúng với mọi cấu hình và đạt được trong
-trường hợp xấu nhất; sai số điển hình theo $\|x\|_2$ và tác động của một kích hoạt ngoại lai.
-Trên mô hình thật, \texttt{OutputErrorProbe} kiểm cận này ở từng lớp. Sai số đầu ra từng lớp trên
-dữ liệu thật: \textbf{[CHỜ CHẠY LẠI notebook 02, Mục 7--8]}.
-\end{remark}

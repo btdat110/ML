@@ -1,0 +1,53 @@
+
+\subsection{C4. Tính tay ngưỡng conformal và tập dự đoán}
+\label{sec:C4}
+
+\paragraph{Đề bài.}
+Cho $20$ điểm không phù hợp trên tập hiệu chuẩn, tính ngưỡng $\hat q$ với $\alpha = 0{,}1$ và tập dự
+đoán cho một câu hỏi mới.
+
+\paragraph{Dữ kiện.}
+Đề bài không cho sẵn $20$ điểm, nên nhóm lấy $20$ câu từ chính kết quả chấm của mình (Qwen3.5-4B, FP16; theo
+thứ tự xáo cố định của dự án, sau $100$ câu đã dùng để thử), với điểm không phù hợp
+$s(x, y) = 1 - \bar p(y \mid x)$ như ở Mục~\ref{sec:B1}, $\bar p$ là xác suất khử thiên lệch của A1; câu thứ
+$21$ là câu hỏi mới. Mọi số được làm tròn $4$ chữ số thập phân. Cách lấy và bảng $20$ điểm theo từng câu (môn,
+thứ hạng) ở Phụ lục (phần bổ sung cho C4).
+
+\paragraph{Bước 1: thứ hạng của ngưỡng.}
+Với $n = 20$ và $\alpha = 0{,}1$:
+\[
+  k = \lceil (n + 1)(1 - \alpha) \rceil = \lceil 21 \cdot 0{,}9 \rceil = \lceil 18{,}9 \rceil = 19 .
+\]
+
+\paragraph{Bước 2: ngưỡng.}
+Xếp $20$ điểm tăng dần:
+\[
+\begin{gathered}
+  0{,}0007;\ 0{,}0017;\ 0{,}0064;\ 0{,}0097;\ 0{,}0132;\ 0{,}0271;\ 0{,}0505;\\
+  0{,}0786;\ 0{,}2472;\ 0{,}3798;\ 0{,}3824;\ 0{,}4149;\ 0{,}5275;\ 0{,}5963;\\
+  0{,}6878;\ 0{,}6948;\ 0{,}7338;\ 0{,}7514;\ \mathbf{0{,}8572};\ 0{,}9283 .
+\end{gathered}
+\]
+Ngưỡng là giá trị nhỏ thứ $19$, tức lớn thứ hai: $\hat q = 0{,}8572$.
+
+\paragraph{Bước 3: tập dự đoán cho câu hỏi mới.}
+Câu hỏi mới (môn Hóa học) có xác suất khử thiên lệch trên bốn phương án
+\[
+  \bar p = (0{,}0323;\ 0{,}0158;\ 0{,}0031;\ 0{,}9487) \quad \text{ứng với A, B, C, D},
+\]
+nên điểm của bốn phương án là $1 - \bar p = (0{,}9677;\ 0{,}9842;\ 0{,}9969;\ 0{,}0513)$. Tập dự
+đoán gồm các phương án có điểm không vượt ngưỡng:
+\[
+  C(x) = \{\, y : s(x, y) \le \hat q \,\} = \{\, y : \bar p(y \mid x) \ge 1 - \hat q = 0{,}1428 \,\}
+       = \{\text{D}\} .
+\]
+Chỉ phương án D đạt ngưỡng ($0{,}9487 \ge 0{,}1428$); ba phương án còn lại có xác suất không quá
+$0{,}0323$. Đáp án đúng của câu này là D, nằm trong tập.
+
+Bốn nhận xét được trình bày ở Phụ lục (phần bổ sung cho C4): vì sao dùng $(n + 1)$ chứ không phải $n$ (hạng
+$18$ chỉ cho độ phủ $18/21 \approx 85{,}7\%$, dưới mức $90\%$ yêu cầu); $20$ điểm là rất ít (với một tập hiệu
+chuẩn cụ thể, độ phủ có trung bình $19/21 \approx 0{,}905$ nhưng độ lệch chuẩn tới $0{,}063$; xác suất để ngưỡng
+tính từ $20$ điểm chỉ phủ dưới $85\%$ là $17{,}6\%$); mức $\alpha$ nhỏ hơn cần nhiều điểm hơn; và kết quả áp
+cùng ngưỡng cho năm câu hỏi mới liên tiếp (cả năm tập đều chứa đáp án đúng; năm câu chỉ để minh họa cách tính,
+không phải phép đo độ phủ).
+

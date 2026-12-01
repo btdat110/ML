@@ -1,0 +1,50 @@
+
+\section*{Mở đầu}
+\addcontentsline{toc}{section}{Mở đầu}
+\label{sec:mo-dau}
+
+\paragraph{Bối cảnh.}
+Mô hình ngôn ngữ lớn thường được đánh giá bằng câu hỏi trắc nghiệm và được triển khai trên phần cứng có giới
+hạn. Hai việc này đều dễ cho ra những con số trông chắc chắn hơn thực tế. Một độ chính xác đo trên một thứ
+tự phương án có thể đổi khi đảo phương án~\cite{zheng2024large}; một điểm số cao có thể đến từ việc mô hình đã gặp đề; một mô hình
+đã lượng tử hóa có thể nhẹ hơn nhưng chậm hơn; và một kỹ thuật tăng tốc ``giữ nguyên phân phối''~\cite{leviathan2023fast} có thể không
+tăng tốc trên phần cứng đang dùng. Báo cáo này làm cả hai việc trên cùng một bộ mô hình và một bộ đề, và ở
+mỗi bước đều kèm một phép đo độ tin cậy của chính con số được báo.
+
+\paragraph{Nội dung.}
+Đề tài gồm bốn phần, đi từ công cụ đến ứng dụng.
+\begin{itemize}
+  \item \emph{Phần A (cài đặt).} Bốn thành phần được tự cài và đối chiếu với thư viện chuẩn: khung chấm trắc
+        nghiệm theo log-xác suất có hoán vị phương án (Mục~\ref{sec:A1}), dự đoán phù hợp tách~\cite{vovk2005algorithmic,angelopoulos2023conformal} với hai hàm
+        điểm LAC và APS (Mục~\ref{sec:A2}), lượng tử hóa trọng số theo nhóm~\cite{dettmers2022llmint8,dettmers2023qlora} (Mục~\ref{sec:A3}) và
+        speculative decoding (Mục~\ref{sec:A4}).
+  \item \emph{Phần B (lý thuyết).} Sáu chứng minh làm nền cho các phép đo: bảo đảm độ phủ của conformal, tính
+        đúng và số token kỳ vọng của speculative decoding, sai số của lượng tử hóa đều, kích thước KV cache,
+        và kiểm định McNemar (Mục~\ref{sec:B1} đến~\ref{sec:B6}).
+  \item \emph{Phần C (bài tập).} Bốn bài tính tay áp các kết quả trên vào con số cụ thể
+        (Mục~\ref{sec:C1} đến~\ref{sec:C4}).
+  \item \emph{Phần D (ứng dụng).} Đánh giá và triển khai ba mô hình mã nguồn mở trên đề thi trắc nghiệm
+        tiếng Việt: xây bộ dữ liệu (Mục~\ref{sec:D1}), kiểm soát nhiễm dữ liệu (Mục~\ref{sec:D2}), đánh giá
+        có khoảng tin cậy và tập dự đoán conformal (Mục~\ref{sec:D3}), so sánh các mức lượng tử hóa và đo
+        speculative decoding (Mục~\ref{sec:D4}), và quy tắc từ chối trả lời (Mục~\ref{sec:D5}).
+\end{itemize}
+
+\paragraph{Thiết lập chung.}
+Ba mô hình được dùng xuyên suốt: Qwen3.5-0.8B (mô hình nháp), Qwen3.5-4B (mô hình đích) và Gemma 4 E2B. Mọi
+phép đo chạy trên Google Colab với một GPU Tesla T4. Bộ đánh giá chính gồm $5\,713$ câu trắc nghiệm bốn
+phương án của kỳ thi tốt nghiệp THPT các năm 2017--2023; $1\,072$ câu của các đề 2025--2026 được giữ riêng
+để kiểm tra nhiễm dữ liệu. Mỗi câu được chấm ở bốn thứ tự phương án, nên mỗi mô hình có $22\,852$ lượt chấm.
+
+\paragraph{Về tính tái lập.}
+Seed cố định là $12$. Phép chấm theo log-xác suất không có bước ngẫu nhiên: một lần chấm lại ở phiên máy
+khác trùng từng bit; một lần khác, hai mô hình Qwen đổi lựa chọn ở $3$ trên $500$ câu, đều là thế gần hòa
+(Phụ lục, bổ sung cho A3). Vì vậy yêu cầu ``trung bình $\pm$ độ lệch chuẩn qua năm lần chạy'' được thực hiện ở những
+nơi có nguồn ngẫu nhiên thật: năm cách chia hiệu chuẩn và kiểm tra cho conformal, năm lượt đo cho thời gian;
+độ bất định của độ chính xác được báo bằng khoảng tin cậy. Các lựa chọn có thể ảnh hưởng tới kết quả (định
+dạng trả lời, số token nháp $\gamma$, quy tắc cho lượt chấm hỏng) được chọn trên phần dữ liệu tách riêng
+hoặc chốt trước khi xem kết quả; chỗ nào chốt sau thì báo cáo nói rõ. Mỗi con số trong báo cáo được một
+test tự động dò lại từ số đếm gốc, và các số đo đã được tính lại độc lập từ tệp kết quả thô.
+
+\paragraph{Cách đọc.}
+Thân bài tự đủ nghĩa. Phụ lục giữ nguyên văn các nhận xét, bảng và phép kiểm bổ sung đã rút khỏi thân bài
+cho vừa giới hạn trang.

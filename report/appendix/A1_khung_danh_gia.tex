@@ -1,0 +1,31 @@
+
+\subsection{Bổ sung cho A1: lượt thử ba định dạng trả lời}
+\label{sec:A1-pl}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Lượt thử $100$ câu ($400$ lượt chấm mỗi ô): khối xác suất trung bình trên bốn chữ cái, số lượt có
+khối dưới $0{,}5$, và số câu (trên $20$) mà chữ cái của bộ chấm trùng token đầu của \texttt{generate}.}
+\label{tab:A1-tien-to}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Định dạng & Đại lượng & Qwen3.5-0.8B & Qwen3.5-4B & Gemma 4 E2B \\
+\midrule
+Không tiền tố & khối TB & $0{,}935$ & $0{,}997$ & $0{,}682$ \\
+ & lượt dưới $0{,}5$ & $3$ & $0$ & $127$ \\
+ & khớp \texttt{generate} & $19/20$ & $20/20$ & $13/20$ \\
+\midrule
+\texttt{Đáp án:} & khối TB & $0{,}831$ & $0{,}731$ & $0{,}999$ \\
+ & lượt dưới $0{,}5$ & $31$ & $77$ & $0$ \\
+ & khớp \texttt{generate} & $16/20$ & $17/20$ & $20/20$ \\
+\midrule
+\texttt{Đáp án:~**} & khối TB & $0{,}999$ & $1{,}000$ & $1{,}000$ \\
+ & lượt dưới $0{,}5$ & $0$ & $0$ & $0$ \\
+ & khớp \texttt{generate} & $20/20$ & $20/20$ & $20/20$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
