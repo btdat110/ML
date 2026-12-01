@@ -72,7 +72,7 @@
         token mỗi vòng khớp Định lý~\ref{thm:B3}. Nhưng mô hình nháp không rẻ: một lượt gọi nó tốn $53$ ms,
         bằng $0{,}83$ lần một token của đích FP16, dù theo tên gọi nó nhỏ hơn năm lần. Khi $c \ge \hat a$
         thì không $\gamma$ nào có lợi (Mục~\ref{sec:B3}). Mô hình đích càng chậm thì $c$ càng nhỏ: $0{,}68$
-        với INT4, $0{,}24$ với INT8. Với INT4, $c < \hat a$ mà vẫn chậm đi, vì một lượt chấm nhiều token
+        với INT4, $0{,}24$ với INT8 (thời gian một lượt gọi nháp đo riêng trong từng cấu hình). Với INT4, $c < \hat a$ mà vẫn chậm đi, vì một lượt chấm nhiều token
         của mô hình đích tốn gấp $1{,}46$ lần một bước giải mã thường, khoản mà công thức bỏ qua
         (Mục~\ref{sec:C3}).
   \item \textbf{Tăng tốc của INT8 là tăng tốc cho một mô hình đã bị làm chậm.} INT8 có speculative decoding

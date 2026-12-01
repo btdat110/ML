@@ -84,6 +84,13 @@ SUA_DOC_SOAT_2026_12_01 = {
         "$x$. Sai số điển hình theo Định lý~\\ref{thm:B4typical} là",
         "cận xấu nhất nó thêm $(\\Delta/2) M$; trong sai số điển hình nó thêm $M^2",
         "tức tác động theo \\emph{bình phương}.",
+        "và cận chỉ còn $(\\Delta/2) \\sum_{i \\notin O} |x_i|$. Theo mô tả của LLM.",
+        "2022), chế độ INT8 của bitsandbytes làm đúng việc này: các cột có kích h",
+    ),
+    "B5_kv_cache": (
+        "$n_{\\text{ctx}}$ token, bộ nhớ cần là",
+        "M = 2 \\cdot n_{\\text{layer}} \\cdot n_{\\text{ctx}} \\cdot n_{\\text{kv}} \\c",
+        "\\quad \\text{byte}.",
     ),
     "B6_mcnemar": (
         "Ước lượng của hiệu hai độ chính xác là $\\hat D = (n_{10} - n_{01})/n$ tr",
@@ -95,11 +102,17 @@ SUA_DOC_SOAT_2026_12_01 = {
         "\\item \\textbf{INT8 và INT4 vừa}, còn dư $6{,}853$ GB và $10{,}353$ GB. P",
     ),
     "D1_du_lieu": (
+        "\\textbf{Mức độ.} Bộ GD\\&ĐT không công bố mức độ của từng câu. Theo mô tả",
         "Hệ quả: phân tích theo mức độ ở D3 được chạy hai lần, có và không có Địa",
     ),
     "D2_ghi_nho": (
+        "Cả ba phần đã làm xong; kết luận chung ở cuối mục.",
         "trên $95\\%$ của $D$ là $0{,}8\\%$ / $1{,}1\\%$ / $1{,}5\\%$: nếu có kiểu nh",
+        "tham gia phép so. Còn lại $4\\,474$ câu, gọi là \\emph{tập chính}.",
+        "nối tiếp được vào đề bài); chép lại phương án; bị cắt cụt. Trên tập chín",
+        "\\paragraph{Bộ biến thể không phải mẫu ngẫu nhiên của tập chính.}",
         "``không khác có ý nghĩa''. Hai mô hình dùng để thử, Qwen3.5-0.8B và Gemm",
+        "\\item Kết luận chỉ áp cho $1\\,892$ câu mà mô hình sinh viết lại được, tứ",
         "Viết lại đề bài, giữ nguyên phương án và đáp án, không làm hai mô hình d",
         "Gemma 4 E2B có mốc dữ liệu công bố là tháng $1/2025$. Qwen3.5 không công",
         "$3/2026$, làm \\emph{cận trên} của mốc.",
@@ -111,12 +124,19 @@ SUA_DOC_SOAT_2026_12_01 = {
     ),
     "D3_danh_gia": (
         "báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson cho việc bộ câu ",
+        "xác đổi $+0{,}0009$ / $+0{,}0011$ / $+0{,}0007$ (thứ tự ba mô hình như t",
         "Cả ba hiệu đều có ý nghĩa: Qwen3.5-4B hơn Gemma 4 E2B, và Gemma 4 E2B hơ",
         "\\item \\textbf{Độ phủ đạt mục tiêu trên cả bộ.} Cả $12$ độ phủ trung bình",
+        "dòng nào. Bản APS ngẫu nhiên hóa còn để trống một phần nhỏ số câu (nhiều",
         "\\item \\textbf{Lịch sử và Địa lí bị phủ thiếu} ở $10$ trên $12$ ô của hai",
     ),
     "D4_trien_khai": (
         "phương pháp delta.}",
+        "với INT4, $0{,}24$ với INT8. Với INT4, $c < \\hat a$ mà vẫn chậm đi, vì m",
+        "\\item \\textbf{Khuyến nghị cho GPU $16$ GB.} FP16 vừa bộ nhớ ($8{,}5$ GiB",
+    ),
+    "D5_tu_choi": (
+        "ngang hoặc nhỉnh hơn quy tắc (cột ``Mốc''). Cái quy tắc có thêm là một n",
     ),
 }
 for _ten, _cum in SUA_DOC_SOAT_2026_12_01.items():

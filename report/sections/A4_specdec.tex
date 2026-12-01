@@ -7,7 +7,7 @@ Tự cài speculative decoding với mô hình nháp nhỏ và mô hình đích 
 nghiệm rằng phân phối đầu ra không đổi.
 
 \paragraph{Thuật toán.}
-Thuật toán theo~\cite{leviathan2023fast,chen2023accelerating}.
+Thuật toán theo~\cite{chen2023accelerating,leviathan2023fast}.
 Mô hình nháp (Qwen3.5-0.8B, phân phối $q$) sinh $\gamma$ token liên tiếp. Mô hình đích (Qwen3.5-4B, phân
 phối $p$) chấm cả $\gamma$ vị trí trong \emph{một} lượt gọi. Duyệt từ trái sang phải: token nháp $x$ được
 nhận với xác suất $\min\{1, p(x)/q(x)\}$; ở lần từ chối đầu tiên, token được lấy lại từ phân phối dư
@@ -53,10 +53,6 @@ Lượt đo dùng $10$ câu mẫu tự đặt (không phải câu thi), $40$ tok
 \begin{table}[h]
 \centering
 \small
-\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\hat a$: (token được nhận)/(token được xét). Một vòng là một lượt nháp--chấm của B3; token mỗi vòng
-theo lý thuyết là $(1 - \hat a^{\gamma+1})/(1 - \hat a)$ (Định lý~\ref{thm:B3}). Tăng tốc so với giải mã thường
-($64{,}3$ ms/token).}
-\label{tab:A4}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{cccccc}
 \toprule
@@ -70,6 +66,10 @@ $6$ & $0{,}812$ & $3{,}77$ & $4{,}08$ & $101{,}2$ & $0{,}635 \pm 0{,}007$ \\
 \bottomrule
 \end{tabular}
 }
+\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\hat a$: (token được nhận)/(token được xét). Một vòng là một lượt nháp--chấm của B3; token mỗi vòng
+theo lý thuyết là $(1 - \hat a^{\gamma+1})/(1 - \hat a)$ (Định lý~\ref{thm:B3}). Tăng tốc so với giải mã thường
+($64{,}3$ ms/token).}
+\label{tab:A4}
 \end{table}
 
 \begin{itemize}

@@ -33,8 +33,8 @@ nhau trong cận $(\Delta/2)\,\|x\|_1$.
 
 \begin{remark}[Cách xử lý và liên hệ với bitsandbytes]
 Nếu các cột ứng với tọa độ ngoại lai $O$ được giữ ở độ chính xác gốc thì $e_j = 0$ với $j \in O$
-và cận chỉ còn $(\Delta/2) \sum_{i \notin O} |x_i|$. Theo mô tả của LLM.int8~\cite{dettmers2022llmint8} (Dettmers và cộng sự
-2022), chế độ INT8 của bitsandbytes làm đúng việc này: các cột có kích hoạt vượt một ngưỡng
+và cận chỉ còn $(\Delta/2) \sum_{i \notin O} |x_i|$. Theo mô tả của LLM.int8~\cite{dettmers2022llmint8},
+chế độ INT8 của bitsandbytes làm đúng việc này: các cột có kích hoạt vượt một ngưỡng
 (tham số \texttt{llm\_int8\_threshold}) được tính bằng FP16, phần còn lại bằng số nguyên $8$ bit.
 Chế độ đó còn lượng tử hóa cả kích hoạt; khi ấy một ngoại lai trong $x$ làm tăng bước lượng tử của
 \emph{mọi} tọa độ của $x$, là lý do thứ hai khiến ngoại lai gây hại.

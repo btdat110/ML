@@ -6,7 +6,7 @@
 \begin{itemize}
   \item \textbf{Lựa chọn dựa trên dữ liệu.} Chỉ có một: tiền tố trả lời, chọn trên $100$ câu thử theo khối
         xác suất chứ không theo độ chính xác. $100$ câu đó nằm trong $5\,713$ câu; bỏ chúng ra thì độ chính
-        xác đổi $+0{,}0009$ / $+0{,}0011$ / $+0{,}0007$ (thứ tự ba mô hình như trên).
+        xác đổi $+0{,}0009$ / $+0{,}0011$ / $+0{,}0007$ (thứ tự Qwen3.5-0.8B / Qwen3.5-4B / Gemma 4 E2B).
   \item \textbf{Theo môn}: cả ba mô hình làm tốt nhất ở Giáo dục công dân và Tiếng Anh, kém nhất ở Toán.
         Riêng ở Hóa học, Gemma 4 E2B ($0{,}449$) không hơn Qwen3.5-0.8B ($0{,}466$).
   \item \textbf{Theo mức độ}: từ nhãn CB sang nhãn PH, độ chính xác tụt từ $0{,}565$ xuống $0{,}349$, từ
@@ -14,7 +14,7 @@
         thì các con số là $0{,}561$ và $0{,}348$, $0{,}819$ và $0{,}468$, $0{,}665$ và $0{,}412$: kết luận
         không đổi.
   \item \textbf{LAC so với APS.} Hai hàm điểm cho độ phủ như nhau; tập của APS không nhỏ hơn tập của LAC ở
-        dòng nào. Bản APS ngẫu nhiên hóa còn để trống một phần nhỏ số câu (nhiều nhất $3{,}3\%$).
+        dòng nào của Bảng~\ref{tab:D3-cp}. Bản APS ngẫu nhiên hóa còn để trống một phần nhỏ số câu (nhiều nhất $3{,}3\%$).
   \item \textbf{Đối chiếu thư viện.} Với cùng một lần chia và hàm điểm LAC, tập dự đoán của phần tự cài
         trùng tập của MAPIE ở cả $17\,142$ trên $17\,142$ câu kiểm tra của sáu cấu hình.
 \end{itemize}

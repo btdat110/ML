@@ -114,11 +114,9 @@ trên $960$ vị trí đổi token), còn của FP16 và INT4 thì không.
 \end{itemize}
 
 \paragraph{Kết luận và giới hạn.}
-\begin{itemize}
-  \item \textbf{Khuyến nghị cho GPU $16$ GB.} FP16 vừa bộ nhớ ($8{,}5$ GiB) và nhanh nhất, nên là lựa chọn
-        mặc định. Khi bộ nhớ là ràng buộc, INT4 tiết kiệm $61\%$ bộ nhớ, đổi lấy $1{,}2$ điểm phần trăm độ
-        chính xác và giải mã chậm $1{,}3$ lần. INT8 của bitsandbytes giữ được độ chính xác nhưng chậm
-        $3{,}4$ lần và tốn bộ nhớ hơn INT4. Speculative decoding với cặp mô hình này không có lợi trên T4,
-        trừ khi mô hình đích đã chậm sẵn.
-  \item \textbf{Phạm vi}: một GPU T4, lô một chuỗi; giới hạn đầy đủ ở Phụ lục.
-\end{itemize}
+\textbf{Khuyến nghị cho GPU $16$ GB.} FP16 vừa bộ nhớ ($8{,}5$ GiB) và nhanh nhất, nên là lựa chọn
+mặc định. Khi bộ nhớ là ràng buộc, INT4 tiết kiệm $61\%$ bộ nhớ, đổi lấy $1{,}2$ điểm phần trăm độ
+chính xác và giải mã chậm $1{,}3$ lần. INT8 của bitsandbytes giữ được độ chính xác nhưng chậm
+$3{,}4$ lần và tốn bộ nhớ hơn INT4. Speculative decoding với cặp mô hình này không có lợi trên T4,
+trừ khi mô hình đích đã chậm sẵn.
+\textbf{Phạm vi}: một GPU T4, lô một chuỗi; giới hạn đầy đủ ở Phụ lục.

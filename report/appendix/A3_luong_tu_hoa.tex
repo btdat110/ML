@@ -25,17 +25,13 @@ bitsandbytes được ghi trong notebook trước khi chạy.
         hình FP16, nên đây là sai số của từng lớp riêng rẽ, không tích lũy qua các lớp.
   \item \emph{Cả mô hình.} Thay $\hat W$ vào mọi lớp tuyến tính được lượng tử hóa, rồi so phân phối của token
         kế tiếp với FP16 trên từng câu: $\mathrm{KL}(p_{\mathrm{FP16}} \,\|\, p_q)$ trên cả từ vựng (đơn vị nat),
-        tỉ lệ câu giữ nguyên chữ cái được chọn, số câu đúng, và phép kiểm McNemar chính xác bắt cặp theo câu.
+        tỉ lệ câu giữ nguyên chữ cái được chọn, số câu đúng, và phép kiểm McNemar chính xác ghép cặp theo câu.
         Làm tương tự với mô hình tải qua bitsandbytes.
 \end{itemize}
 
 \begin{table}[h]
 \centering
 \small
-\caption{Sai số tương đối trên đầu ra của lớp, nhóm $64$, qua các lớp của tháp ngôn ngữ ($186$; $248$; $276$
-lớp), đo trên $16$ câu. Ba cột cuối: trung vị, qua các lớp, của sai số đầu ra chia cho sai số trên trọng số
-của cùng lớp.}
-\label{tab:A3-dau-ra}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lccccccccc}
 \toprule
@@ -49,6 +45,10 @@ Cấu hình & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
 \bottomrule
 \end{tabular}
 }
+\caption{Sai số tương đối trên đầu ra của lớp, nhóm $64$, qua các lớp của tháp ngôn ngữ ($186$; $248$; $276$
+lớp), đo trên $16$ câu. Ba cột cuối: trung vị, qua các lớp, của sai số đầu ra chia cho sai số trên trọng số
+của cùng lớp.}
+\label{tab:A3-dau-ra}
 \end{table}
 
 Sai số trên đầu ra nhỏ hơn sai số trên trọng số của cùng lớp (trung vị của tỉ số: $0{,}66$ ở Qwen3.5-0.8B,
@@ -59,10 +59,6 @@ Mục~\ref{sec:B4} đúng ở mọi lớp và mọi cấu hình (chi tiết ở 
 \begin{table}[h]
 \centering
 \small
-\caption{Ảnh hưởng lên cả mô hình trên $500$ câu, so với FP16 chấm trong cùng phiên. KL tính bằng
-$10^{-3}$ nat. $n_{10}$: số câu FP16 đúng mà bản lượng tử hóa sai; $n_{01}$: ngược lại; $p$: McNemar chính xác,
-chưa hiệu chỉnh đa so sánh.}
-\label{tab:A3-ca-mo-hinh}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
@@ -94,6 +90,10 @@ Gemma 4 E2B & FP16 & -- & -- & -- & $304$ & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 }
+\caption{Ảnh hưởng lên cả mô hình trên $500$ câu, so với FP16 chấm trong cùng phiên. KL tính bằng
+$10^{-3}$ nat. $n_{10}$: số câu FP16 đúng mà bản lượng tử hóa sai; $n_{01}$: ngược lại; $p$: McNemar chính xác,
+chưa hiệu chỉnh đa so sánh.}
+\label{tab:A3-ca-mo-hinh}
 \end{table}
 
 \begin{itemize}

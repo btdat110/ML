@@ -12,7 +12,7 @@ lời bằng cách nhớ lại đề. Ba phép thử dưới đây nhìn ba ki�
   \item \textbf{(b) Biến thể diễn đạt lại}: bắt kiểu nhớ theo \emph{câu chữ} của đề bài.
   \item \textbf{(c) Câu công bố sau mốc dữ liệu}: đối chứng trực tiếp, vì mô hình không thể đã gặp các câu đó.
 \end{itemize}
-Cả ba phần đã làm xong; kết luận chung ở cuối mục.
+Cả ba phần đã làm xong; kết luận chung ở cuối Mục~\ref{sec:D2} của thân bài.
 
 \subsubsection*{Bổ sung cho D2(a): hoán vị thứ tự phương án}
 
@@ -81,7 +81,7 @@ Chỉ viết lại những câu mà việc viết lại không đổi bài toán
 chính câu chữ), đề bài là một đoạn liền, không có chỗ trống, dài $30$ đến $400$ ký tự, phần chữ ngoài
 công thức dài ít nhất $20$ ký tự. Có $4\,549$ trên $5\,713$ câu đủ điều kiện. Trong đó $75$ câu thuộc
 $100$ câu đầu của thứ tự xáo cố định (seed $12$) được dùng để thử và chọn mô hình sinh; chúng không
-tham gia phép so. Còn lại $4\,474$ câu, gọi là \emph{tập chính}.
+tham gia phép so. Còn lại $4\,474$ câu, gọi là \emph{tập viết lại}.
 
 \paragraph{Tạo biến thể.}
 Mô hình sinh là Qwen3.5-4B (FP16, giải mã tham lam, tắt chế độ suy nghĩ, tối đa $256$ token). Lời yêu
@@ -94,11 +94,11 @@ thể, và mô hình được chọn phải có ít nhất $90\%$ biến thể q
 Một biến thể bị loại nếu: không đổi hoặc gần như không đổi so với bản gốc; độ dài bất thường; công
 thức, con số hoặc đoạn trích dẫn không còn nguyên; phủ định bị thêm hay bớt; câu hỏi bị đổi thành câu
 bỏ lửng hoặc ngược lại; câu bỏ lửng không còn kết thúc bằng đúng từ cuối của bản gốc (vì phương án phải
-nối tiếp được vào đề bài); chép lại phương án; bị cắt cụt. Trên tập chính có $1\,892$ trên $4\,474$ biến
+nối tiếp được vào đề bài); chép lại phương án; bị cắt cụt. Trên tập viết lại có $1\,892$ trên $4\,474$ biến
 thể đạt, tức $42{,}3\%$ (khoảng Wilson $95\%$: $40{,}8\%$ đến $43{,}7\%$). Lý do loại nhiều nhất là mô
 hình chép lại đề: ``không đổi'' $1\,213$ câu và ``gần như không đổi'' $913$ câu.
 
-\paragraph{Bộ biến thể không phải mẫu ngẫu nhiên của tập chính.}
+\paragraph{Bộ biến thể không phải mẫu ngẫu nhiên của tập viết lại.}
 Câu hỏi đạt $59{,}4\%$ ($1\,092$ trên $1\,839$), câu bỏ lửng chỉ đạt $30{,}4\%$ ($800$ trên $2\,635$).
 Theo môn, tỉ lệ đạt đi từ $32{,}1\%$ (Toán) đến $54{,}1\%$ (Lịch sử). Mọi kết luận dưới đây chỉ áp cho
 $1\,892$ câu này.
@@ -149,7 +149,7 @@ $-0{,}0126$ ở Gemma 4 E2B: nếu hai mô hình này có tụt vì nhớ câu c
 quá chừng $1{,}3$ điểm phần trăm.
 \end{remark}
 
-\begin{remark}[Những điều phải nói rõ về cách làm]
+\begin{remark}[Những điều phải nói rõ về cách làm]\leavevmode
 \begin{itemize}
   \item \emph{Phép kiểm ``giữ từ cuối'' được thêm sau khi xem phiếu của bước chọn mô hình sinh.} Với phép
         kiểm lúc ba người chấm phiếu, chưa ứng viên nào đạt ngưỡng $90\%$ (Qwen3.5-4B đạt $32/37$, tức
@@ -174,9 +174,9 @@ quá chừng $1{,}3$ điểm phần trăm.
 \end{itemize}
 \end{remark}
 
-\begin{remark}[Giới hạn]
+\begin{remark}[Giới hạn]\leavevmode
 \begin{itemize}
-  \item Kết luận chỉ áp cho $1\,892$ câu mà mô hình sinh viết lại được, tức $42{,}3\%$ tập chính, nghiêng
+  \item Kết luận chỉ áp cho $1\,892$ câu mà mô hình sinh viết lại được, tức $42{,}3\%$ tập viết lại, nghiêng
         về câu hỏi và các môn xã hội.
   \item Biến thể bị buộc giữ dạng câu và từ cuối nên chủ yếu đổi trật tự và từ ngữ. Phép thử nhạy với
         việc thuộc nguyên văn hơn là với việc nhớ ý.
