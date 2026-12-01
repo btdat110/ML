@@ -47,7 +47,7 @@ def test_no_placeholder_left_in_the_report():
     assert not left, f"còn chỗ chờ trong: {left}"
     cover = body((report / "main.tex").read_text(encoding="utf-8"))
     for s in ("TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI", "KHOA ĐÀO TẠO QUỐC TẾ", "MÔN HỌC : HỌC MÁY CƠ BẢN", "GIẢNG VIÊN : TS. PHẠM VĂN KHÁNH",
-              "LỚP : QT(TA)01", "ĐINH VĂN VIỆT HOÀNG & \\mdseries 232631003", "BÙI TRỌNG ĐẠT       & \\mdseries 232630981",
+              "LỚP : CNTTVA 1 - K64", "NHÓM 10 : & \\mdseries ĐINH VĂN VIỆT HOÀNG", "ĐINH VĂN VIỆT HOÀNG & \\mdseries 232631003", "BÙI TRỌNG ĐẠT       & \\mdseries 232630981",
               "NGUYỄN VĂN NHẪN     & \\mdseries 232631037", "HÀ NỘI, THÁNG 12 NĂM 2026"):
         assert s in cover, s
     assert (report / "hinh" / "logo_utc.png").exists()
