@@ -47,6 +47,23 @@
 \setcounter{tocdepth}{2}
 \renewcommand{\thesection}{\Alph{section}}
 
+\makeatletter
+\def\dt@macuamuc#1. #2\@nil{#1}
+\newif\ifdt@thanbai \dt@thanbaitrue
+\def\dt@mahientai{}
+\newcommand{\dt@gannhan}[1]{\protected@edef\@currentlabel{\dt@macuamuc#1. \@nil}%
+  \ifdt@thanbai\global\let\dt@mahientai\@currentlabel\setcounter{theorem}{0}\fi}
+\renewcommand{\thetheorem}{\ifdt@thanbai\dt@mahientai\else\thesection\fi.\arabic{theorem}}
+\renewcommand{\theHtheorem}{\ifdt@thanbai\dt@mahientai\else PL\fi.\arabic{theorem}}
+\newcommand{\batdauphuluc}{\global\dt@thanbaifalse}
+\let\dt@subsection\subsection
+\let\dt@subsubsection\subsubsection
+\newcommand{\dt@subsectionA}[1]{\dt@subsection{#1}\dt@gannhan{#1}}
+\newcommand{\dt@subsubsectionA}[1]{\dt@subsubsection{#1}\dt@gannhan{#1}}
+\renewcommand{\subsection}{\@ifstar{\dt@subsection*}{\dt@subsectionA}}
+\renewcommand{\subsubsection}{\@ifstar{\dt@subsubsection*}{\dt@subsubsectionA}}
+\makeatother
+
 \setlength{\parskip}{0.3ex plus 0.2ex}
 \emergencystretch=3em   % cho phép giãn chữ thêm để dòng có \texttt dài không tràn lề
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
@@ -164,6 +181,7 @@
 \addtocontents{toc}{\protect\setcounter{tocdepth}{1}}% mục lục chỉ ghi một dòng cho cả phụ lục
 \pagenumbering{roman}
 \renewcommand{\thesection}{PL}
+\batdauphuluc
 \section{Phụ lục: chi tiết bổ sung}
 \label{sec:PL}
 Phần này giữ nguyên văn các nhận xét, bảng và phép kiểm đã rút khỏi thân bài cho vừa giới hạn trang. Thân bài

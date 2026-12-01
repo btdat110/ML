@@ -30,7 +30,7 @@ tuyến tính của tháp ngôn ngữ ($186$; $248$; $276$ lớp).
 \begin{table}[h]
 \centering
 \small
-\caption{Sai số tái tạo trên trọng số, nhóm $64$: trung vị qua các lớp của tháp ngôn ngữ. Cột cuối là trung
+\caption{Sai số tái tạo trên trọng số, nhóm $64$: trung vị qua các lớp của tháp ngôn ngữ. Hai cột cuối: trung
 vị của tỉ số $\mathrm{MSE} / (\Delta^2/12)$ (ba mô hình cho cùng giá trị tới hai chữ số) và giá trị mà
 Mục~\ref{sec:B4} dự đoán.}
 \label{tab:A3}
@@ -51,7 +51,7 @@ Cấu hình & Bit/trọng số & Qwen3.5-0.8B & Qwen3.5-4B & Gemma 4 E2B & đo �
 
 \begin{itemize}
   \item \emph{Sai số tỉ lệ với bước.} Từ $8$ bit xuống $4$ bit, sai số trung vị tăng khoảng $18{,}1$ lần ở
-        kiểu đối xứng và $17{,}0$ lần ở kiểu bất đối xứng, đúng bằng tỉ số của bước: $127/7 \approx 18{,}1$
+        kiểu đối xứng và $17{,}0$ lần ở kiểu bất đối xứng, khớp với tỉ số của bước: $127/7 \approx 18{,}1$
         và $255/15 = 17$.
   \item \emph{Khớp dự đoán của B4.} Trung vị của $\mathrm{MSE}/(\Delta^2/12)$ nằm trong $0{,}97$--$0{,}99$,
         sát $(g-1)/g$ và $(g-2)/g$: phần tử đặt bước được biểu diễn chính xác nên không đóng góp sai số.
@@ -64,8 +64,8 @@ Cấu hình & Bit/trọng số & Qwen3.5-0.8B & Qwen3.5-4B & Gemma 4 E2B & đo �
 Đánh đổi theo cỡ nhóm và sai số theo độ sâu: xem Phụ lục, phần bổ sung cho A3.
 
 \paragraph{Đối chiếu với thư viện chuẩn.}
-Phép so làm trên cùng từng ma trận trọng số, với bitsandbytes.
-Thư viện:~\cite{bitsandbytes}; kiểu INT8 theo~\cite{dettmers2022llmint8}, kiểu NF4 theo~\cite{dettmers2023qlora}.
+Phép so làm trên từng ma trận trọng số, với thư viện bitsandbytes~\cite{bitsandbytes}
+(kiểu INT8, $8$ bit, theo~\cite{dettmers2022llmint8}; kiểu NF4, $4$ bit, theo~\cite{dettmers2023qlora}).
 \begin{itemize}
   \item \emph{INT8.} Mã nguyên $8$ bit của bản tự cài (đối xứng, mỗi hàng một nhóm) trùng mã của hàm lượng
         tử hóa theo hàng của thư viện ở ít nhất $99{,}96\%$ số phần tử, tại mọi lớp của hai mô hình Qwen và
@@ -73,8 +73,8 @@ Thư viện:~\cite{bitsandbytes}; kiểu INT8 theo~\cite{dettmers2022llmint8}, k
         báo cáo này của Gemma: tháp thị giác (thấp nhất $99{,}92\%$) và tháp âm thanh (thấp nhất $86{,}2\%$).
         Nguyên nhân ở tháp âm thanh chưa được kiểm chứng.
   \item \emph{NF4.} Dùng bảng mức của thư viện, bản tự cài tái hiện trọng số NF4 ở cả $1\,107$ lớp của ba mô
-        hình, lệch không quá $3{,}5 \times 10^{-4}$ lần $\max |W|$. NF4 có sai số bình phương nhỏ hơn $4$
-        bit đối xứng đều ở mọi lớp ngôn ngữ (trung vị tỉ số MSE $1{,}45$; $1{,}42$; $1{,}48$), còn $4$ bit
+        hình, lệch không quá $3{,}5 \times 10^{-4}$ lần $\max |W|$. Ở mọi lớp ngôn ngữ, NF4 có sai số bình phương nhỏ hơn
+        kiểu $4$ bit đối xứng (trung vị tỉ số MSE so với NF4: $1{,}45$; $1{,}42$; $1{,}48$), còn $4$ bit
         bất đối xứng thì ngang NF4 ($0{,}98$; $0{,}97$; $0{,}99$).
   \item \emph{Mã độc lập.} Một bản cài lại bằng NumPy cho mã trùng \texttt{src/quant/ptq.py} ở cả $240$
         trường hợp thử, và $|w - \hat w| \le \Delta/2$ ở mọi phần tử. Bộ kiểm thử có $91$ test.

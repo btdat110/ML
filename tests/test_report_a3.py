@@ -325,4 +325,4 @@ def test_a3_real_numbers_in_b4_and_frame():
     peak = [{round(r["layer"][m, k]["x_peak_over_rms_trung_vi"]) for k in REAL_OWN.values()} for m in REAL_MODELS]
     assert all(len(p) == 1 for p in peak) and "gấp " + "; ".join(f"${p.pop()}$" for p in peak) + " lần căn trung bình bình phương" in b4
     intro = flat(body(tex("00_mo_dau.tex")))
-    assert "hai mô hình Qwen đổi lựa chọn ở $3$ trên $500$ câu, đều là thế gần hòa" in intro
+    assert "mỗi mô hình Qwen đổi lựa chọn ở $3$ trên $500$ câu, đều là thế gần hòa" in intro

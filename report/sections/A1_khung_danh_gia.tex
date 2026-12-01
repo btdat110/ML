@@ -51,8 +51,8 @@ Bảng~\ref{tab:A1-vi-tri} tóm tắt lượt chấm chính: $5\,713$ câu, mỗ
 \begin{table}[h]
 \centering
 \small
-\caption{Lượt chấm chính (FP16). ``Gốc'': chỉ chấm thứ tự phương án của đề. ``Chênh'': hiệu giữa độ chính xác
-lớn nhất và nhỏ nhất theo vị trí của đáp án đúng. $\chi^2$: tần suất chọn bốn vị trí so với phân bố đều
+\caption{Lượt chấm chính (FP16: số thực $16$ bit). ``Gốc'': chỉ chấm thứ tự phương án của đề. ``Chênh'': hiệu giữa độ chính xác
+lớn nhất và nhỏ nhất theo vị trí của đáp án đúng (từ số chưa làm tròn). $\chi^2$: tần suất chọn bốn vị trí so với phân bố đều
 ($3$ bậc tự do).}
 \label{tab:A1-vi-tri}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
@@ -76,7 +76,7 @@ Gemma 4 E2B & $0{,}582$ & $0{,}578 \pm 0{,}004$ & $0{,}599$ & $0{,}493$ & $25{,}
   \item \emph{Trung bình qua hoán vị che mất thiên lệch.} Độ chính xác của từng hoán vị chỉ dao động
         $\pm 0{,}004$, vì mỗi hoán vị đều trộn đủ bốn vị trí của đáp án. Phải tách theo vị trí mới thấy độ
         chênh $0{,}12$--$0{,}31$. Độ lệch chuẩn này cũng không phải độ lệch chuẩn qua các lần chạy: phép
-        chấm là tất định.
+        chấm không ngẫu nhiên.
   \item \emph{Khử thiên lệch có lợi.} Trung bình xác suất qua bốn hoán vị tăng độ chính xác $1{,}7$ đến
         $3{,}4$ điểm phần trăm so với chỉ chấm thứ tự gốc. Giá phải trả là bốn lượt chấm mỗi câu.
   \item \emph{Mô hình nhỏ thiếu nhất quán.} Qwen3.5-0.8B chỉ chọn cùng một nội dung ở cả bốn hoán vị với

@@ -47,6 +47,81 @@ SUA_CO_CHU_Y = {
                        {"0{,}014", "0{,}021", "0{,}55", "0{,}75", "0{,}9", "0{,}9995", "18", "186", "1\\,104", "248", "276", "36", "44", "92"}),
     "D3_danh_gia": (("Cách chấm là tất định, nên chạy lại cho đúng các con số cũ",), set()),
 }
+# Dòng của bản đầy đủ được SỬA sau lượt đọc soát thân bài ngày 01/12/2026 (ký hiệu chưa định nghĩa, câu cụt, lời văn mạnh hơn
+# số liệu, chữ "tháng phát hành" ở D2(c), viết tắt, gọi tên bảng, chú giải thuật ngữ, ...): mục -> cụm nhận ra từng dòng gốc.
+SUA_DOC_SOAT_2026_12_01 = {
+    "A1_khung_danh_gia": (
+        "\\caption{Lượt chấm chính (FP16). ``Gốc'': chỉ chấm thứ tự phương án của ",
+        "lớn nhất và nhỏ nhất theo vị trí của đáp án đúng. $\\chi^2$: tần suất chọ",
+        "chấm là tất định.",
+    ),
+    "A2_conformal": (
+        "thành phần hiệu chuẩn ($n$ câu) và phần kiểm tra. Với hàm điểm $s$, đặt ",
+        "\\item \\emph{LAC}: $s(x, y) = 1 - \\hat p(y \\mid x)$. Tập dự đoán gồm mọi ",
+        "\\item \\emph{APS}: xếp các phương án theo xác suất giảm dần;",
+        "($U = 1$) cũng được cài để so sánh.",
+        "từng phương án. Phép đối chiếu này chỉ phủ LAC. Với APS, chúng tôi so vớ",
+    ),
+    "A3_luong_tu_hoa": (
+        "\\caption{Sai số tái tạo trên trọng số, nhóm $64$: trung vị qua các lớp c",
+        "kiểu đối xứng và $17{,}0$ lần ở kiểu bất đối xứng, đúng bằng tỉ số của b",
+        "Phép so làm trên cùng từng ma trận trọng số, với bitsandbytes.",
+        "hình, lệch không quá $3{,}5 \\times 10^{-4}$ lần $\\max |W|$. NF4 có sai s",
+        "bit đối xứng đều ở mọi lớp ngôn ngữ (trung vị tỉ số MSE $1{,}45$; $1{,}4",
+    ),
+    "A4_specdec": (
+        "câu trả lời, xác suất lớn nhất $0{,}40$), $500$ lần lấy mẫu với $\\gamma ",
+        "khác $p$ ($\\chi^2 = 7{,}0$, $4$ bậc tự do, $p = 0{,}136$) và khác hẳn $q",
+        "\\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\\hat a$: (token được n",
+        "bước của mô hình đích, trong khi lý thuyết cần $c$ nhỏ hơn hẳn $\\hat a$.",
+        "Các số trên đo trên câu mẫu ngắn. Phép đo trên câu thi thật, mức phân hó",
+    ),
+    "B4_quant_error": (
+        "Đặt $e_i = w_i - \\hat w_i$. Theo bất đẳng thức tam giác rồi Bổ đề~\\ref{l",
+        "Bất đẳng thức thứ hai thành đẳng thức khi $|e_i| = \\Delta/2$ ở mọi $i$ c",
+        "thức thứ nhất thành đẳng thức khi mọi số hạng $e_i x_i$ khác $0$ cùng dấ",
+        "Cận của Định lý~\\ref{thm:B4bound} đạt được, nhưng chỉ khi mọi sai số đều",
+        "$x$. Sai số điển hình theo Định lý~\\ref{thm:B4typical} là",
+        "cận xấu nhất nó thêm $(\\Delta/2) M$; trong sai số điển hình nó thêm $M^2",
+        "tức tác động theo \\emph{bình phương}.",
+    ),
+    "B6_mcnemar": (
+        "Ước lượng của hiệu hai độ chính xác là $\\hat D = (n_{10} - n_{01})/n$ tr",
+        "nhau là ở phương sai của nó.",
+        "$A_i - B_i$ của từng câu. Phương sai của $\\hat D$ nhỏ đi $1 - \\rho$ lần,",
+    ),
+    "C1_bo_nho": (
+        "$16 \\times 10^{9}$ byte; trường hợp $16$ GiB được xét riêng ở phần kết l",
+        "\\item \\textbf{INT8 và INT4 vừa}, còn dư $6{,}853$ GB và $10{,}353$ GB. P",
+    ),
+    "D1_du_lieu": (
+        "Hệ quả: phân tích theo mức độ ở D3 được chạy hai lần, có và không có Địa",
+    ),
+    "D2_ghi_nho": (
+        "trên $95\\%$ của $D$ là $0{,}8\\%$ / $1{,}1\\%$ / $1{,}5\\%$: nếu có kiểu nh",
+        "``không khác có ý nghĩa''. Hai mô hình dùng để thử, Qwen3.5-0.8B và Gemm",
+        "Viết lại đề bài, giữ nguyên phương án và đáp án, không làm hai mô hình d",
+        "Gemma 4 E2B có mốc dữ liệu công bố là tháng $1/2025$. Qwen3.5 không công",
+        "$3/2026$, làm \\emph{cận trên} của mốc.",
+        "Trên $1\\,072$ câu của đề 2025--2026, không mô hình nào làm kém hơn ở các",
+        "lớn. Với Qwen3.5, nó dựa trên giả định về mốc thật. Và nó nói về đề 2025",
+        "cho mô hình lợi thế nào, với cận trên từ $0{,}8\\%$ đến $1{,}5\\%$ số câu;",
+        "làm độ chính xác giảm; (c) trên đề 2025--2026, mô hình không làm kém hơn",
+        "của nó. Ba phép thử bù cho nhau. Phần (a) và (b) thấy được hiệu cỡ $0{,}",
+    ),
+    "D3_danh_gia": (
+        "báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson cho việc bộ câu ",
+        "Cả ba hiệu đều có ý nghĩa: Qwen3.5-4B hơn Gemma 4 E2B, và Gemma 4 E2B hơ",
+        "\\item \\textbf{Độ phủ đạt mục tiêu trên cả bộ.} Cả $12$ độ phủ trung bình",
+        "\\item \\textbf{Lịch sử và Địa lí bị phủ thiếu} ở $10$ trên $12$ ô của hai",
+    ),
+    "D4_trien_khai": (
+        "phương pháp delta.}",
+    ),
+}
+for _ten, _cum in SUA_DOC_SOAT_2026_12_01.items():
+    _c0, _s0 = SUA_CO_CHU_Y.get(_ten, ((), set()))
+    SUA_CO_CHU_Y[_ten] = (tuple(_c0) + tuple(_cum), _s0)
 # Phần VIẾT THÊM vào phụ lục sau khi rút gọn (không có trong bản đầy đủ): mục -> nhãn của \subsection viết thêm. Từ dòng
 # \subsection mang nhãn đó tới hết tệp là nội dung mới, có test dò số riêng; các con số của nó được coi là số gốc, nên câu
 # tóm tắt ở thân bài vẫn bị bắt nếu gõ một số không có trong phần viết thêm.

@@ -39,8 +39,8 @@ thông thường.
         token khi hai ứng viên gần hòa. Với mô hình đích INT8, độ lệch này lên tới $3{,}4$ và chỉ $5/10$ câu
         trùng; Mục~\ref{sec:D4} xét riêng hiện tượng đó.
   \item \emph{Mô hình thật, nhiệt độ $1$.} Tại một vị trí mà mô hình đích còn phân vân (vị trí $20$ của một
-        câu trả lời, xác suất lớn nhất $0{,}40$), $500$ lần lấy mẫu với $\gamma = 1$ cho phân phối không
-        khác $p$ ($\chi^2 = 7{,}0$, $4$ bậc tự do, $p = 0{,}136$) và khác hẳn $q$ ($\chi^2 = 4\,399$,
+        câu trả lời, xác suất lớn nhất $0{,}40$), $500$ lần lấy mẫu với $\gamma = 1$ không bác bỏ
+        phân phối đích ($\chi^2 = 7{,}0$, $4$ bậc tự do, $p = 0{,}136$) và bác bỏ phân phối nháp ($\chi^2 = 4\,399$,
         $7$ bậc tự do, $p \approx 0$). Tỉ lệ nhận đo được là $64/500 = 0{,}128$, so với
         $1 - d_{\mathrm{TV}}(p, q) = 0{,}129$ tính từ hai phân phối. Phép thử này chỉ làm ở một vị trí của
         một câu.
@@ -53,7 +53,7 @@ Lượt đo dùng $10$ câu mẫu tự đặt (không phải câu thi), $40$ tok
 \begin{table}[h]
 \centering
 \small
-\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\hat a$: (token được nhận)/(token được xét). Token mỗi vòng
+\caption{Cặp FP16--FP16, nhiệt độ $0$, Tesla T4. $\hat a$: (token được nhận)/(token được xét). Một vòng là một lượt nháp--chấm của B3; token mỗi vòng
 theo lý thuyết là $(1 - \hat a^{\gamma+1})/(1 - \hat a)$ (Định lý~\ref{thm:B3}). Tăng tốc so với giải mã thường
 ($64{,}3$ ms/token).}
 \label{tab:A4}
@@ -76,7 +76,7 @@ $6$ & $0{,}812$ & $3{,}77$ & $4{,}08$ & $101{,}2$ & $0{,}635 \pm 0{,}007$ \\
   \item \emph{Mô hình nháp đoán đúng khoảng $80\%$ số token, nhưng vẫn chậm hơn giải mã thường.} Với cặp
         FP16, hệ số tăng tốc nằm trong $0{,}59$--$0{,}71$ ở cả mười cấu hình (hai nhiệt độ, năm giá trị
         $\gamma$). Lý do là mô hình nháp không rẻ: một bước của nó tốn $c \approx 0{,}70$--$0{,}75$ lần một
-        bước của mô hình đích, trong khi lý thuyết cần $c$ nhỏ hơn hẳn $\hat a$.
+        bước của mô hình đích, chỉ thấp hơn $\hat a$ một chút (Mục~\ref{sec:B3} cần $c < \hat a$).
   \item \emph{Hai khoản chi phí mà công thức lý tưởng bỏ qua.} Một lượt gọi mô hình đích trên một token tốn
         $61$ ms, trên $2$ đến $17$ token tốn $86$--$91$ ms (gấp $1{,}47$ lần); thêm khoản chụp trạng thái.
         Mô hình chi phí có hai khoản này lệch số đo $1$--$4\%$; công thức lý tưởng thì cao hơn số đo
@@ -86,6 +86,6 @@ $6$ & $0{,}812$ & $3{,}77$ & $4{,}08$ & $101{,}2$ & $0{,}635 \pm 0{,}007$ \\
 \end{itemize}
 
 \paragraph{Giới hạn.}
-Các số trên đo trên câu mẫu ngắn. Phép đo trên câu thi thật, mức phân hóa, $160$ token mỗi câu nằm ở
+Các số trên đo trên câu mẫu ngắn. Phép đo trên câu thi thật, nhóm phân hóa (Mục~\ref{sec:D1}), $160$ token mỗi câu nằm ở
 Mục~\ref{sec:D4} (Bảng~\ref{tab:D4-spec}) và cho cùng kết luận: $0{,}737 \pm 0{,}008$ với mô hình đích FP16,
 $1{,}484 \pm 0{,}017$ với INT8. Cài đặt chưa có lấy mẫu top-$k$, top-$p$.

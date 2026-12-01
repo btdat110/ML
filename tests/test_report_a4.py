@@ -83,7 +83,7 @@ def test_a4_speed_text():
     assert 0.78 < min(accs) and max(accs) < 0.82 and "khoảng $80\\%$ số token" in t
     assert "Lượt đo dùng $10$ câu mẫu tự đặt (không phải câu thi), $40$ token mỗi câu, lặp $5$ lần" in t
     assert "trên $2$ đến $17$ token" in t and "Với $160$ token mỗi câu ở D4, độ lệch dưới $1\\%$" in t
-    assert "mức phân hóa, $160$ token mỗi câu" in t
+    assert "nhóm phân hóa (Mục~\\ref{sec:D1}), $160$ token mỗi câu" in t
     for s in A4_D4:
         assert s in t and s in flat(body(tex("D4_trien_khai.tex")))
 

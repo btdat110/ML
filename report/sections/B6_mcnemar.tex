@@ -54,8 +54,8 @@ thức giá trị xác suất, ví dụ và mô phỏng (số giả định), l�
 cài đặt nằm ở Phụ lục (phần bổ sung cho B6).
 
 \paragraph{Vì sao kiểm định ghép cặp mạnh hơn.}
-Ước lượng của hiệu hai độ chính xác là $\hat D = (n_{10} - n_{01})/n$ trong cả hai thiết kế; khác
-nhau là ở phương sai của nó.
+Ước lượng của hiệu hai độ chính xác là $\hat D = \widehat{\mathrm{acc}}_A - \widehat{\mathrm{acc}}_B$ trong cả hai
+thiết kế; khác nhau là ở phương sai của nó.
 
 \begin{theorem}\label{thm:B6var}
 Khi hai mô hình được chấm trên cùng $n$ câu,
@@ -88,13 +88,14 @@ Từ đó có ba ý:
 \begin{itemize}
   \item \emph{Độ khó của câu hỏi là nguồn biến động chung.} Câu dễ thì cả hai mô hình thường đúng,
         câu khó thì cả hai thường sai, nên $\rho > 0$. Phần biến động này triệt tiêu trong hiệu
-        $A_i - B_i$ của từng câu. Phương sai của $\hat D$ nhỏ đi $1 - \rho$ lần, tương đương với
+        $A_i - B_i$ của từng câu. Phương sai của $\hat D$ chỉ còn $1 - \rho$ lần, tương đương với
         việc có $n/(1 - \rho)$ câu trong thiết kế hai mẫu độc lập.
   \item \emph{Dùng kiểm định hai tỉ lệ độc lập cho dữ liệu ghép cặp là sai giả thiết.} Kiểm định
         đó ước lượng phương sai bằng $2 \bar p (1 - \bar p)/n$, với $\bar p$ là trung bình hai độ
         chính xác, tức bỏ qua số hạng hiệp phương sai. Trên cùng một bảng số liệu,
         \[
           \frac{z_{\text{McNemar}}}{z_{\text{độc lập}}}
+          = \frac{(n_{10} - n_{01})/\sqrt{n_{10} + n_{01}}}{\hat D \big/ \sqrt{2 \bar p (1 - \bar p)/n}}
           = \sqrt{\frac{2 \bar p (1 - \bar p)}{(n_{10} + n_{01})/n}} ,
         \]
         lớn hơn $1$ khi tỉ lệ câu lệch nhỏ hơn mức của hai mô hình độc lập. Kiểm định độc lập khi

@@ -8,17 +8,17 @@ chiếu với thư viện chuẩn.
 
 \paragraph{Thuật toán.}
 Đầu vào là xác suất khử thiên lệch $\hat p(\cdot \mid x)$ của A1 (Mục~\ref{sec:A1}). Tập câu hỏi được chia
-thành phần hiệu chuẩn ($n$ câu) và phần kiểm tra. Với hàm điểm $s$, đặt $S_i = s(X_i, Y_i)$ trên phần hiệu
+thành phần hiệu chuẩn ($n$ câu) và phần kiểm tra. Với mức sai $\alpha$ và hàm điểm $s$, đặt $S_i = s(X_i, Y_i)$ trên phần hiệu
 chuẩn, $k = \lceil (n+1)(1-\alpha) \rceil$, và $\hat q$ là giá trị nhỏ thứ $k$ của $S_1, \dots, S_n$
 ($\hat q = +\infty$ nếu $k > n$). Tập dự đoán là $C(x) = \{y : s(x, y) \le \hat q\}$. Hai hàm điểm:
 \begin{itemize}
-  \item \emph{LAC}~\cite{sadinle2019least}: $s(x, y) = 1 - \hat p(y \mid x)$. Tập dự đoán gồm mọi phương án có xác suất không dưới
+  \item \emph{LAC} (least ambiguous set-valued classifier)~\cite{sadinle2019least}: $s(x, y) = 1 - \hat p(y \mid x)$. Tập dự đoán gồm mọi phương án có xác suất không dưới
         $1 - \hat q$: một ngưỡng chung cho mọi câu.
-  \item \emph{APS}~\cite{romano2020classification}: xếp các phương án theo xác suất giảm dần;
+  \item \emph{APS} (adaptive prediction sets)~\cite{romano2020classification}: xếp các phương án theo xác suất giảm dần;
         $s(x, y) = \sum_{y' \text{ xếp trên } y} \hat p(y' \mid x) + U \cdot \hat p(y \mid x)$ với
         $U \sim \mathrm{Uniform}(0, 1)$ rút riêng cho từng câu. Tập dự đoán lấy dần các phương án từ trên
         xuống cho tới khi tổng xác suất chạm ngưỡng, nên câu khó nhận tập lớn hơn câu dễ. Bản tất định
-        ($U = 1$) cũng được cài để so sánh.
+        ($U = 1$) cũng được cài.
 \end{itemize}
 Bảo đảm $1 - \alpha \le \Pr(Y \in C(X)) \le 1 - \alpha + 1/(n+1)$ được chứng minh ở Mục~\ref{sec:B1}. Mã
 (\texttt{src/conformal/split.py}) chỉ dùng NumPy. Một chi tiết nhỏ nhưng có thật: tính
@@ -46,7 +46,7 @@ trước khi làm tròn lên và được đối chiếu với số học hữu 
 Tập dự đoán LAC của nhóm được so với lớp \texttt{SplitConformalClassifier} của thư viện MAPIE~\cite{mapie} (bản 1.6.0,
 chế độ dùng mô hình đã có sẵn) trên dữ liệu thật: ba mô hình, hai mức
 $\alpha \in \{0{,}05;\ 0{,}1\}$, $2\,857$ câu kiểm tra của cách chia đầu tiên. Cả $17\,142$ tập trùng nhau
-từng phương án. Phép đối chiếu này chỉ phủ LAC. Với APS, chúng tôi so với một cài đặt thứ hai viết độc lập
+từng phương án. Phép đối chiếu này chỉ phủ LAC. Với APS, nhóm so với một cài đặt thứ hai viết độc lập
 (\texttt{tools/soat\_a2.py}): $36\,561$ tập trên dữ liệu ngẫu nhiên và $14\,285$ tập cho mỗi mô hình, mỗi
 mức $\alpha$ trên dữ liệu thật đều trùng nhau.
 

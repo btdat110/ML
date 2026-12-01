@@ -37,13 +37,13 @@ phương án của kỳ thi tốt nghiệp THPT các năm 2017--2023; $1\,072$ c
 
 \paragraph{Về tính tái lập.}
 Seed cố định là $12$. Phép chấm theo log-xác suất không có bước ngẫu nhiên: một lần chấm lại ở phiên máy
-khác trùng từng bit; một lần khác, hai mô hình Qwen đổi lựa chọn ở $3$ trên $500$ câu, đều là thế gần hòa
+khác trùng từng bit; một lần khác, mỗi mô hình Qwen đổi lựa chọn ở $3$ trên $500$ câu, đều là thế gần hòa
 (Phụ lục, bổ sung cho A3). Vì vậy yêu cầu ``trung bình $\pm$ độ lệch chuẩn qua năm lần chạy'' được thực hiện ở những
 nơi có nguồn ngẫu nhiên thật: năm cách chia hiệu chuẩn và kiểm tra cho conformal, năm lượt đo cho thời gian;
 độ bất định của độ chính xác được báo bằng khoảng tin cậy. Các lựa chọn có thể ảnh hưởng tới kết quả (định
-dạng trả lời, số token nháp $\gamma$, quy tắc cho lượt chấm hỏng) được chọn trên phần dữ liệu tách riêng
-hoặc chốt trước khi xem kết quả; chỗ nào chốt sau thì báo cáo nói rõ. Mỗi con số trong báo cáo được một
-test tự động dò lại từ số đếm gốc, và các số đo đã được tính lại độc lập từ tệp kết quả thô.
+dạng trả lời, số token nháp $\gamma$, quy tắc cho lượt chấm hỏng) được chọn trên một phần nhỏ dữ liệu thử
+hoặc chốt trước khi xem kết quả; chỗ nào chốt sau thì báo cáo nói rõ. Các con số trong báo cáo được
+test tự động dò lại, phần lớn từ số đếm gốc; số đo còn tệp kết quả thô đã được tính lại độc lập.
 
 \paragraph{Cách đọc.}
 Thân bài tự đủ nghĩa. Phụ lục giữ nguyên văn các nhận xét, bảng và phép kiểm bổ sung đã rút khỏi thân bài

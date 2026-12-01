@@ -9,7 +9,7 @@ câu cần lập luận dài.
 \paragraph{Thiết lập.}
 Mô hình được đo là mô hình đích Qwen3.5-4B, trên Colab với GPU Tesla T4.
 INT8 (LLM.int8~\cite{dettmers2022llmint8}) và INT4 (NF4~\cite{dettmers2023qlora}) là hai chế độ của bitsandbytes~\cite{bitsandbytes}; phần tự cài ở A3 là lượng tử hóa mô phỏng, không
-giảm bộ nhớ, nên không dùng ở đây. Độ chính xác và ECE~\cite{guo2017calibration} được chấm lại trên $5\,713$ câu của D3, so ghép cặp
+giảm bộ nhớ, nên không dùng ở đây. Độ chính xác và ECE (sai số hiệu chuẩn kỳ vọng)~\cite{guo2017calibration} được chấm lại trên $5\,713$ câu của D3, so ghép cặp
 bằng McNemar (Bonferroni); độ trễ và bộ nhớ đo trong cùng một phiên, trung bình $\pm$ độ lệch chuẩn qua $5$ lượt.
 
 \paragraph{Độ chính xác và hiệu chuẩn.}
@@ -33,7 +33,7 @@ khoảng cách biến phân toàn phần trung bình giữa $\bar p$ của chế
 \label{tab:D4-acc}
 \end{table}
 
-INT8 giữ được độ chính xác, INT4 mất khoảng một điểm: FP16 $-$ INT8 $= +0{,}0028$ ($p = 0{,}82$), FP16 $-$ INT4
+Bảng~\ref{tab:D4-acc}: INT8 không khác FP16 có ý nghĩa, INT4 thì thấp hơn: FP16 $-$ INT8 $= +0{,}0028$ ($p = 0{,}82$), FP16 $-$ INT4
 $= +0{,}0117$ ($p = 0{,}0022$; $p$ của McNemar, đã nhân ba). Câu bị đổi dự đoán phần lớn là câu FP16 vốn gần hòa
 ($82{,}4\%$ với INT4 và $93{,}1\%$ với INT8 có độ tự tin FP16 không quá $0{,}5$). Cả ba chế độ đều thiếu tự tin
 và có ECE dưới $0{,}04$. Chi tiết ở Phụ lục (phần bổ sung cho D4).
@@ -57,11 +57,11 @@ FP16, đo lại cuối phiên & $170{,}1 \pm 1{,}6$ & $152{,}5 \pm 0{,}6$ & $62{
 \caption{D4: độ trễ và bộ nhớ GPU của Qwen3.5-4B trong một phiên Colab T4, lô một chuỗi; trung bình $\pm$ độ
 lệch chuẩn qua $5$ lượt. TTFT là thời gian từ lúc đọc prompt đến khi có token đầu tiên; ``giải mã'' là thời
 gian mỗi bước sinh có cache, không gồm TTFT. ``So với FP16'' là tỉ số của cột giải mã, kèm sai số chuẩn theo
-phương pháp delta.}
+phương pháp delta. Các tỉ số trong lời văn tính từ số đo chưa làm tròn.}
 \label{tab:D4-do}
 \end{table}
 
-bitsandbytes đổi tốc độ lấy bộ nhớ: bộ nhớ sau khi tải còn $0{,}390$ (INT4) và $0{,}573$ (INT8) lần FP16, nhưng
+bitsandbytes đổi tốc độ lấy bộ nhớ (Bảng~\ref{tab:D4-do}): bộ nhớ sau khi tải còn $0{,}390$ (INT4) và $0{,}573$ (INT8) lần FP16, nhưng
 giải mã chậm đi $1{,}30$ và $3{,}41$ lần. Hai lần đo FP16 trong phiên lệch nhau không quá $2{,}3\%$, nhỏ hơn hẳn
 các hiệu giữa ba chế độ.
 
@@ -93,7 +93,7 @@ mô hình nháp chia cho thời gian một token của giải mã thường. C�
 \label{tab:D4-spec}
 \end{table}
 
-Chỉ mô hình đích INT8 được tăng tốc; với đích FP16 và INT4, speculative decoding làm chậm đi. Nguyên nhân nằm ở
+Chỉ mô hình đích INT8 được tăng tốc (Bảng~\ref{tab:D4-spec}); với đích FP16 và INT4, speculative decoding làm chậm đi. Nguyên nhân nằm ở
 chi phí, không ở tỉ lệ chấp nhận: một lượt gọi mô hình nháp tốn bằng $0{,}83$ lần một token của đích FP16, và khi
 $c \ge \hat a$ thì không $\gamma$ nào có lợi (Mục~\ref{sec:B3}); với INT4, $c < \hat a$ mà vẫn chậm đi vì
 một lượt chấm nhiều token của mô hình đích tốn gấp $1{,}46$ lần một bước giải mã thường. INT8 có speculative

@@ -11,19 +11,20 @@
         nghĩa theo kiểm định McNemar ghép cặp.
   \item \emph{Không thấy dấu hiệu ghi nhớ đề, trong giới hạn độ nhạy của phép thử.} Cả ba phép thử (hoán vị
         phương án, viết lại đề bài, so câu trước và sau mốc dữ liệu) đều cho kết quả không khác có ý nghĩa.
-        Phép thử viết lại đề phát hiện được mức tụt từ $0{,}0226$; $0{,}0183$; $0{,}0217$; phép thử sau mốc
+        Phép thử viết lại đề chỉ bắt được mức tụt từ $0{,}0226$; $0{,}0183$; $0{,}0217$ trở lên; phép thử sau mốc
         kém nhạy hơn nhiều ($0{,}152$; $0{,}099$; $0{,}096$).
   \item \emph{Conformal giữ đúng độ phủ trên cả bộ, nhưng không đều giữa các môn.} Ở $\alpha = 0{,}1$, tập dự
         đoán LAC đạt độ phủ $0{,}900$; $0{,}903$; $0{,}900$ với trung bình $2{,}69$; $1{,}69$; $2{,}27$
-        phương án. Lịch sử và Địa lí bị phủ thiếu; hiệu chuẩn riêng từng môn đưa số ô phủ thiếu rõ về không.
+        phương án. Lịch sử và Địa lí bị phủ thiếu; hiệu chuẩn riêng từng môn đưa số ô bị phủ thiếu rõ về không.
   \item \emph{Lượng tử hóa bằng bitsandbytes giảm bộ nhớ nhưng làm chậm trên T4.} Với Qwen3.5-4B ở FP16,
         INT4, INT8: bộ nhớ sau khi tải là $8{,}455$; $3{,}293$; $4{,}848$ GiB; độ chính xác $0{,}7236$;
         $0{,}7119$; $0{,}7208$; giải mã tốn $63{,}5$; $82{,}5$; $216{,}6$ ms mỗi token. INT4 thấp hơn FP16 có ý
         nghĩa thống kê; INT8 thì không khác FP16 có ý nghĩa.
-  \item \emph{Speculative decoding giữ đúng phân phối nhưng chỉ có lợi khi mô hình đích chậm.} Hệ số tăng tốc
-        đo được là $0{,}737 \pm 0{,}008$ với mô hình đích FP16 và $1{,}484 \pm 0{,}017$ với INT8. Phần số
+  \item \emph{Speculative decoding chỉ tăng tốc khi mô hình đích chậm.} Hệ số tăng tốc
+        đo được là $0{,}737 \pm 0{,}008$ với mô hình đích FP16 và $1{,}484 \pm 0{,}017$ với INT8, nhưng với INT8
+        đầu ra không trùng giải mã thường. Phần số
         token mỗi lượt của lý thuyết khớp số đo; phần chi phí thì không, vì mô hình nháp không đủ rẻ và một
-        lượt chấm nhiều token đắt hơn một bước giải mã.
+        lần chấm nhiều token đắt hơn một bước giải mã.
   \item \emph{Kích thước tập dự đoán dùng được làm quy tắc từ chối.} Chỉ trả lời khi tập có đúng một phương
         án, với ngưỡng riêng từng môn, mô hình trả lời $15{,}7\%$; $54{,}8\%$; $36{,}6\%$ số câu với độ
         chính xác $0{,}903$; $0{,}942$; $0{,}888$. Quy tắc này không hơn việc xếp hạng theo độ tự tin; cái

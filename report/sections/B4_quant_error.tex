@@ -50,7 +50,7 @@ $w_i - \hat w_i = s\,(\Delta/2)\operatorname{sign}(x_i)$ với mọi $i$ có $x_
 \end{theorem}
 
 \begin{proof}
-Đặt $e_i = w_i - \hat w_i$. Theo bất đẳng thức tam giác rồi Bổ đề~\ref{lem:halfstep},
+Đặt $e_i = w_i - \hat w_i$. Theo bất đẳng thức tam giác rồi giả thiết $|e_i| \le \Delta/2$,
 \[
   \bigl| w^\top x - \hat w^\top x \bigr|
   = \Bigl| \sum_{i=1}^{d} e_i x_i \Bigr|
@@ -58,8 +58,8 @@ $w_i - \hat w_i = s\,(\Delta/2)\operatorname{sign}(x_i)$ với mọi $i$ có $x_
   \le \frac{\Delta}{2} \sum_{i=1}^{d} |x_i|
   = \frac{\Delta}{2}\, \|x\|_1 .
 \]
-Bất đẳng thức thứ hai thành đẳng thức khi $|e_i| = \Delta/2$ ở mọi $i$ có $x_i \ne 0$; bất đẳng
-thức thứ nhất thành đẳng thức khi mọi số hạng $e_i x_i$ khác $0$ cùng dấu.
+Bất đẳng thức thứ hai thành đẳng thức khi và chỉ khi $|e_i| = \Delta/2$ ở mọi $i$ có $x_i \ne 0$; bất đẳng
+thức thứ nhất thành đẳng thức khi và chỉ khi mọi số hạng $e_i x_i$ khác $0$ cùng dấu. Dấu bằng của định lý cần cả hai.
 \end{proof}
 
 \begin{theorem}[Sai số đầu ra điển hình]\label{thm:B4typical}
@@ -75,8 +75,8 @@ $\mathbb{E}\bigl[(\sum_i e_i x_i)^2\bigr] = \sum_i x_i^2\, \mathbb{E}[e_i^2]
 \end{proof}
 
 \begin{remark}[Cận xấu nhất so với sai số điển hình]
-Cận của Định lý~\ref{thm:B4bound} đạt được, nhưng chỉ khi mọi sai số đều lớn nhất và cùng chiều với
-$x$. Sai số điển hình theo Định lý~\ref{thm:B4typical} là
+Cận của Định lý~\ref{thm:B4bound} đạt được, nhưng chỉ khi mọi sai số đều lớn nhất và mọi số hạng
+$e_i x_i$ cùng dấu. Sai số điển hình theo Định lý~\ref{thm:B4typical} là
 $(\Delta/\sqrt{12})\,\|x\|_2$, nhỏ hơn cận $\sqrt{3}\,\|x\|_1/\|x\|_2$ lần; tỉ số này có thể lên tới
 $\sqrt{3d}$ vì $\|x\|_1 \le \sqrt{d}\,\|x\|_2$. Lý do: các sai số trái dấu triệt tiêu nhau, nên tổng
 của $d$ số hạng độc lập tăng như $\sqrt{d}$ chứ không như $d$.
@@ -87,8 +87,8 @@ Sai số đầu ra là $\sum_i e_i x_i$: sai số $e_i$ của mỗi trọng số
 tương ứng. Bước $\Delta$ chỉ được đặt theo trọng số, nên mọi $e_i$ có cùng cỡ dù $x_i$ lớn hay nhỏ.
 \begin{itemize}
   \item Một tọa độ có $|x_j| = M$ rất lớn khuếch đại sai số của đúng một trọng số lên $M$ lần. Trong
-        cận xấu nhất nó thêm $(\Delta/2) M$; trong sai số điển hình nó thêm $M^2$ vào $\|x\|_2^2$,
-        tức tác động theo \emph{bình phương}.
+        cận xấu nhất nó góp $M$ vào $\|x\|_1$; trong sai số điển hình nó góp $M^2$ vào $\|x\|_2^2$,
+        tức theo \emph{bình phương}, nên chiếm tỉ trọng lớn hơn nhiều so với các tọa độ nhỏ.
   \item Khi $M$ lớn hơn chuẩn của phần còn lại của $x$, một số hạng $e_j x_j$ chiếm phần lớn sai số
         và hiệu ứng triệt tiêu ở nhận xét trước không còn: sai số đầu ra gần như bằng sai số của
         một trọng số nhân với $M$.

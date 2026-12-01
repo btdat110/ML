@@ -15,8 +15,8 @@ của bốn lượt sau khi đưa về phương án gốc; dự đoán là phư�
   \item \textbf{Lượt khối xác suất thấp.} Lượt mà bốn chữ cái nhận tổng xác suất dưới $0{,}5$ bị loại khỏi
         trung bình; ngưỡng được chốt trước khi tính. Quy tắc này chỉ đụng tới Gemma 4 E2B: $56$ lượt bị
         loại, $8$ câu không còn lượt nào. Tám câu đó tính là sai, và nhận phân phối đều khi làm conformal.
-  \item \textbf{``Năm lần chạy''.} Cách chấm không có bước ngẫu nhiên; chạy lại cho đúng hoặc sát các con số cũ (Mục~\ref{sec:mo-dau}). Dao động được
-        báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson~\cite{wilson1927probable} cho việc bộ câu là một mẫu hữu hạn, và
+  \item \textbf{``Năm lần chạy''.} Cách chấm không có bước ngẫu nhiên; chạy lại cho đúng hoặc sát các con số cũ (phần Mở đầu). Dao động được
+        báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson~\cite{wilson1927probable} (phản ánh việc bộ câu là một mẫu hữu hạn), và
         trung bình $\pm$ độ lệch chuẩn qua $5$ cách chia hiệu chuẩn/kiểm tra của conformal.
 \end{itemize}
 
@@ -81,7 +81,7 @@ sai số chuẩn của hiệu nếu coi hai mô hình được chấm trên hai 
 \label{tab:D3-mcnemar}
 \end{table}
 
-Cả ba hiệu đều có ý nghĩa: Qwen3.5-4B hơn Gemma 4 E2B, và Gemma 4 E2B hơn Qwen3.5-0.8B. Sai số chuẩn ghép
+Cả ba hiệu ở Bảng~\ref{tab:D3-mcnemar} đều có ý nghĩa: Qwen3.5-4B hơn Gemma 4 E2B, và Gemma 4 E2B hơn Qwen3.5-0.8B. Sai số chuẩn ghép
 cặp nhỏ hơn sai số chuẩn ``độc lập'' từ $19\%$ đến $24\%$. Theo Định lý~\ref{thm:B6var}, phần giảm này đến
 từ hiệp phương sai dương giữa hai mô hình: chúng cùng đúng hoặc cùng sai ở phần lớn số câu.
 
@@ -117,7 +117,7 @@ $\alpha = 0{,}05$ và $0{,}9002$ với $\alpha = 0{,}1$, với độ lệch chu�
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Độ phủ đạt mục tiêu trên cả bộ.} Cả $12$ độ phủ trung bình lệch giá trị lý thuyết không quá
+  \item \textbf{Độ phủ đạt mục tiêu trên cả bộ} (Bảng~\ref{tab:D3-cp}). Cả $12$ độ phủ trung bình lệch giá trị lý thuyết không quá
         $0{,}0035$, nhỏ hơn độ lệch chuẩn lý thuyết của một lần chia.
   \item \textbf{Mô hình chính xác hơn cho tập nhỏ hơn.} Với $\alpha = 0{,}1$, tập LAC có trung bình $2{,}69$ /
         $1{,}69$ / $2{,}27$ phương án, và tỉ lệ tập chỉ có một phương án là $16{,}1\%$ / $54{,}8\%$ /
@@ -130,7 +130,7 @@ Bảo đảm của conformal chỉ đúng khi lấy trung bình trên cả bộ,
 bảng theo môn ở Phụ lục (phần bổ sung cho D3). Với $\alpha = 0{,}1$, độ phủ của tập LAC ở Lịch sử và Địa lí chỉ
 từ $0{,}810$ đến $0{,}872$.
 \begin{itemize}
-  \item \textbf{Lịch sử và Địa lí bị phủ thiếu} ở $10$ trên $12$ ô của hai môn này; hai ô còn lại, của
+  \item \textbf{Lịch sử và Địa lí bị phủ thiếu rõ} (dưới mục tiêu quá hai sai số chuẩn) ở $10$ trên $12$ ô của hai môn này; hai ô còn lại, của
         Qwen3.5-4B với $\alpha = 0{,}1$, cũng dưới mục tiêu ($0{,}872$ và $0{,}871$). Ngược lại, Toán, Vật
         lí và Hóa học được phủ thừa ở hầu hết các ô.
   \item \textbf{Hệ quả.} Ai dùng tập dự đoán cho riêng một môn thì không được dựa vào con số $90\%$ của cả

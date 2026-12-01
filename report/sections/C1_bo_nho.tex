@@ -17,7 +17,7 @@ $4096$) ở FP16, INT8, INT4; so với GPU $16$ GB.
   \item Phần tử của cache là FP16 ($b = 2$ byte) ở cả ba cấu hình, vì lượng tử hóa trọng số không
         đổi kiểu số của kích hoạt (Mục~\ref{sec:B5}).
   \item $1$ GB $= 10^{9}$ byte và $1$ GiB $= 2^{30}$ byte. GPU ``$16$ GB'' được hiểu là
-        $16 \times 10^{9}$ byte; trường hợp $16$ GiB được xét riêng ở phần kết luận.
+        $16 \times 10^{9}$ byte; trường hợp $16$ GiB được xét riêng bên dưới.
 \end{itemize}
 
 \paragraph{Trọng số.}
@@ -67,7 +67,7 @@ của trọng số và của cache, chưa tính bộ nhớ tạm của lượt t
         chứa bộ nhớ tạm của lượt truyền thẳng và phần riêng của thư viện GPU, nên trên thực tế vẫn
         không dùng được hết ngữ cảnh. Với giới hạn $16$ GB, ngữ cảnh dài nhất mà trọng số và cache
         còn vừa là $\lfloor (16 - 14) \times 10^{9} / 2^{19} \rfloor = 3814$ token.
-  \item \textbf{INT8 và INT4 vừa}, còn dư $6{,}853$ GB và $10{,}353$ GB. Phần dư ở INT4 đủ cho
+  \item \textbf{INT8 và INT4 vừa}, còn dư $6{,}853$ GB và $10{,}353$ GB. INT4 chứa được tổng cộng
         $5$ chuỗi cùng dài $4096$ token (mỗi chuỗi một cache $2{,}147$ GB), ở INT8 là $4$ chuỗi.
 \end{itemize}
 
