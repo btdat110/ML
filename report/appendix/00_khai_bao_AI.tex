@@ -1,0 +1,28 @@
+\subsection*{Khai báo sử dụng công cụ AI tạo sinh}
+\label{sec:khai-bao-AI}
+
+Nhóm có dùng công cụ AI tạo sinh trong bài tập này và khai báo phạm vi như sau.
+
+\paragraph{Công cụ.}
+Trợ lý Claude của Anthropic, dùng qua Claude Code; mô hình Claude Fable 5.2 và Claude Opus 5.5, một số bước phụ
+dùng Claude Sonnet 5.5 và Claude Haiku 5.5. Nhóm không dùng công cụ AI tạo sinh nào khác.
+
+\paragraph{Phạm vi sử dụng.}
+\begin{itemize}
+  \item \textbf{Viết mã.} Trợ lý viết phần lớn mã trong kho: các mô-đun ở \texttt{src/}, các notebook chạy trên Colab,
+        các script soát ở \texttt{tools/} và script tái lập \texttt{tai\_lap.py}.
+  \item \textbf{Viết test.} Trợ lý viết bộ kiểm thử ở \texttt{tests/}, gồm test của từng cài đặt và các test dò lại con
+        số của báo cáo từ tệp kết quả.
+  \item \textbf{Soạn chứng minh.} Trợ lý soạn bản nháp sáu chứng minh của Phần B và lời giải bốn bài của Phần C.
+\end{itemize}
+
+\paragraph{Phần do nhóm thực hiện.}
+Nhóm chọn đề tài và ba mô hình, chạy toàn bộ notebook trên Google Colab để lấy số liệu, gõ tay các đề 2025--2026,
+gắn nhãn mức độ cho mẫu câu hỏi, chấm tay mẫu biến thể diễn đạt lại, và quyết định ở các chỗ phải chọn (cách
+xử lý lượt chấm hỏng, mốc dữ liệu, quy tắc từ chối). Nhóm đọc lại, sửa và chịu trách nhiệm về toàn bộ nội dung.
+
+\paragraph{Cách kiểm soát.}
+Không con số nào trong báo cáo do trợ lý tự đưa ra: số đo lấy từ tệp kết quả của các lượt chạy thật, và được test tự
+động dò lại. Danh mục tài liệu tham khảo dựng từ thông tin lấy ở nguồn gốc (Crossref, arXiv, trang kỷ yếu), không
+ghi theo trí nhớ của trợ lý. Các chứng minh được đối chiếu bằng mô phỏng hoặc liệt kê toàn bộ ở những chỗ làm được
+(xem các mục đối chiếu của Phần A và phần bổ sung cho Phần B).
