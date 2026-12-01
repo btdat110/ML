@@ -33,7 +33,8 @@
 \paragraph{Giới hạn.}
 Kết quả là của ba mô hình nhỏ trên một loại GPU. Trong bộ đánh giá chính, $75{,}7\%$ số câu chỉ có đáp án từ
 một nguồn. Nguyên nhân khiến mô hình đích INT8 không tái lập được giải mã thường chưa được xác định. Sai số
-trên đầu ra từng lớp của bản lượng tử hóa tự cài chưa được đo trên câu hỏi thật. Speculative decoding mới
+trên đầu ra từng lớp của bản lượng tử hóa tự cài mới được đo trên $16$ câu, và ảnh hưởng của nó lên cả mô
+hình trên $500$ câu (Mục~\ref{sec:A3}). Speculative decoding mới
 được đo trên một số ít câu. Lựa chọn ngưỡng riêng từng môn cho quy tắc từ chối được đưa ra sau khi xem số
 liệu, nên cần được kiểm lại trên dữ liệu mới.
 
