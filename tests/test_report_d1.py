@@ -337,7 +337,12 @@ def test_d1_placeholders():
     assert "[NHÓM ĐIỀN" not in flat and "[CHỜ" not in flat                  # nhóm trả lời 30/11/2026: hai người gắn nhãn
     assert ("Hai người gắn nhãn độc lập. Đó là hai sinh viên của nhóm, Bùi Trọng Đạt và Nguyễn Văn Nhẫn, "
             "không phải giáo viên bộ môn.") in flat
-    assert sheet.count("[NHÓM ĐIỀN") == 2 and "tên và phiên bản trợ lý AI" in sheet and "điều khoản sử dụng của các trang luyện thi" in sheet
+    # Nhóm trả lời 01/12/2026: không ghi ngày truy cập, chưa đọc điều khoản, chỉ dùng Claude. Datasheet hết chỗ chờ.
+    assert "[NHÓM ĐIỀN" not in sheet and "[CHỜ" not in sheet and "hai chỗ chờ nhóm điền" not in sheet
+    assert "Ngày truy cập từng trang không được ghi lại." in sheet
+    assert "Nhóm chưa đọc điều khoản sử dụng của các trang luyện thi và trang chia sẻ tài liệu" in sheet
+    assert ("Trợ lý đó là Claude của Anthropic, dùng qua Claude Code." in sheet
+            and "Nhóm không dùng trợ lý AI nào khác cho việc gõ và soát đề." in sheet)
     assert "chưa viết" not in sheet and "Bản chưa đủ" not in sheet             # từ 30/11/2026 datasheet đã đủ các mục
 
 

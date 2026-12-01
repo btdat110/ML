@@ -209,7 +209,8 @@ Những điều phải nói rõ:
 - **Bảng đáp án của đề tham khảo THPT 2025** lấy từ bản đăng lại trên trang pháp luật, báo và trang luyện thi (địa chỉ ghi ở dòng `@rem` của từng tệp), chưa so với bản trên cổng của Bộ.
 - **Để soát lời đề**, ngày 29/11/2026 chín tệp PDF đề đúng mã được tải từ `static.prepmoon.com`. Chúng chỉ dùng để đối chiếu và không nằm trong bộ dữ liệu.
 
-**[NHÓM ĐIỀN: ngày truy cập từng trang; đã đọc điều khoản sử dụng của các trang luyện thi và trang chia sẻ tài liệu chưa, và điều khoản đó nói gì về việc dùng lại nội dung.]**
+- **Ngày truy cập từng trang không được ghi lại.** Khi tải đề, nhóm không ghi ngày truy cập; chỉ biết 36 tệp gõ tay hoàn tất ngày 29/11/2026.
+- **Nhóm chưa đọc điều khoản sử dụng của các trang luyện thi và trang chia sẻ tài liệu** (`vietjack.com`, `prepmoon.com`, `loigiaihay.com`, `scribd.com`), nên chưa biết các trang này cho phép dùng lại nội dung tới đâu. Đây là một giới hạn về tuân thủ của tập đề 2025–2026; tập này chỉ dùng trong bài tập và không được phát hành lại (Mục 5).
 
 ### 3.6. Các lớp kiểm của tập đề 2025–2026
 
@@ -229,7 +230,7 @@ Nhóm gõ lại 36 tệp đề: 11 đề tham khảo THPT 2025, 11 đề chính 
    Tính theo câu vào đánh giá: 626 trong 665 câu THPT đã so, 39 câu chưa.
 4. **Giải độc lập.** Mỗi câu được một trợ lý AI giải mà không cho xem đáp án; trợ lý này không thuộc ba mô hình được đánh giá. Ở lượt đầu, lời giải khớp đáp án 660/665 câu THPT. Cả 5 chỗ lệch được lần ra là lỗi gõ lời đề chứ không phải lỗi đáp án, và đã sửa theo đề gốc. Sau mỗi đợt sửa, các câu vừa đổi được giải lại: khớp 60/60, 43/43, 126/126 và 71/71.
 
-   **[NHÓM ĐIỀN: tên và phiên bản trợ lý AI, theo quy định khai báo của môn học.]**
+   Trợ lý đó là Claude của Anthropic, dùng qua Claude Code. Theo nhật ký các phiên làm việc ngày 28–29/11/2026, mô hình là Claude Fable 5.2 và Claude Opus 5.5; một số bước phụ dùng Claude Sonnet 5.5 và Claude Haiku 5.5. Nhóm không dùng trợ lý AI nào khác cho việc gõ và soát đề.
 5. **Đáp án ĐGNL.** Nhóm không tìm được đáp án do đơn vị tổ chức công bố, nên điểm xuất phát là bảng đáp án tham khảo trên trang luyện thi và trang pháp luật. Mỗi câu lệch giữa bảng đó và lời giải độc lập được giải thêm ba lần.
    - **6 đáp án được đổi**, đều ở đề ĐHQG-HCM 2025 (câu 16, 35, 66, 67, 87, 111) và đều là câu có lời giải khách quan (tính toán, ngữ pháp, dữ kiện tra cứu được) mà cả bốn lần giải trùng nhau.
    - **16 câu không xác định được đáp án thì gác lại:** 6 câu của đề ĐHQG-HCM 2025, 5 câu của đề ĐHQG-HCM 2026, 5 câu của đề ĐHQGHN 2025. Lý do ghi ở dòng `@skip` của từng câu (hai phương án cùng bảo vệ được, đề thiếu dữ kiện, hoặc câu đọc hiểu mà lời giải lệch bảng tham khảo).
@@ -265,7 +266,7 @@ Chi tiết từng lần sửa: `data/BAO_CAO_SUA_GOI_LAN_3_2026-11-29.md` và `d
 - **Tệp kết quả không chứa nội dung đề.** Các tệp trong `results/` chỉ ghi mã câu và số liệu.
 - **Tập đánh giá chính đã đóng băng.** Mọi kết quả đã chấm gắn với đúng một tệp qua mã băm (Mục 6). Lỗi phát hiện sau ngày dựng không được sửa vào tệp này; chúng được ghi thành giới hạn (Mục 3.3, 3.4) để các con số trong báo cáo vẫn truy được về đúng dữ liệu đã chấm.
 - **Sửa đề gõ tay.** Mỗi lần sửa một tệp trong `data/raw/manual/` thêm một dòng `@rem` ghi ngày và nội dung sửa; từng đợt sửa có báo cáo trong `data/` (hai tệp nêu ở cuối Mục 3.6). Sau khi sửa, các câu vừa đổi được giải lại độc lập và tệp được dựng lại bằng `src.data.after_cutoff`.
-- **Việc còn mở** khi viết tệp này: hai chỗ chờ nhóm điền ở Mục 3.5 và 3.6; sổ nguồn chưa khớp nguồn thật của 36 tệp gõ tay; robots.txt của phần lớn máy chủ ở Mục 3.5 chưa được lưu; 39 câu THPT và ba đề ĐGNL chưa so với đề gốc; bản `data/raw/manual` trên Drive còn 31 tệp cũ (Mục 6).
+- **Việc còn mở** khi viết tệp này: điều khoản sử dụng của các trang luyện thi và trang chia sẻ tài liệu chưa được đọc (Mục 3.5); sổ nguồn chưa khớp nguồn thật của 36 tệp gõ tay; robots.txt của phần lớn máy chủ ở Mục 3.5 chưa được lưu; 39 câu THPT và ba đề ĐGNL chưa so với đề gốc; bản `data/raw/manual` trên Drive còn 31 tệp cũ (Mục 6).
 
 ## 6. Tái lập
 
