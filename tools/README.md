@@ -118,3 +118,13 @@ Notebook 02 ghi cứng 10 câu mẫu cho Mục 7–8; notebook 18 làm lại hai
 - `tao_tham_chieu_a3.py`: `python3 -I tools/tao_tham_chieu_a3.py <thư mục results/18 tải về> <thư mục bản ghi lượt chấm chính> tools/tham_chieu_a3_cau_that.json`. Chép ba bảng của `a3_cau_that.json` (đã được `soat_nb18.py` tính lại) và tính thêm vài số từ tệp theo từng lớp, từng câu (phân bố độ lệch khi kiểm môi trường, khoảng cách giữa hai phương án dẫn đầu ở các câu đổi lựa chọn, lớp có tỉ số |e|/cận lớn nhất). Tệp ra không chứa mã câu hỏi; `tests/test_report_a3.py` đọc nó để dò hai bảng và lời văn của A3, B4.
 - `kiem_rut_gon.py` có thêm bảng `VIET_THEM`: phần viết thêm vào phụ lục sau khi rút gọn (hiện chỉ có mục đo trên câu hỏi thật của A3). Số trong phần đó được coi là số gốc của mục, nên câu tóm tắt ở thân bài vẫn bị bắt khi ghi một số không có ở đó.
 - `tao_nb18.py`: ô "Kết quả sau khi chạy" đã điền; bản đã chạy trên Drive giữ nguyên, mười ô mã của hai bản trùng nhau.
+
+## Ứng dụng web trình diễn (notebook 19)
+
+Không sinh số liệu nào của báo cáo. Phần lõi ở `src/demo/app.py` (đọc tệp tải lên, chấm bốn thứ tự phương án, tập dự đoán LAC, quy tắc từ chối), test ở `tests/test_demo_app.py`.
+
+| Tệp | Làm gì | Cách chạy |
+|---|---|---|
+| `tao_nb19.py` | sinh notebook 19 (nạp Qwen3.5-4B, tính ngưỡng từ lượt chấm chính, bật giao diện Gradio trên Colab) | `python3 tools/tao_nb19.py notebooks/19_demo_web.ipynb` |
+| `python3 -m src.demo.app` | xem thử giao diện trên máy không có GPU, bằng bộ chấm giả (mọi số là số giả; cần cài `gradio`) | `python3 -m src.demo.app 7860` |
+

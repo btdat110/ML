@@ -208,7 +208,7 @@ def test_pipeline_table_matches_the_notebooks():
     steps = tai_lap.CAC_BUOC
     names = [b["ten"] for b in steps if b["loai"] != "nguoi"]
     on_disk = sorted(p.stem for p in (ROOT / "notebooks").glob("*.ipynb"))
-    assert names == sorted(names) and set(names) == set(on_disk) - {"13_D2b_tao_bien_the_thu"}     # bản 13 đầu đã bị bản v2 thay
+    assert names == sorted(names) and set(names) == set(on_disk) - {"13_D2b_tao_bien_the_thu", "19_demo_web"}     # bản 13 đầu đã bị bản v2 thay; 19 là ứng dụng trình diễn, không sinh số liệu của báo cáo
     for b in steps:
         if b["loai"] == "nguoi":
             continue
