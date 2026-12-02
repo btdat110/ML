@@ -240,7 +240,7 @@ Bảy câu còn lại trong 23 câu gác lại: 5 câu của đề tham khảo T
 
 Còn mở: câu 16 của đề Sinh học mã 0439 có cách đánh số gợi ý đề gốc có hình phả hệ, chưa đối chiếu được.
 
-Chi tiết từng lần sửa: `data/BAO_CAO_SUA_GOI_LAN_3_2026-11-29.md` và `data/BAO_CAO_SOAT_LAI_VA_SUA_2026-11-29.md`.
+Chi tiết từng lần sửa ghi trong hai báo cáo soát của nhóm ngày 29/11/2026 (giữ trên máy của nhóm, không đưa lên kho).
 
 ## 4. Phạm vi sử dụng
 

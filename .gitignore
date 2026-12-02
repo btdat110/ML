@@ -16,6 +16,9 @@ report/*.pdf
 BAN_GIAO*.md
 data/BAO_CAO_KIEM_TRA_LAN_*.md
 data/BAO_CAO_LOI_GOI_DU_LIEU_*.md
+# Hai báo cáo soát và sửa tệp gõ tay ngày 29/11/2026: giữ trên máy, không đưa lên Git (nhóm quyết 02/12/2026).
+data/BAO_CAO_SUA_GOI_LAN_*.md
+data/BAO_CAO_SOAT_LAI_VA_SUA_*.md
 # PDF kế hoạch Bước 0: để ở máy (nhóm quyết 01/12/2026).
 De-tai-12_Buoc-0_Ke-hoach.pdf
 # Báo cáo trên GitHub CHỈ là bản nộp 45 trang (report/main_45.tex, report/ban_45/, sinh bằng tools/dung_ban_45.py).
