@@ -323,7 +323,9 @@ def test_d4_conclusion_numbers():
     flat = flat_d4()
     m = {k: v[0] for k, v in D4_MEM.items()}
     drop = pair_stats(D4_PAIRS[("FP16", "INT4")])["diff"]
-    assert f"FP16 vừa bộ nhớ (${vn(m['FP16'] / GIB, 1)}$ GiB)" in flat and max(v[1] for v in D4_MEM.values()) < 16 * 10 ** 9
+    dinh = {k: v[1] for k, v in D4_MEM.items()}
+    assert (f"FP16 vừa bộ nhớ (${vn(m['FP16'] / GIB, 1)}$ GiB sau khi tải, đỉnh ${vn(dinh['FP16'] / GIB, 1)}$ GiB khi sinh)" in flat
+            and max(dinh.values()) < 16 * 10 ** 9)
     assert (f"INT4 tiết kiệm ${100 * (1 - m['INT4'] / m['FP16']):.0f}\\%$ bộ nhớ, đổi lấy ${vn(100 * drop, 1)}$ điểm phần trăm độ chính xác và giải mã chậm "
             f"${vn(ratio('INT4', 'decode')['ratio'], 1)}$ lần") in flat
     assert f"nhưng chậm ${vn(ratio('INT8', 'decode')['ratio'], 1)}$ lần và tốn bộ nhớ hơn INT4" in flat

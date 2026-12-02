@@ -46,6 +46,12 @@ SUA_CO_CHU_Y = {
     "B4_quant_error": (("kiểm cận này ở từng lớp. Sai số đầu ra từng lớp trên", "dữ liệu thật: \\textbf{[CHỜ CHẠY LẠI notebook 02"),
                        {"0{,}014", "0{,}021", "0{,}55", "0{,}75", "0{,}9", "0{,}9995", "18", "186", "1\\,104", "248", "276", "36", "44", "92"}),
     "D3_danh_gia": (("Cách chấm là tất định, nên chạy lại cho đúng các con số cũ",), set()),
+    # 02/12/2026: câu "FP16 vừa bộ nhớ" của D4 ghi thêm đỉnh khi sinh ($9{,}2$ GiB, tức $9{,}169$ của bảng tab:D4-do làm
+    # tròn), vì $8{,}5$ GiB chỉ là bộ nhớ sau khi tải; dòng gốc đã khai ở SUA_DOC_SOAT_2026_12_01.
+    "D4_trien_khai": ((), {"9{,}2"}),
+    # 02/12/2026 (lượt đọc bản in): cột "Khử thiên lệch" của Bảng tab:A1-vi-tri đã áp quy tắc khối dưới 0,5 (Gemma 0,599,
+    # không phải 0,600), nên câu "Từ D3 trở đi" của A1 nói thêm "Ở Bảng ... và".
+    "A1_khung_danh_gia": (("câu dạng một chữ số trong $100$ câu thử đều có khối trên $0{,}97$. Từ D3 trở đi",), set()),
 }
 # Dòng của bản đầy đủ được SỬA sau lượt đọc soát thân bài ngày 01/12/2026 (ký hiệu chưa định nghĩa, câu cụt, lời văn mạnh hơn
 # số liệu, chữ "tháng phát hành" ở D2(c), viết tắt, gọi tên bảng, chú giải thuật ngữ, ...): mục -> cụm nhận ra từng dòng gốc.
