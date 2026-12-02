@@ -26,3 +26,8 @@ report/main_khong_phu_luc.tex
 report/sections/
 report/appendix/
 report/sections_day_du_2026-11-30/
+# Script chỉ dùng lúc làm (chạy thử notebook bằng mô hình giả, thử sửa sai, xem nhanh): giữ trên máy, không đưa lên Git
+# (nhóm quyết 02/12/2026).
+tools/thu_nb*.py
+tools/thu_sua_sai.py
+tools/xem_*.py
