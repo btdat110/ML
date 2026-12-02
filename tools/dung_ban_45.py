@@ -230,7 +230,8 @@ DAU_TEP_45 = """% BÁO CÁO ĐỀ TÀI 12, BẢN NỘP: 45 trang (2 trang bìa; 
 %
 % Tệp này và thư mục ban_45/ được SINH TỰ ĐỘNG bởi tools/dung_ban_45.py từ nguồn chung của nhóm (report/main.tex,
 % report/sections/, report/appendix/), nguồn đó giữ trên máy của nhóm và không đưa lên GitHub. Đừng sửa tay: sửa nguồn
-% chung rồi chạy lại script, để các test dò số và công cụ đo trang vẫn kiểm được.
+% chung rồi chạy lại script, để các test dò số và công cụ đo trang vẫn kiểm được. Script bỏ mọi dòng chú thích của
+% nguồn chung (ghi chú nội bộ lúc soạn) khi sinh các tệp này.
 
 """
 
@@ -277,6 +278,16 @@ def ngat_dong(s: str) -> str:
     return re.sub(r"\$\s+/\s+\$", "$~/ $", s.replace("Gemma 4 E2B", "Gemma~4~E2B"))
 
 
+def bo_chu_thich(s: str) -> str:
+    """Bỏ mọi dòng chỉ có chú thích LaTeX (ghi chú nội bộ lúc soạn, nhiều dòng đã cũ) khỏi bản nộp đưa lên GitHub.
+
+    Một dòng chú thích nguyên dòng không đổi kết quả biên dịch: TeX bỏ cả dòng lẫn dấu xuống dòng của nó. Chú thích ở
+    cuối một dòng có mã thì giữ (có thể đang dùng để nối dòng trong định nghĩa lệnh).
+    """
+    s = "\n".join(l for l in s.split("\n") if not l.lstrip().startswith("%"))
+    return re.sub(r"\n{3,}", "\n\n", s)
+
+
 def mot_lan(s: str, cu: str, moi: str, ten: str) -> str:
     assert s.count(cu) == 1, f"{ten}: đoạn cần sửa phải khớp đúng một lần, thấy {s.count(cu)}: {cu[:60]}"
     return s.replace(cu, moi)
@@ -310,13 +321,13 @@ def main() -> None:
                 s = mot_lan(s, "\n" + mo_bang + "\n", "\n\\setlength{\\tabcolsep}{4pt}" + mo_bang + "\n", ten)
         con = [l for l in s.split("\n") if not l.lstrip().startswith("%") and re.search(r"[Pp]hụ\s+lục", l) and "Bảng~\\ref" not in l and "Phụ lục gồm" not in l]
         assert not con, f"{p.stem}: còn chỗ trỏ sang phụ lục chưa xử lý: {con[:2]}"
-        (OUT / "sections" / p.name).write_text(ngat_dong(dam_ca_cong_thuc(loc_cite(s))), encoding="utf-8")
+        (OUT / "sections" / p.name).write_text(bo_chu_thich(ngat_dong(dam_ca_cong_thuc(loc_cite(s)))), encoding="utf-8")
 
     # phụ lục rút gọn
     khai_bao = thay_long((R / "appendix" / "00_khai_bao_AI.tex").read_text(encoding="utf-8"),
                          "(xem các mục đối chiếu của Phần A và phần bổ sung cho Phần B)", "(xem các mục đối chiếu của Phần A)",
                          "00_khai_bao_AI")         # bản rút gọn không có phần bổ sung cho Phần B
-    pl = ["% SINH TỰ ĐỘNG bởi tools/dung_ban_45.py: đừng sửa tay.", khai_bao]
+    pl = [khai_bao]
     for tep, nhan, tieu_de in BANG:
         s = (R / "appendix" / f"{tep}.tex").read_text(encoding="utf-8")
         khoi = [m.group(0) for m in re.finditer(r"\\begin\{table\}.*?\\end\{table\}", s, re.S) if f"\\label{{{nhan}}}" in m.group(0)]
@@ -326,7 +337,7 @@ def main() -> None:
         bang = re.sub(r"\\begin\{tabular\}\{[^\n]*", lambda m: m.group(0).replace("p{", ">{\\raggedright\\arraybackslash}p{"),
                       bang)       # cột p{} (ô chữ nhiều dòng): căn trái, không dàn đều hai bên
         pl.append(ngat_dong(bang))
-    (OUT / "phu_luc.tex").write_text("\n\n".join(pl) + "\n", encoding="utf-8")
+    (OUT / "phu_luc.tex").write_text(bo_chu_thich("\n\n".join(pl)) + "\n", encoding="utf-8")
 
     # tệp chính của bản rút gọn
     m = (R / "main.tex").read_text(encoding="utf-8")
@@ -343,7 +354,7 @@ def main() -> None:
     while i < len(dong) and (dong[i].startswith("%") or not dong[i].strip()):
         i += 1
     khai_bao = mot_lan("\n".join(dong[i:]), "\\documentclass", "\\RequirePackage{fix-cm}   % CM trong công thức đúng cỡ 13pt\n\\documentclass", "main.tex")
-    (R / "main_45.tex").write_text(DAU_TEP_45 + khai_bao + KHAI_BAO_THEM + than, encoding="utf-8")
+    (R / "main_45.tex").write_text(DAU_TEP_45 + bo_chu_thich(khai_bao + KHAI_BAO_THEM + than), encoding="utf-8")
     print("đã sinh report/main_45.tex và report/ban_45/")
 
     if "--khong-bien-dich" in sys.argv:

@@ -1,6 +1,6 @@
 # Đề tài 12 – Đánh giá có bảo đảm thống kê, lượng tử hóa và suy luận hiệu quả cho mô hình ngôn ngữ
 
-Bài tập lớn của nhóm 3 sinh viên. Kho mã gồm phần tự cài (Phần A), lời giải lý thuyết và bài tập (Phần B, C, trong báo cáo), và phần đánh giá ba mô hình mã nguồn mở trên đề trắc nghiệm tiếng Việt (Phần D).
+Bài tập lớn môn Học máy cơ bản của Nhóm 10, lớp CNTTVA 1 - K64, Trường Đại học Giao thông Vận tải (Đinh Văn Việt Hoàng, Bùi Trọng Đạt, Nguyễn Văn Nhẫn). Kho mã gồm phần tự cài (Phần A), lời giải lý thuyết và bài tập (Phần B, C, trong báo cáo), và phần đánh giá ba mô hình mã nguồn mở trên đề trắc nghiệm tiếng Việt (Phần D).
 
 | Tài liệu | Ở đâu |
 |---|---|
@@ -9,6 +9,7 @@ Bài tập lớn của nhóm 3 sinh viên. Kho mã gồm phần tự cài (Phầ
 | Model card | `MODEL_CARD.md` |
 | Thư viện và phiên bản | `requirements.txt` |
 | Script tái lập | `tai_lap.py` |
+| Ứng dụng web trình diễn (không sinh số liệu của báo cáo) | `src/demo/app.py`, chạy trên Colab bằng `notebooks/19_demo_web.ipynb` |
 
 ## Bố cục
 
@@ -16,8 +17,8 @@ Bài tập lớn của nhóm 3 sinh viên. Kho mã gồm phần tự cài (Phầ
 |---|---|
 | `src/` | mã: `eval/` (chấm, phân tích), `conformal/`, `quant/`, `specdec/`, `data/` (tải, chuẩn hóa, dựng dữ liệu), `utils/` |
 | `tests/` | test đơn vị và test dò từng con số ghi trong báo cáo, datasheet, model card |
-| `notebooks/` | notebook 00–18, bản không có đầu ra; bản đã chạy nằm trên Google Drive của nhóm |
-| `tools/` | script sinh notebook, chạy thử, soát độc lập kết quả (xem `tools/README.md`) |
+| `notebooks/` | notebook 00–18 của các phép đo và notebook 19 của ứng dụng web, bản không có đầu ra; bản đã chạy nằm trên Google Drive của nhóm |
+| `tools/` | script sinh notebook, soát độc lập kết quả, dựng tài liệu tham khảo (xem `tools/README.md`) |
 | `report/` | báo cáo LaTeX, bản nộp 45 trang: `main_45.tex` (tệp chính), `ban_45/sections/` (thân bài, mỗi mục một tệp), `ban_45/phu_luc.tex` (phụ lục), `refs.bib`, `hinh/` |
 | `data/` | datasheet, sổ nguồn, bản chụp robots.txt, mẫu gõ đề; **không có nội dung đề** |
 
