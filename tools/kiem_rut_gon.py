@@ -51,7 +51,9 @@ SUA_CO_CHU_Y = {
     "D4_trien_khai": ((), {"9{,}2"}),
     # 02/12/2026 (lượt đọc bản in): cột "Khử thiên lệch" của Bảng tab:A1-vi-tri đã áp quy tắc khối dưới 0,5 (Gemma 0,599,
     # không phải 0,600), nên câu "Từ D3 trở đi" của A1 nói thêm "Ở Bảng ... và".
-    "A1_khung_danh_gia": (("câu dạng một chữ số trong $100$ câu thử đều có khối trên $0{,}97$. Từ D3 trở đi",), set()),
+    # 02/12/2026: báo cáo xưng "nhóm", không xưng "chúng tôi" (người dùng yêu cầu).
+    "A1_khung_danh_gia": (("câu dạng một chữ số trong $100$ câu thử đều có khối trên $0{,}97$. Từ D3 trở đi",
+                           "một chữ cái''. Chúng tôi không cho mô hình sinh văn bản rồi dò chữ cái"), set()),
 }
 # Dòng của bản đầy đủ được SỬA sau lượt đọc soát thân bài ngày 01/12/2026 (ký hiệu chưa định nghĩa, câu cụt, lời văn mạnh hơn
 # số liệu, chữ "tháng phát hành" ở D2(c), viết tắt, gọi tên bảng, chú giải thuật ngữ, ...): mục -> cụm nhận ra từng dòng gốc.

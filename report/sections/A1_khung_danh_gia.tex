@@ -8,7 +8,7 @@ lệch vị trí; đối chiếu với thư viện chuẩn.
 
 \paragraph{Cách chấm.}
 Mỗi câu được dựng thành một lời hỏi gồm đề bài, bốn phương án gắn nhãn A, B, C, D và câu ``Chỉ trả lời bằng
-một chữ cái''. Chúng tôi không cho mô hình sinh văn bản rồi dò chữ cái, mà đọc thẳng phân phối của token kế
+một chữ cái''. Nhóm không cho mô hình sinh văn bản rồi dò chữ cái, mà đọc thẳng phân phối của token kế
 tiếp: với mỗi chữ cái, cộng xác suất của hai cách viết (có và không có dấu cách đứng trước) bằng
 logsumexp, được bốn số $\ell_A, \dots, \ell_D$. Chuẩn hóa bốn số này cho phân phối $\hat p$ trên bốn vị trí;
 tổng $m = \sum_i e^{\ell_i}$ là \emph{khối xác suất} mô hình đặt lên bốn chữ cái. Khối thấp nghĩa là mô hình
