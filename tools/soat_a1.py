@@ -15,7 +15,8 @@ VIỆC
     E. lượt thử 100 câu với ba định dạng tiền tố (bảng chọn tiền tố), phép đối chiếu với generate;
     F. notebook 05 (Gemma viết thẳng giá trị đáp án): dựng lại từ chi_tiet.json;
     G. (tùy chọn) notebook 01 trên 10 câu mẫu;
-    H. so với số ghi ở BAN_GIAO_cu_2026-11-27.md và ở các tệp report/sections/D2, D3 (in ĐẠT hoặc LỆCH);
+    H. so với số đã ghi trước đó (chép sẵn bên dưới từ ghi chép nội bộ ngày 27/11/2026, không có trong kho) và ở các tệp
+       report/sections/D2, D3 (in ĐẠT hoặc LỆCH);
     I. (nếu máy có scipy) đối chiếu với thư viện chuẩn ngay trên máy: thống kê khi-bình phương và giá trị p với
        scipy.stats.chisquare, khối xác suất và phép chuẩn hóa với scipy.special.logsumexp / softmax;
     K. (tùy chọn) đầu ra của các notebook ĐÃ CHẠY tải từ Drive (04 v3, 05, 01): ô nào đã chạy, có lỗi không, các dòng
@@ -931,10 +932,10 @@ if "kq01" in TUY_CHON:
         kiem(la_mau and ok_dc, f"{TEN[v]}: dữ liệu của notebook 01 là 10 câu mẫu, tệp đối chiếu generate khớp bản ghi")
 
 # ======================================================================================================
-print("\n== H. So với số đã ghi ở BAN_GIAO_cu_2026-11-27.md và ở report/sections (thứ tự nhap / dich / thu_ba)")
+print("\n== H. So với số đã ghi trước đó (ghi chép ngày 27/11/2026) và ở report/sections (thứ tự nhap / dich / thu_ba)")
 
 
-def bo_ba(ten, cu, moi, d, nguon="bàn giao cũ"):
+def bo_ba(ten, cu, moi, d, nguon="ghi chép 27/11"):
     so_cu(all(khop_tron(m, c, d) for m, c in zip(moi, cu)),
           f"{ten} [{nguon}]: đã ghi {' / '.join(tron(c, d) for c in cu)}; tính lại {' / '.join(tron(m, d) for m in moi)} "
           f"(đủ chữ số: {' / '.join(f'{m:.6g}' for m in moi)})")

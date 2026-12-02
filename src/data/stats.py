@@ -12,7 +12,7 @@ from statistics import median
 from ..eval.mcq import chi2_sf_df3
 from .schema import LETTERS, coarse_level, eligible_for_main_eval, is_after_cutoff, to_mcq_dict
 
-# Mốc dữ liệu dùng cho D2 (xem BAN_GIAO.md): Gemma 4 công bố mốc 1/2025; Qwen3.5 không công
+# Mốc dữ liệu dùng cho D2 (xem Mục D2(c) của báo cáo): Gemma 4 công bố mốc 1/2025; Qwen3.5 không công
 # bố nên lấy tháng 3/2026 (ngay sau ngày tạo kho mô hình, 27–28/2/2026) làm cận trên.
 MODEL_CUTOFFS = {"gemma-4-E2B": "2025-01", "qwen3.5": "2026-03"}
 # Loại mốc: "cong_bo" = mốc do nhà phát triển công bố; "can_tren" = chỉ biết mốc không muộn hơn ngày này

@@ -8,7 +8,7 @@
 % chung rồi chạy lại script, để các test dò số và công cụ đo trang vẫn kiểm được. Script bỏ mọi dòng chú thích của
 % nguồn chung (ghi chú nội bộ lúc soạn) khi sinh các tệp này.
 
-\RequirePackage{fix-cm}   % CM trong công thức đúng cỡ 13pt
+\RequirePackage{fix-cm}   %
 \documentclass[12pt,a4paper]{article}
 \usepackage[fontsize=13pt]{fontsize}
 \usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
@@ -35,7 +35,7 @@
 \setstretch{1.3}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{tikz}   % chỉ dùng để vẽ khung viền của trang bìa
+\usepackage{tikz}   %
 \usepackage{microtype}
 \usepackage{url}
 \usepackage{multicol}
@@ -44,7 +44,7 @@
 \titlespacing*{\subsection}{0pt}{2.2ex plus 0.6ex minus 0.2ex}{1.0ex plus 0.2ex}
 \usepackage{etoolbox}
 \usepackage{enumitem}
-\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}   % danh sách gọn
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}   %
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Định lý}[section]
@@ -75,16 +75,16 @@
 \makeatother
 
 \setlength{\parskip}{0.3ex plus 0.2ex}
-\emergencystretch=3em   % cho phép giãn chữ thêm để dòng có \texttt dài không tràn lề
+\emergencystretch=3em   %
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \newif\ifbiaphu
-\newif\ifkhungbia   % khung viền của trang bìa: bật cho bìa chính, tắt cho bìa phụ (đặt ngay trước mỗi lần gọi \trangbia)
-\biaphutrue   % đổi thành \biaphufalse để bỏ trang bìa phụ (trang thứ hai, in lại bìa chính, không có khung viền)
+\newif\ifkhungbia   %
+\biaphutrue   %
 \newif\ifphuluc
-\phuluctrue   % đổi thành \phulucfalse để biên dịch không có phụ lục
-\ifdefined\tatphuluc\phulucfalse\fi   % main_khong_phu_luc.tex đặt \tatphuluc rồi nạp tệp này: cùng nội dung, không có phụ lục
+\phuluctrue   %
+\ifdefined\tatphuluc\phulucfalse\fi   %
 
 \ifPDFTeX\else
   \AddToHook{begindocument/end}{%
@@ -93,10 +93,10 @@
     \mathcode`,="602C \mathcode`.="002E \mathcode`/="002F \mathcode`;="603B }
 \fi
 \newcommand{\haidong}[2][r]{\begin{tabular}[t]{@{}#1@{}}#2\end{tabular}}
-\usepackage{array}                 % cột p{} căn trái ở bảng nguồn dữ liệu
-\exhyphenpenalty=10000             % không xuống dòng ở gạch nối của tên như Qwen3.5-0.8B
-\setlength{\emergencystretch}{1.5em}   % cho phép giãn thêm thay vì để dòng lố lề
-\titleformat*{\paragraph}{\normalfont\normalsize\bfseries\boldmath}   % số trong tiêu đề đoạn in đậm như chữ
+\usepackage{array}                 %
+\exhyphenpenalty=10000             %
+\setlength{\emergencystretch}{1.5em}   %
+\titleformat*{\paragraph}{\normalfont\normalsize\bfseries\boldmath}   %
 \makeatletter
 \pretocmd{\@trivlist}{\if@noskipsec\@beginparpenalty\@M\fi}{}{}
 \makeatother
@@ -142,10 +142,10 @@
 \end{titlepage}}
 \newgeometry{left=2.5cm,right=2.5cm,top=2cm,bottom=2cm}
 \khungbiatrue\trangbia
-\ifbiaphu\khungbiafalse\trangbia\typeout{SOBIA 2}\else\typeout{SOBIA 1}\fi% tools/do_trang.py đọc dòng này: số trang bìa không đánh số
+\ifbiaphu\khungbiafalse\trangbia\typeout{SOBIA 2}\else\typeout{SOBIA 1}\fi%
 \restoregeometry
 
-{\setstretch{1.0}\tableofcontents}% mục lục giãn dòng hẹp hơn để nằm gọn một trang
+{\setstretch{1.0}\tableofcontents}%
 \newpage
 
 \IfFileExists{ban_45/sections/00_mo_dau.tex}{\input{ban_45/sections/00_mo_dau}}{}
@@ -198,15 +198,15 @@
   \endgroup
 }{}
 
-\par\typeout{THANBAI \thepage\space\the\pagetotal\space\the\pagegoal}% tools/do_trang.py đọc dòng này: số trang của thân bài (kể cả trang dở cuối)
+\par\typeout{THANBAI \thepage\space\the\pagetotal\space\the\pagegoal}%
 
 \ifphuluc
 \clearpage
-\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}% mục lục chỉ ghi một dòng cho cả phụ lục
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}%
 \pagenumbering{roman}
 \renewcommand{\thesection}{PL}
 \batdauphuluc
-\addtocontents{toc}{\protect\renewcommand{\protect\numberline}[1]{}}% mục lục: dòng phụ lục không mang nhãn "PL" (đã có chữ "Phụ lục")
+\addtocontents{toc}{\protect\renewcommand{\protect\numberline}[1]{}}%
 \section{Phụ lục: chi tiết bổ sung}
 \label{sec:PL}
 Phụ lục gồm mục khai báo sử dụng công cụ AI tạo sinh và các bảng bổ sung mà thân bài dẫn tới.

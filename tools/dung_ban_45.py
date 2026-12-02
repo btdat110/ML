@@ -282,9 +282,11 @@ def bo_chu_thich(s: str) -> str:
     """Bỏ mọi dòng chỉ có chú thích LaTeX (ghi chú nội bộ lúc soạn, nhiều dòng đã cũ) khỏi bản nộp đưa lên GitHub.
 
     Một dòng chú thích nguyên dòng không đổi kết quả biên dịch: TeX bỏ cả dòng lẫn dấu xuống dòng của nó. Chú thích ở
-    cuối một dòng có mã thì giữ (có thể đang dùng để nối dòng trong định nghĩa lệnh).
+    cuối một dòng có mã thì giữ dấu % và bỏ chữ sau nó, nên kết quả cũng không đổi.
     """
     s = "\n".join(l for l in s.split("\n") if not l.lstrip().startswith("%"))
+    # chú thích cuối dòng: giữ dấu % (nó nuốt dấu xuống dòng, bỏ đi có thể sinh khoảng trắng), chỉ bỏ chữ sau nó
+    s = re.sub(r"(?<!\\)%[^\n]*", "%", s)
     return re.sub(r"\n{3,}", "\n\n", s)
 
 

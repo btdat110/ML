@@ -90,7 +90,7 @@ dau = """% Danh mục tài liệu tham khảo của báo cáo Đề tài 12. D�
 %   - levin2017markov: Crossref ghi hai tác giả Levin, Peres; trang nhan đề bản 2 còn ghi đóng góp của E. L. Wilmer;
 %   - tên hội nghị ICML/ACML lấy theo thẻ meta của PMLR (không có số thứ tự kỳ hội nghị);
 %   - số định lý trong tài liệu gốc CHƯA được đối chiếu, trừ Mệnh đề 4.7 của levin2017markov (bất đẳng thức ghép cặp).
-% Dựng lại: xem BAN_GIAO_NGAN.md, Mục 0c.
+% Dựng lại (cần mạng): python3 tools/tltk_tra.py; python3 tools/tltk_tra2.py; python3 tools/tltk_dung_bib.py report/refs.bib
 
 """
 THU_TU = ["author", "title", "journal", "booktitle", "series", "volume", "number", "pages", "edition", "publisher", "year", "howpublished", "doi", "url", "eprint", "archiveprefix", "note"]

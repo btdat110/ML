@@ -1272,7 +1272,7 @@ if repo:
     RA["phien_ban_tren_may"] = {"python": sys.version.split()[0], "numpy": np.__version__, "torch": torch.__version__}
 
     # ==================================================================================================
-    print("\n== M. Tính nhất quán với bàn giao cũ và các mục báo cáo đã viết (đọc tệp như văn bản)")
+    print("\n== M. Tính nhất quán với ghi chép nội bộ ngày 27/11/2026 và các mục báo cáo đã viết (đọc tệp như văn bản; cả hai chỉ có trên máy của nhóm)")
     def van_ban(*duong):
         return re.sub(r"\s+", " ", open(os.path.join(repo, *duong), encoding="utf-8").read())
     def tex(ten):
