@@ -87,6 +87,7 @@ Mỗi script kiểm: mã và chữ của notebook trùng bản gốc, các ô ch
 |---|---|---|
 | `do_trang.py` | đo số trang thật của từng mục và cả báo cáo bằng Tectonic (có và không có phụ lục) | `python3 tools/do_trang.py [tên mục ...]`; `--tong` chỉ đo cả báo cáo |
 | `kiem_rut_gon.py` | so bản đầy đủ (`report/sections_day_du_2026-11-30/`) với thân bài và phụ lục: không dòng nào mất, số trong dòng mới phải có trong bản đầy đủ, nhãn không trùng, thân bài không `\ref` sang phụ lục; bỏ qua `\cite`; dòng sửa có chủ ý ghi ở `SUA_CO_CHU_Y` | `python3 tools/kiem_rut_gon.py [tên mục ...] [--chi-tiet]` |
+| `dung_ban_45.py` | dựng bản rút gọn khoảng 45 trang (`report/main_45.tex`, `report/ban_45/`, cả hai bị gitignore) từ báo cáo chính mà không sửa nó: chỉ giữ 11 tài liệu, phụ lục 5 trang tự đủ; riêng bản này chữ số trong công thức cùng phông với văn bản và tám bảng tách tiêu đề hai dòng cho bớt co (nhóm chọn 02/12/2026). Sửa báo cáo chính xong phải chạy lại | `python3 tools/dung_ban_45.py` (`--khong-bien-dich` để chỉ sinh tệp) |
 | `tltk_tra.py`, `tltk_tra2.py` | lấy thông tin thư mục của tài liệu tham khảo từ Crossref, arXiv, OpenAlex, trang kỷ yếu, OpenReview, PyPI, Hugging Face; lưu bản thô vào `raw/` cạnh script (cần mạng; chỉ gửi DOI, mã arXiv, tên bài, tên gói) | `python3 tools/tltk_tra.py`, rồi `python3 tools/tltk_tra2.py` |
 | `tltk_dung_bib.py` | dựng `report/refs.bib` từ các tệp trong `raw/` | `python3 tools/tltk_dung_bib.py report/refs.bib` |
 
