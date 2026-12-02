@@ -18,7 +18,7 @@ Bài tập lớn của nhóm 3 sinh viên. Kho mã gồm phần tự cài (Phầ
 | `tests/` | test đơn vị và test dò từng con số ghi trong báo cáo, datasheet, model card |
 | `notebooks/` | notebook 00–18, bản không có đầu ra; bản đã chạy nằm trên Google Drive của nhóm |
 | `tools/` | script sinh notebook, chạy thử, soát độc lập kết quả (xem `tools/README.md`) |
-| `report/` | báo cáo LaTeX: `sections/` (thân bài), `appendix/` (phụ lục) |
+| `report/` | báo cáo LaTeX, bản nộp 45 trang: `main_45.tex` (tệp chính), `ban_45/sections/` (thân bài, mỗi mục một tệp), `ban_45/phu_luc.tex` (phụ lục), `refs.bib`, `hinh/` |
 | `data/` | datasheet, sổ nguồn, bản chụp robots.txt, mẫu gõ đề; **không có nội dung đề** |
 
 Không nằm trong Git: `data/raw/`, `data/processed/`, `data/annotation/` (nội dung đề và phiếu chấm; hai bộ dữ liệu nguồn không kèm giấy phép phát hành lại) và `results/` (tệp kết quả, lưu trên Drive của nhóm ở `MyDrive/de-tai-12/results/`).

@@ -34,3 +34,12 @@ report/sections_day_du_2026-11-30/
 tools/thu_nb*.py
 tools/thu_sua_sai.py
 tools/xem_*.py
+# Tệp trung gian khi biên dịch báo cáo (Tectonic, LaTeX)
+report/*.aux
+report/*.log
+report/*.blg
+report/*.bbl
+report/*.out
+report/*.toc
+report/*.xdv
+report/*.synctex.gz
