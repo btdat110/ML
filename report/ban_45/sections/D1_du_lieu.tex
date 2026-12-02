@@ -1,0 +1,96 @@
+
+\subsection{D1. Bộ dữ liệu đề thi trắc nghiệm}
+\label{sec:D1}
+
+\paragraph{Đề bài.}
+Thu thập đề thi và đáp án chính thức công khai của kỳ thi tốt nghiệp THPT và đề minh họa đánh giá năng
+lực (ĐGNL), tối thiểu $3\,000$ câu; chuẩn hóa định dạng; gắn môn, năm, mức độ.
+
+\paragraph{Tóm tắt.}
+Bộ dữ liệu gồm hai tập, đều chỉ có câu trắc nghiệm bốn phương án đọc được bằng chữ:
+\begin{itemize}
+  \item \textbf{Tập đánh giá chính}: $5\,713$ câu của đề thi tốt nghiệp THPT $2017$--$2023$, tám môn. Mọi kết
+        quả ở D3, D4, D5 và phần (a), (b) của D2 tính trên tập này.
+  \item \textbf{Tập đề 2025--2026}: $1\,072$ câu, gồm $665$ câu THPT và $407$ câu ĐGNL, do nhóm tự số hóa.
+        Tập này giữ thành tệp riêng và chỉ dùng ở phần (c) của D2 (Mục~\ref{sec:D2c}).
+\end{itemize}
+Tổng cộng $6\,785$ câu, vượt mức tối thiểu $3\,000$. Ba điều phải nói ngay: đáp án của tập chính lấy từ hai
+bộ dữ liệu gõ lại chứ chưa đối chiếu với bảng đáp án của Bộ; nhóm chưa tìm được đáp án chính thức của đề
+ĐGNL; và mức độ là nhãn \emph{ước lượng}, vì Bộ không công bố mức độ của từng câu. Điều khoản sử dụng,
+các lớp kiểm của đề gõ tay, thống kê mô tả và cách tái lập được ghi ở datasheet đi kèm kho mã.
+
+\paragraph{Nguồn và việc tuân thủ.}
+Tập chính ghép từ hai bộ dữ liệu nghiên cứu, VNHSGE~\cite{dao2023vnhsge} và \mbox{ViGEText\_17to23}~\cite{nguyen2023evaluating}. Nhóm chỉ tải tự động hai bộ
+này, qua kênh mà nơi lưu trữ dành cho chương trình, có kiểm robots.txt trước mỗi yêu cầu, và không cào trang
+web nào (đề 2025--2026 do nhóm tải bằng trình duyệt). Hai bộ không kèm giấy phép phát hành lại nên kho mã
+không chứa nội dung đề. Bảng nguồn: Bảng~\ref{tab:D1-nguon} ở Phụ lục.
+
+\paragraph{Chuẩn hóa và lọc.}
+Mỗi câu được đưa về một dòng JSON; dòng không có đúng bốn phương án khác nhau hoặc thiếu đáp án bị loại,
+không sửa tay. Từ $7\,841$ dòng đọc từ hai nguồn còn $7\,702$ bản ghi hợp lệ, $6\,244$ câu phân biệt, và
+sau khi bỏ $256$ câu cần hình, $121$ câu Địa lí cần Atlat và $154$ câu trùng nội dung thì còn $5\,713$ câu
+(Bảng~\ref{tab:D1-loc} ở Phụ lục).
+
+\paragraph{Đáp án.}
+Hai nguồn gõ lại độc lập: trong $1\,426$ câu có ở cả hai nguồn, $32$ câu ($2{,}2\%$) bị ghi khác đáp án và
+bị loại cả hai bản. $4\,323$ câu ($75{,}7\%$) của tập chính chỉ có ở một nguồn và \emph{chưa được kiểm đáp
+án}; với giả thiết hai nguồn sai độc lập, ước khoảng $1{,}1\%$ đáp án sai ở mỗi nguồn, tức khoảng $50$ câu
+trong số đó.
+
+\paragraph{Gắn môn, năm, mức độ.}
+Môn và năm có sẵn trong nguồn gốc của từng câu. Bảng~\ref{tab:D1-mon-nam} ghi phân bố của tập chính.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Môn & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & Tổng & CB & PH & Trống \\
+\midrule
+Toán & $172$ & $81$ & $170$ & $269$ & $274$ & $190$ & $79$ & $1\,235$ & $723$ & $328$ & $184$ \\
+Vật lí & $146$ & $67$ & $74$ & $104$ & $105$ & $71$ & $73$ & $640$ & $423$ & $118$ & $99$ \\
+Hóa học & $151$ & $74$ & $76$ & $117$ & $120$ & $78$ & $77$ & $693$ & $424$ & $164$ & $105$ \\
+Sinh học & $139$ & $75$ & $67$ & $114$ & $106$ & $73$ & $68$ & $642$ & $413$ & $137$ & $92$ \\
+Lịch sử & $160$ & $80$ & $80$ & $116$ & $120$ & $153$ & $80$ & $789$ & $469$ & $204$ & $116$ \\
+Địa lí & $118$ & $42$ & $45$ & $60$ & $50$ & $69$ & $35$ & $419$ & $186$ & $149$ & $84$ \\
+Giáo dục công dân & $160$ & $80$ & $80$ & $120$ & $117$ & $145$ & $79$ & $781$ & $461$ & $206$ & $114$ \\
+Tiếng Anh & $0$ & $0$ & $50$ & $127$ & $148$ & $139$ & $50$ & $514$ & $0$ & $0$ & $514$ \\
+\midrule
+Tổng & $1\,046$ & $499$ & $642$ & $1\,027$ & $1\,040$ & $918$ & $541$ & $5\,713$ & $3\,099$ & $1\,306$ & $1\,308$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D1: tập đánh giá chính theo môn và năm, và theo nhãn mức độ ước lượng (CB: cơ bản; PH: phân hóa;
+Trống: không gắn). Tiếng Anh chỉ có từ 2019 vì chỉ một trong hai nguồn có môn này.}
+\label{tab:D1-mon-nam}
+\end{table}
+
+\textbf{Mức độ} là nhãn ước lượng theo vị trí: câu thứ $q$ của một đề $n$ câu là CB (cơ bản) nếu
+$q/n \le 0{,}60$, là PH (phân hóa) nếu $q/n > 0{,}75$, còn lại để trống; Tiếng Anh và tập đề 2025--2026
+không gắn nhãn.
+
+\textbf{Kiểm nhãn mức độ bằng mẫu gắn tay.} Mẫu gồm $210$ câu, rút phân tầng: bảy môn, hai mức, mỗi ô $15$
+câu. Phiếu không ghi năm, số câu hay nhãn vị trí. Hai người gắn nhãn độc lập.
+Đó là hai sinh viên của nhóm, Bùi Trọng Đạt và Nguyễn Văn Nhẫn, không phải giáo viên bộ môn.
+\begin{itemize}
+  \item \textbf{Hai người với nhau}: trùng $168/210$ câu ($80{,}0\%$), hệ số kappa của Cohen $0{,}595$.
+        ``Cơ bản'' hay ``phân hóa'' không phải ranh giới rõ ngay cả với người.
+  \item \textbf{Nhãn vị trí so với nhãn hai người cùng chọn}: khớp $151/168$ câu ($89{,}9\%$), kappa
+        $0{,}797$. Nhãn CB khớp $83/87$ ($95{,}4\%$), nhãn PH khớp $68/81$ ($84{,}0\%$).
+  \item \textbf{Theo môn}: Lịch sử $26/26$, Hóa học $23/24$, Sinh học $23/24$, Toán $21/22$, Vật lí $22/25$,
+        Giáo dục công dân $22/26$, Địa lí $14/21$. Riêng nhãn PH của Địa lí chỉ khớp $6/12$.
+  \item Con số $89{,}9\%$ là số lạc quan, vì $42$ câu hai người khác ý đã bị bỏ ra. So với từng người trên
+        cả $210$ câu, nhãn vị trí khớp $82{,}4\%$ và $81{,}4\%$.
+\end{itemize}
+Hệ quả: nhãn PH phải đọc là ``câu ở
+cuối đề''.
+
+\paragraph{Giới hạn.}
+\begin{itemize}
+  \item \textbf{Chưa phải ``đáp án chính thức'' theo đúng nghĩa của đề bài.} Ba phần tư số câu của tập chính
+        chưa được kiểm chéo; đáp án ĐGNL do nhóm xác định; đáp án đề tham khảo 2025 lấy từ bản đăng lại.
+        Chỉ $454$ câu của đề chính thức 2025 và 2026 đã được so với bảng của Bộ.
+  
+\end{itemize}

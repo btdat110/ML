@@ -615,12 +615,16 @@ def buoc_soat(a) -> tuple:
 
 def buoc_bao_cao(a) -> tuple:
     goc = a.goc
-    if not (goc / "report" / "main.tex").exists():
-        return BO_QUA, f"không có {goc / 'report' / 'main.tex'}"
+    # Trên GitHub báo cáo chỉ là bản nộp report/main_45.tex; bản chính report/main.tex (nguồn để sinh bản nộp) chỉ có trên
+    # máy của nhóm. Biên dịch mọi tệp chính có mặt.
+    tep = [t for t in ("main.tex", "main_45.tex") if (goc / "report" / t).exists()]
+    if not tep:
+        return BO_QUA, f"không có {goc / 'report' / 'main.tex'} hay main_45.tex"
     ghi_chu, hong = [], []
     if shutil.which("tectonic"):
-        ma = chay(["tectonic", "main.tex"], cwd=goc / "report")
-        (hong if ma else ghi_chu).append("Tectonic báo lỗi" if ma else "đã biên dịch report/main.pdf")
+        for t in tep:
+            ma = chay(["tectonic", t], cwd=goc / "report")
+            (hong if ma else ghi_chu).append(f"Tectonic báo lỗi ở {t}" if ma else f"đã biên dịch report/{t[:-4]}.pdf")
     else:
         ghi_chu.append("không có lệnh tectonic: không biên dịch")
     if (DAY / "tools" / "kiem_rut_gon.py").exists() and (goc / "report" / "appendix").is_dir():

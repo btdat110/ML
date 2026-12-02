@@ -1,0 +1,137 @@
+
+\subsection{D3. Độ chính xác, so sánh ghép cặp và tập dự đoán conformal}
+\label{sec:D3}
+
+\paragraph{Đề bài.}
+Đánh giá ít nhất 3 mô hình mã nguồn mở; báo cáo độ chính xác kèm khoảng tin cậy, so sánh ghép cặp bằng
+McNemar; tập dự đoán conformal với $\alpha \in \{0{,}05;\ 0{,}1\}$, kiểm tra độ phủ theo từng môn.
+
+\paragraph{Thiết lập.}
+Ba mô hình là Qwen3.5-0.8B, Qwen3.5-4B và Gemma~4~E2B, chạy ở FP16 trên tập đánh giá chính $5\,713$ câu
+(Mục~\ref{sec:D1}). Mỗi câu được chấm theo cách của A1: đọc log-xác suất của bốn chữ cái ngay sau tiền tố
+trả lời, với bốn phép dịch vòng thứ tự phương án. Xác suất khử thiên lệch $\bar p(y \mid x)$ là trung bình
+của bốn lượt sau khi đưa về phương án gốc; dự đoán là phương án có $\bar p$ lớn nhất.
+\begin{itemize}
+  \item \textbf{Lượt khối xác suất thấp.} Lượt mà bốn chữ cái nhận tổng xác suất dưới $0{,}5$ bị loại khỏi
+        trung bình; ngưỡng được chốt trước khi tính. Quy tắc này chỉ đụng tới Gemma~4~E2B: $56$ lượt bị
+        loại, $8$ câu không còn lượt nào. Tám câu đó tính là sai, và nhận phân phối đều khi làm conformal.
+  \item \textbf{``Năm lần chạy''.} Cách chấm không có bước ngẫu nhiên; chạy lại cho đúng hoặc sát các con số cũ (phần Mở đầu). Dao động được
+        báo ở hai chỗ có ngẫu nhiên thật: khoảng tin cậy Wilson (phản ánh việc bộ câu là một mẫu hữu hạn), và
+        trung bình $\pm$ độ lệch chuẩn qua $5$ cách chia hiệu chuẩn/kiểm tra của conformal.
+\end{itemize}
+
+\paragraph{Độ chính xác.}
+Bảng~\ref{tab:D3-acc} ghi độ chính xác khử thiên lệch. Khoảng Wilson $95\%$ trên cả bộ là
+$[0{,}486;\ 0{,}512]$, $[0{,}712;\ 0{,}735]$ và $[0{,}586;\ 0{,}612]$. Khoảng này đo độ bất định do chọn câu
+hỏi, không đo dao động của mô hình.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Môn & Số câu & Qwen3.5-0.8B & Qwen3.5-4B & Gemma~4~E2B \\
+\midrule
+Toán & $1\,235$ & $0{,}399$ & $0{,}612$ & $0{,}477$ \\
+Vật lí & $640$ & $0{,}489$ & $0{,}680$ & $0{,}525$ \\
+Hóa học & $693$ & $0{,}466$ & $0{,}651$ & $0{,}449$ \\
+Sinh học & $642$ & $0{,}463$ & $0{,}726$ & $0{,}569$ \\
+Lịch sử & $789$ & $0{,}487$ & $0{,}745$ & $0{,}653$ \\
+Địa lí & $419$ & $0{,}518$ & $0{,}761$ & $0{,}630$ \\
+Giáo dục công dân & $781$ & $0{,}665$ & $0{,}851$ & $0{,}800$ \\
+Tiếng Anh & $514$ & $0{,}593$ & $0{,}883$ & $0{,}813$ \\
+\midrule
+Cả bộ & $5\,713$ & $0{,}499$ & $0{,}724$ & $0{,}599$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ chính xác khử thiên lệch theo môn. Mức đoán mò là $0{,}25$.}
+\label{tab:D3-acc}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Khử thiên lệch có lợi.} Chỉ chấm thứ tự phương án gốc thì độ chính xác là $0{,}465$~/ $0{,}698$~/ $0{,}582$; lấy trung bình xác suất qua bốn phép dịch vòng đưa lên $0{,}499$~/ $0{,}724$~/ $0{,}599$, tức thêm $1{,}7$ đến $3{,}4$ điểm phần trăm.
+\end{itemize}
+
+\paragraph{So sánh ghép cặp.}
+Ba mô hình được chấm trên cùng $5\,713$ câu, nên mỗi cặp mô hình được so bằng kiểm định McNemar chính xác
+(Định lý~\ref{thm:B6}): chỉ $n_{10}$ câu A đúng B sai và $n_{01}$ câu A sai B đúng mới mang thông tin. Ba
+cặp là ba phép thử, hiệu chỉnh Bonferroni; khoảng tin cậy của hiệu lấy ở mức $1 - 0{,}05/3$.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrcrrr}
+\toprule
+A & B & $n_{10}$ & $n_{01}$ & \haidong{Hiệu\\A $-$ B} & \haidong[c]{Khoảng\\tin cậy} & \haidong{$p$\\Bonf.} & \haidong{SE\\ghép cặp} & \haidong{SE\\độc lập} \\
+\midrule
+Qwen3.5-0.8B & Qwen3.5-4B & $355$ & $1\,638$ & $-0{,}2246$ & $[-0{,}2419;\ -0{,}2073]$ & $6{,}9 \times 10^{-196}$ & $0{,}0072$ & $0{,}0089$ \\
+Qwen3.5-0.8B & Gemma~4~E2B & $558$ & $1\,130$ & $-0{,}1001$ & $[-0{,}1170;\ -0{,}0832]$ & $2{,}8 \times 10^{-44}$ & $0{,}0071$ & $0{,}0093$ \\
+Qwen3.5-4B & Gemma~4~E2B & $1\,123$ & $412$ & $+0{,}1245$ & $[+0{,}1085;\ +0{,}1404]$ & $1{,}0 \times 10^{-75}$ & $0{,}0067$ & $0{,}0088$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: so sánh ghép cặp. $p$ là giá trị chính xác hai phía của McNemar, đã nhân ba. ``SE độc lập'' là
+sai số chuẩn của hiệu nếu coi hai mô hình được chấm trên hai bộ câu độc lập (công thức thứ hai của
+Định lý~\ref{thm:B6var}), tức áp sai công thức cho dữ liệu này.}
+\label{tab:D3-mcnemar}
+\end{table}
+
+Cả ba hiệu ở Bảng~\ref{tab:D3-mcnemar} đều có ý nghĩa: Qwen3.5-4B hơn Gemma~4~E2B, và Gemma~4~E2B hơn Qwen3.5-0.8B. Sai số chuẩn ghép
+cặp nhỏ hơn sai số chuẩn ``độc lập'' từ $19\%$ đến $24\%$. Theo Định lý~\ref{thm:B6var}, phần giảm này đến
+từ hiệp phương sai dương giữa hai mô hình: chúng cùng đúng hoặc cùng sai ở phần lớn số câu.
+
+\paragraph{Tập dự đoán conformal.}
+Mỗi lần chia, $5\,713$ câu được chia ngẫu nhiên thành $2\,856$ câu hiệu chuẩn và $2\,857$ câu kiểm tra. Ngưỡng
+$\hat q$ là giá trị nhỏ thứ $\lceil (n+1)(1-\alpha) \rceil$ của điểm không phù hợp trên phần hiệu chuẩn, và
+tập dự đoán là $C(x) = \{y : s(x, y) \le \hat q\}$. Hàm điểm chính là LAC~\cite{sadinle2019least} của đề bài,
+$s(x, y) = 1 - \bar p(y \mid x)$; bản thích nghi APS~\cite{romano2020classification} được chạy kèm để so. Cách chia chỉ phụ thuộc seed, nên
+ba mô hình dùng chung các tập kiểm tra.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{LAC} & \multicolumn{2}{c}{APS} \\
+Mô hình & $\alpha$ & Độ phủ & Kích thước & Tập một phương án & Độ phủ & Kích thước \\
+\midrule
+Qwen3.5-0.8B & $0{,}05$ & $0{,}948 \pm 0{,}007$ & $3{,}05 \pm 0{,}05$ & $11{,}6\%$ & $0{,}951 \pm 0{,}004$ & $3{,}31 \pm 0{,}02$ \\
+Qwen3.5-0.8B & $0{,}10$ & $0{,}900 \pm 0{,}007$ & $2{,}69 \pm 0{,}03$ & $16{,}1\%$ & $0{,}897 \pm 0{,}008$ & $2{,}86 \pm 0{,}03$ \\
+Qwen3.5-4B & $0{,}05$ & $0{,}951 \pm 0{,}005$ & $1{,}99 \pm 0{,}01$ & $47{,}5\%$ & $0{,}950 \pm 0{,}004$ & $2{,}26 \pm 0{,}03$ \\
+Qwen3.5-4B & $0{,}10$ & $0{,}903 \pm 0{,}012$ & $1{,}69 \pm 0{,}04$ & $54{,}8\%$ & $0{,}903 \pm 0{,}006$ & $1{,}93 \pm 0{,}03$ \\
+Gemma~4~E2B & $0{,}05$ & $0{,}951 \pm 0{,}005$ & $2{,}65 \pm 0{,}02$ & $30{,}9\%$ & $0{,}951 \pm 0{,}004$ & $2{,}67 \pm 0{,}03$ \\
+Gemma~4~E2B & $0{,}10$ & $0{,}900 \pm 0{,}007$ & $2{,}27 \pm 0{,}02$ & $37{,}9\%$ & $0{,}897 \pm 0{,}007$ & $2{,}27 \pm 0{,}02$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ phủ và kích thước trung bình của tập dự đoán trên phần kiểm tra, trung bình $\pm$ độ lệch
+chuẩn qua $5$ lần chia. Theo Định lý~\ref{thm:B1}, độ phủ kỳ vọng của một lần chia là $0{,}9503$ với
+$\alpha = 0{,}05$ và $0{,}9002$ với $\alpha = 0{,}1$, với độ lệch chuẩn $0{,}0057$ và $0{,}0079$.}
+\label{tab:D3-cp}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Độ phủ đạt mục tiêu trên cả bộ} (Bảng~\ref{tab:D3-cp}). Cả $12$ độ phủ trung bình lệch giá trị lý thuyết không quá
+        $0{,}0035$, nhỏ hơn độ lệch chuẩn lý thuyết của một lần chia.
+  \item \textbf{Mô hình chính xác hơn cho tập nhỏ hơn.} Với $\alpha = 0{,}1$, tập LAC có trung bình $2{,}69$~/ $1{,}69$~/ $2{,}27$ phương án, và tỉ lệ tập chỉ có một phương án là $16{,}1\%$~/ $54{,}8\%$~/ $37{,}9\%$. Tập đủ bốn phương án, tức tập không nói lên điều gì, chiếm $27{,}0\%$~/ $4{,}4\%$~/ $25{,}3\%$.
+\end{itemize}
+
+\paragraph{Độ phủ theo môn.}
+Bảo đảm của conformal chỉ đúng khi lấy trung bình trên cả bộ, nên độ phủ theo từng môn được kiểm bằng thực nghiệm;
+bảng theo môn là Bảng~\ref{tab:D3-cp-mon} ở Phụ lục. Với $\alpha = 0{,}1$, độ phủ của tập LAC ở Lịch sử và Địa lí chỉ
+từ $0{,}810$ đến $0{,}872$.
+\begin{itemize}
+  \item \textbf{Lịch sử và Địa lí bị phủ thiếu rõ} (dưới mục tiêu quá hai sai số chuẩn) ở $10$ trên $12$ ô của hai môn này; hai ô còn lại, của
+        Qwen3.5-4B với $\alpha = 0{,}1$, cũng dưới mục tiêu ($0{,}872$ và $0{,}871$). Ngược lại, Toán, Vật
+        lí và Hóa học được phủ thừa ở hầu hết các ô.
+  \item \textbf{Hệ quả.} Ai dùng tập dự đoán cho riêng một môn thì không được dựa vào con số $90\%$ của cả
+        bộ. Cách hiệu chuẩn riêng từng môn được xét ở D5.
+\end{itemize}
+
+\paragraph{Giới hạn.}
+Khoảng tin cậy coi các câu là độc lập; đáp án còn sai sót cỡ $1\%$; cách chấm đọc thẳng chữ cái, mô hình không
+viết lời giải.

@@ -6,7 +6,8 @@ CÁCH DÙNG (chạy từ thư mục gốc của repo; cần lệnh tectonic đ�
   python3 tools/dung_ban_45.py --khong-bien-dich
 
 Script KHÔNG sửa báo cáo chính: nó đọc report/main.tex, report/sections/, report/appendix/ rồi ghi bản sao đã biến đổi.
-Sửa báo cáo chính xong thì chạy lại script này để bản rút gọn theo kịp. Ba thứ được biến đổi (thứ ba chỉ là trình bày,
+Sửa báo cáo chính xong thì chạy lại script này để bản rút gọn theo kịp. Bản rút gọn (main_45.tex, ban_45/) là phần báo
+cáo duy nhất đưa lên GitHub; nguồn chung chỉ giữ trên máy của nhóm. Ba thứ được biến đổi (thứ ba chỉ là trình bày,
 xem KHAI_BAO_THEM, HAI_DONG, COT_HEP: chữ số trong công thức cùng phông với văn bản, và tám bảng bớt bị co):
 
 1. TRÍCH DẪN. Chỉ giữ các khóa trong GIU (tài liệu thuộc danh sách của Đề tài 12 mà báo cáo có dùng, cộng nguồn của
@@ -220,6 +221,20 @@ NGAT_TRANG = [
 ]
 
 
+# Khối chú thích đầu report/main_45.tex. Bản 45 trang và thư mục ban_45/ là phần báo cáo DUY NHẤT trên GitHub (nhóm
+# chọn 02/12/2026); nguồn chung (main.tex, sections/, appendix/, bản đầy đủ trước rút gọn) chỉ giữ trên máy của nhóm.
+DAU_TEP_45 = """% BÁO CÁO ĐỀ TÀI 12, BẢN NỘP: 45 trang (2 trang bìa; 38 trang đánh số từ mục lục đến hết tài liệu tham khảo; phụ lục 5 trang).
+%
+% BIÊN DỊCH:  cd report && tectonic main_45.tex      (hoặc Overleaf, trình biên dịch XeLaTeX)
+% Cần các tệp: main_45.tex, ban_45/sections/*.tex, ban_45/phu_luc.tex, refs.bib, hinh/logo_utc.png.
+%
+% Tệp này và thư mục ban_45/ được SINH TỰ ĐỘNG bởi tools/dung_ban_45.py từ nguồn chung của nhóm (report/main.tex,
+% report/sections/, report/appendix/), nguồn đó giữ trên máy của nhóm và không đưa lên GitHub. Đừng sửa tay: sửa nguồn
+% chung rồi chạy lại script, để các test dò số và công cụ đo trang vẫn kiểm được.
+
+"""
+
+
 def thay_long(s: str, cu: str, moi: str, ten: str) -> str:
     """Thay đoạn cũ bằng đoạn mới, coi mọi dãy khoảng trắng (kể cả xuống dòng và thụt đầu dòng) là như nhau."""
     dau_cach = cu.startswith(" ")
@@ -322,9 +337,13 @@ def main() -> None:
                    "\\input{ban_45/phu_luc}\n", "main.tex")
     than = re.sub(r"\\IfFileExists\{appendix/[^}]*\}\{\\input\{appendix/[^}]*\}\}\{\}\n", "", than)
     assert "\\input{appendix/" not in than, "còn dòng nạp phụ lục đầy đủ trong bản rút gọn"
-    (R / "main_45.tex").write_text("% SINH TỰ ĐỘNG bởi tools/dung_ban_45.py từ main.tex: đừng sửa tay, hãy sửa main.tex rồi chạy lại script.\n"
-                                   + mot_lan(m[:dau], "\\documentclass", "\\RequirePackage{fix-cm}   % CM trong công thức đúng cỡ 13pt\n\\documentclass", "main.tex")
-                                   + KHAI_BAO_THEM + than, encoding="utf-8")
+    # khối chú thích đầu main.tex nói về bản chính: thay bằng khối của bản nộp
+    dong = m[:dau].split("\n")
+    i = 0
+    while i < len(dong) and (dong[i].startswith("%") or not dong[i].strip()):
+        i += 1
+    khai_bao = mot_lan("\n".join(dong[i:]), "\\documentclass", "\\RequirePackage{fix-cm}   % CM trong công thức đúng cỡ 13pt\n\\documentclass", "main.tex")
+    (R / "main_45.tex").write_text(DAU_TEP_45 + khai_bao + KHAI_BAO_THEM + than, encoding="utf-8")
     print("đã sinh report/main_45.tex và report/ban_45/")
 
     if "--khong-bien-dich" in sys.argv:

@@ -1,0 +1,114 @@
+
+\subsection{D5. Nhóm câu bất định cao và quy tắc từ chối trả lời}
+\label{sec:D5}
+
+\paragraph{Đề bài.}
+Phân tích môn/dạng câu có độ bất định cao; đề xuất quy tắc từ chối trả lời dựa trên kích thước tập dự đoán.
+
+\paragraph{Thiết lập.}
+Dữ liệu và tập dự đoán lấy từ D3 (ba mô hình ở FP16, $5\,713$ câu, hàm điểm LAC, $5$ cách chia); mức chính
+$\alpha = 0{,}1$ được chốt trước khi tính, và lựa chọn duy nhất đưa ra sau khi xem số liệu là hiệu chuẩn theo môn.
+Độ bất định của một câu đo bằng kích thước tập $|C(x)|$; câu được nhóm theo môn, mức độ CB/PH và dạng phương án.
+
+\paragraph{Nhóm nào bất định cao.}
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Kích thước tập trung bình} & \multicolumn{3}{c}{Tập một phương án} \\
+Nhóm & Số câu & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+Toán & $1\,235$ & $3{,}23$ & $2{,}05$ & $2{,}90$ & $2{,}5\%$ & $31{,}1\%$ & $14{,}1\%$ \\
+Vật lí & $640$ & $2{,}82$ & $1{,}88$ & $2{,}71$ & $15{,}3\%$ & $48{,}8\%$ & $22{,}4\%$ \\
+Hóa học & $693$ & $2{,}93$ & $2{,}02$ & $2{,}91$ & $12{,}6\%$ & $44{,}9\%$ & $21{,}6\%$ \\
+Sinh học & $642$ & $2{,}67$ & $1{,}66$ & $2{,}45$ & $14{,}0\%$ & $53{,}8\%$ & $32{,}9\%$ \\
+Lịch sử & $789$ & $2{,}51$ & $1{,}42$ & $1{,}73$ & $15{,}3\%$ & $66{,}1\%$ & $51{,}3\%$ \\
+Địa lí & $419$ & $2{,}31$ & $1{,}39$ & $1{,}73$ & $19{,}5\%$ & $66{,}5\%$ & $54{,}2\%$ \\
+Giáo dục công dân & $781$ & $2{,}13$ & $1{,}27$ & $1{,}45$ & $34{,}3\%$ & $76{,}7\%$ & $68{,}4\%$ \\
+Tiếng Anh & $514$ & $2{,}33$ & $1{,}38$ & $1{,}59$ & $29{,}2\%$ & $75{,}4\%$ & $63{,}8\%$ \\
+\midrule
+Mức CB & $3\,099$ & $2{,}51$ & $1{,}44$ & $2{,}01$ & $20{,}2\%$ & $67{,}5\%$ & $43{,}7\%$ \\
+Mức PH & $1\,306$ & $3{,}09$ & $2{,}25$ & $2{,}93$ & $5{,}9\%$ & $26{,}4\%$ & $20{,}0\%$ \\
+\midrule
+Phương án là một chữ số & $317$ & $3{,}07$ & $2{,}34$ & $3{,}41$ & $0{,}0\%$ & $12{,}8\%$ & $6{,}4\%$ \\
+Phương án là số khác & $405$ & $3{,}38$ & $2{,}60$ & $3{,}36$ & $1{,}7\%$ & $15{,}8\%$ & $6{,}7\%$ \\
+Phương án không phải số & $4\,991$ & $2{,}61$ & $1{,}57$ & $2{,}10$ & $18{,}4\%$ & $60{,}8\%$ & $42{,}6\%$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D5: độ bất định theo nhóm câu, tập LAC với $\alpha = 0{,}1$, trung bình qua $5$ lần chia. Tỉ lệ ``tập
+một phương án'' cũng là tỉ lệ trả lời của quy tắc từ chối ở dưới. $1\,308$ câu không có nhãn mức độ không nằm
+trong hai dòng CB, PH.}
+\label{tab:D5-nhom}
+\end{table}
+
+Toán, Hóa học và Vật lí có tập lớn nhất (Bảng~\ref{tab:D5-nhom}). Câu mức PH bất định hơn câu mức CB, và câu có phương án là con số bất
+định hơn hẳn câu có phương án là chữ; ô bất định nhất theo môn $\times$ mức độ là Vật lí PH và Hóa học PH. Lịch
+sử và Địa lí là ngoại lệ đáng lo: tập nhỏ nhưng bị phủ thiếu (D3), tức mô hình tự tin mà sai.
+
+\paragraph{Quy tắc từ chối.}
+Ở mức $\alpha$: \emph{trả lời bằng $\arg\max_y \bar p(y \mid x)$ nếu $|C(x)| = 1$; từ chối nếu không.} Với
+LAC, $C(x) = \{y : \bar p(y \mid x) \ge c\}$ với $c = 1 - \hat q$, nên tập một phương án luôn là phương án có
+xác suất cao nhất. Do đó hệ thống trả lời mà sai thì đáp án đúng nằm ngoài tập, và theo
+Định lý~\ref{thm:B1}:
+\[
+  \{\text{trả lời} \wedge \text{sai}\} \subseteq \{Y \notin C(X)\}
+  \quad\Longrightarrow\quad
+  \Pr(\text{trả lời} \wedge \text{sai}) \le \Pr(Y \notin C(X)) \le \alpha .
+\]
+Tức là tính trên \emph{toàn bộ} câu hỏi, tỉ lệ câu bị trả lời sai không vượt $\alpha$. Đây là bảo đảm biên như
+của conformal: trung bình trên cả bộ đề và trên cách rút tập hiệu chuẩn.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lcrrrrrrr}
+\toprule
+Mô hình & $\alpha$ & $c$ & \haidong{Tỉ lệ\\trả lời} & \haidong{Chính xác\\khi trả lời} & Mốc & \haidong{Sai /\\tổng} & \haidong{Lỗi\\tránh được} & \haidong{Đúng bị\\từ chối} \\
+\midrule
+Qwen3.5-0.8B & $0{,}05$ & $0{,}132$ & $11{,}6 \pm 0{,}5\%$ & $0{,}938 \pm 0{,}016$ & $0{,}934$ & $0{,}007$ & $98{,}6\%$ & $78{,}3\%$ \\
+Qwen3.5-0.8B & $0{,}10$ & $0{,}170$ & $16{,}1 \pm 0{,}5\%$ & $0{,}889 \pm 0{,}009$ & $0{,}892$ & $0{,}018$ & $96{,}4\%$ & $71{,}3\%$ \\
+Qwen3.5-4B & $0{,}05$ & $0{,}139$ & $47{,}5 \pm 0{,}4\%$ & $0{,}969 \pm 0{,}005$ & $0{,}971$ & $0{,}015$ & $94{,}8\%$ & $36{,}2\%$ \\
+Qwen3.5-4B & $0{,}10$ & $0{,}202$ & $54{,}8 \pm 1{,}0\%$ & $0{,}945 \pm 0{,}009$ & $0{,}949$ & $0{,}030$ & $89{,}2\%$ & $28{,}3\%$ \\
+Gemma~4~E2B & $0{,}05$ & $0{,}001$ & $30{,}9 \pm 0{,}2\%$ & $0{,}919 \pm 0{,}012$ & $0{,}919$ & $0{,}025$ & $93{,}8\%$ & $52{,}4\%$ \\
+Gemma~4~E2B & $0{,}10$ & $0{,}013$ & $37{,}9 \pm 0{,}6\%$ & $0{,}876 \pm 0{,}015$ & $0{,}878$ & $0{,}047$ & $88{,}4\%$ & $44{,}4\%$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D5: quy tắc ``trả lời khi tập LAC có đúng một phương án'' trên phần kiểm tra, trung bình ($\pm$ độ lệch
+chuẩn) qua $5$ lần chia. ``Mốc'' là độ chính xác nếu trả lời đúng bấy nhiêu câu nhưng chọn các câu có
+$\max_y \bar p$ cao nhất. ``Sai / tổng'' là số câu vừa được trả lời vừa sai chia cho tổng số câu, đại lượng
+được bảo đảm không vượt $\alpha$. ``Lỗi tránh được'': phần câu sẽ sai được từ chối; ``đúng bị từ chối'': phần câu
+sẽ đúng bị từ chối.}
+\label{tab:D5-quy-tac}
+\end{table}
+
+Bảo đảm được thỏa rộng rãi (Bảng~\ref{tab:D5-quy-tac}, cột ``Sai / tổng''). Với $\alpha = 0{,}1$, độ chính xác khi trả lời là
+$0{,}889$~/ $0{,}945$~/ $0{,}876$ (cả phần kiểm tra: $0{,}500$~/ $0{,}722$~/ $0{,}597$); giá phải trả là số câu bị
+bỏ. Quy tắc không ``thông minh hơn'' việc xếp hạng theo độ tự tin (cột ``Mốc'' ngang quy tắc); nó chỉ
+thêm một ngưỡng chọn có nguyên tắc và bảo đảm ở trên.
+
+\paragraph{Theo môn, và hiệu chuẩn riêng từng môn.}
+(Hiệu chuẩn theo tầng là conformal kiểu Mondrian~\cite{vovk2005algorithmic}.)
+Bảo đảm ở trên không đúng cho riêng từng môn. Biến thể \emph{ngưỡng riêng} tính một $\hat q$ cho mỗi môn, trên
+các câu hiệu chuẩn của môn đó (conformal theo tầng); khi ấy bảo đảm phủ và bảo đảm của quy tắc đúng cho từng
+môn.
+Với ngưỡng chung, Gemma~4~E2B trả lời sai $12{,}8\%$ số câu Địa lí, cao hơn $\alpha$ (dù chưa quá hai sai số chuẩn; Bảng~\ref{tab:D5-mon} ở Phụ lục). Ngưỡng riêng đưa số ô (mô hình, môn) bị phủ thiếu rõ từ $4$ xuống $0$ trên $24$ ô, và tỉ lệ trả lời sai
+lớn nhất còn $7{,}0\%$; đổi lại, ở môn bị siết hệ thống trả lời ít đi (Địa lí: từ $19{,}5\%$~/ $66{,}5\%$~/ $54{,}2\%$ xuống $9{,}3\%$~/ $58{,}9\%$~/ $40{,}7\%$), còn ở môn vốn được phủ thừa thì ngưỡng nới ra và sai
+tăng.
+
+\paragraph{Quy tắc đề xuất.}
+Trả lời khi tập dự đoán LAC ở $\alpha = 0{,}1$ có đúng một phương án; từ chối nếu không. Ngưỡng $\hat q$ được
+hiệu chuẩn riêng cho từng môn, vì kết quả thi được đọc theo môn và ngưỡng chung để lọt sai số ở Lịch sử, Địa
+lí. Với quy tắc này, trên cả bộ hệ thống trả lời $15{,}7\%$~/ $54{,}8\%$~/ $36{,}6\%$ số câu, với độ chính xác
+khi trả lời là $0{,}903$~/ $0{,}942$~/ $0{,}888$, và ở mọi môn tỉ lệ trả lời sai không quá $7{,}0\%$.
+Quy tắc cần biết môn của câu hỏi; không có nhãn môn thì lùi về ngưỡng chung và chỉ được hứa mức $\alpha$ trên cả
+bộ đề; không nới sang tập hai phương án. Ngưỡng riêng từng môn được chọn sau khi xem số liệu (D3 cho thấy hai môn
+bị phủ thiếu), nên các con số của nó được đo trên chính dữ liệu đã dẫn tới lựa chọn; bảo đảm theo tầng là kết quả
+lý thuyết, không phụ thuộc lựa chọn đó.
+
+\paragraph{Giới hạn.}
+Bảo đảm cần câu mới hoán đổi được với câu hiệu chuẩn (đề 2017--2023); quy tắc mới được đo trên FP16.

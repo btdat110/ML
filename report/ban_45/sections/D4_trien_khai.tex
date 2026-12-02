@@ -1,0 +1,122 @@
+
+\subsection{D4. Lượng tử hóa và speculative decoding khi triển khai}
+\label{sec:D4}
+
+\paragraph{Đề bài.}
+So sánh FP16, INT8, INT4 về độ chính xác, ECE, độ trễ, bộ nhớ; đo tăng tốc của speculative decoding trên
+câu cần lập luận dài.
+
+\paragraph{Thiết lập.}
+Mô hình được đo là mô hình đích Qwen3.5-4B, trên Colab với GPU Tesla T4.
+INT8 (LLM.int8~\cite{dettmers2022llmint8}) và INT4 (NF4) là hai chế độ của bitsandbytes; phần tự cài ở A3 là lượng tử hóa mô phỏng, không
+giảm bộ nhớ, nên không dùng ở đây. Độ chính xác và ECE (sai số hiệu chuẩn kỳ vọng) được chấm lại trên $5\,713$ câu của D3, so ghép cặp
+bằng McNemar (Bonferroni); độ trễ và bộ nhớ đo trong cùng một phiên, trung bình $\pm$ độ lệch chuẩn qua $5$ lượt.
+
+\paragraph{Độ chính xác và hiệu chuẩn.}
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrcrrrr}
+\toprule
+Chế độ & Câu đúng & Độ chính xác & Khoảng Wilson $95\%$ & ECE & Thiếu tự tin & Đổi dự đoán & TV \\
+\midrule
+FP16 & $4\,134$ & $0{,}7236$ & $[0{,}712;\ 0{,}735]$ & $0{,}0269$ & $+0{,}0243$ & -- & -- \\
+INT4 & $4\,067$ & $0{,}7119$ & $[0{,}700;\ 0{,}723]$ & $0{,}0135$ & $+0{,}0077$ & $9{,}8\%$ & $0{,}064$ \\
+INT8 & $4\,118$ & $0{,}7208$ & $[0{,}709;\ 0{,}732]$ & $0{,}0367$ & $+0{,}0314$ & $5{,}1\%$ & $0{,}028$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D4: Qwen3.5-4B ở ba chế độ trên $5\,713$ câu. ``Thiếu tự tin'' là độ chính xác trừ độ tự tin trung
+bình; dương nghĩa là mô hình thiếu tự tin. ``Đổi dự đoán'' là tỉ lệ câu chọn phương án khác FP16; TV là
+khoảng cách biến phân toàn phần trung bình giữa $\bar p$ của chế độ đó và của FP16.}
+\label{tab:D4-acc}
+\end{table}
+
+Bảng~\ref{tab:D4-acc}: INT8 không khác FP16 có ý nghĩa, INT4 thì thấp hơn: FP16 $-$ INT8 $= +0{,}0028$ ($p = 0{,}82$), FP16 $-$ INT4
+$= +0{,}0117$ ($p = 0{,}0022$; $p$ của McNemar, đã nhân ba). Câu bị đổi dự đoán phần lớn là câu FP16 vốn gần hòa
+($82{,}4\%$ với INT4 và $93{,}1\%$ với INT8 có độ tự tin FP16 không quá $0{,}5$). Cả ba chế độ đều thiếu tự tin
+và có ECE dưới $0{,}04$.
+
+\paragraph{Độ trễ và bộ nhớ.}
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}
+\toprule
+Chế độ & \haidong{Một lượt\\chấm (ms)} & \haidong{TTFT\\(ms)} & \haidong{Giải mã\\(ms/token)} & \haidong{So với\\FP16} & \haidong{Sau khi\\tải (GiB)} & \haidong{Đỉnh khi\\sinh (GiB)} \\
+\midrule
+FP16 & $168{,}6 \pm 3{,}7$ & $155{,}3 \pm 2{,}1$ & $63{,}5 \pm 1{,}1$ & $1$ & $8{,}455$ & $9{,}169$ \\
+INT4 & $226{,}7 \pm 2{,}8$ & $208{,}0 \pm 1{,}5$ & $82{,}5 \pm 1{,}3$ & $1{,}300 \pm 0{,}013$ & $3{,}293$ & $4{,}064$ \\
+INT8 & $354{,}3 \pm 4{,}0$ & $344{,}9 \pm 13{,}8$ & $216{,}6 \pm 1{,}1$ & $3{,}413 \pm 0{,}027$ & $4{,}848$ & $5{,}476$ \\
+\haidong[l]{FP16, đo lại\\cuối phiên} & $170{,}1 \pm 1{,}6$ & $152{,}5 \pm 0{,}6$ & $62{,}0 \pm 0{,}9$ & $0{,}977 \pm 0{,}010$ & $8{,}463$ & $9{,}244$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D4: độ trễ và bộ nhớ GPU của Qwen3.5-4B trong một phiên Colab T4, lô một chuỗi; trung bình $\pm$ độ
+lệch chuẩn qua $5$ lượt. TTFT là thời gian từ lúc đọc prompt đến khi có token đầu tiên; ``giải mã'' là thời
+gian mỗi bước sinh có cache, không gồm TTFT. ``So với FP16'' là tỉ số của cột giải mã, kèm sai số chuẩn theo
+phương pháp delta. Các tỉ số trong lời văn tính từ số đo chưa làm tròn.}
+\label{tab:D4-do}
+\end{table}
+
+bitsandbytes đổi tốc độ lấy bộ nhớ (Bảng~\ref{tab:D4-do}): bộ nhớ sau khi tải còn $0{,}390$ (INT4) và $0{,}573$ (INT8) lần FP16, nhưng
+giải mã chậm đi $1{,}30$ và $3{,}41$ lần. Hai lần đo FP16 trong phiên lệch nhau không quá $2{,}3\%$, nhỏ hơn hẳn
+các hiệu giữa ba chế độ.
+
+\paragraph{Speculative decoding trên câu cần lập luận dài.}
+Thuật toán là bản tự cài ở A4; mô hình nháp là Qwen3.5-0.8B ở FP16, mô hình đích ở ba chế độ trên. Câu hỏi
+là câu mức PH của Toán, Vật lí, Hóa học, kèm yêu cầu giải từng bước; mỗi câu sinh $160$ token ở nhiệt độ
+$0$. Số token nháp mỗi vòng $\gamma$ được chọn trong $\{1, 2, 3, 4, 6, 8\}$ trên $3$ câu validation, rồi đo
+trên $6$ câu khác: $5$ lượt, mỗi lượt đo cả giải mã thường lẫn speculative decoding, thứ tự đảo qua từng
+lượt, tăng tốc tính ghép cặp theo lượt.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Đích & $\gamma$ & $\hat a$ & \haidong{Token\\mỗi vòng} & $c$ & \haidong{Thường\\(ms/token)} & \haidong{Speculative\\(ms/token)} & \haidong{Tăng\\tốc} & \haidong{Trùng dãy\\token} \\
+\midrule
+FP16 & $3$ & $0{,}824$ & $3{,}04$ & $0{,}83$ & $64{,}5 \pm 0{,}7$ & $87{,}6 \pm 0{,}8$ & $0{,}737 \pm 0{,}008$ & $6/6$ \\
+INT4 & $2$ & $0{,}809$ & $2{,}45$ & $0{,}68$ & $84{,}4 \pm 0{,}3$ & $97{,}6 \pm 1{,}3$ & $0{,}865 \pm 0{,}010$ & $5/6$ \\
+INT8 & $3$ & $0{,}820$ & $3{,}04$ & $0{,}24$ & $218{,}3 \pm 1{,}0$ & $147{,}1 \pm 1{,}2$ & $1{,}484 \pm 0{,}017$ & $0/6$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D4: speculative decoding trên $6$ câu kiểm tra, trung bình $\pm$ độ lệch chuẩn qua $5$ lượt; ms/token
+ở bảng này gồm cả thời gian đọc prompt. $\hat a$ là tỉ lệ token nháp được nhận; $c$ là thời gian một lượt gọi
+mô hình nháp chia cho thời gian một token của giải mã thường. Cột cuối: số câu mà speculative decoding cho
+đúng dãy $160$ token của giải mã thường.}
+\label{tab:D4-spec}
+\end{table}
+
+Chỉ mô hình đích INT8 được tăng tốc (Bảng~\ref{tab:D4-spec}); với đích FP16 và INT4, speculative decoding làm chậm đi. Nguyên nhân nằm ở
+chi phí, không ở tỉ lệ chấp nhận: một lượt gọi mô hình nháp tốn bằng $0{,}83$ lần một token của đích FP16, và khi
+$c \ge \hat a$ thì không $\gamma$ nào có lợi (Mục~\ref{sec:B3}); với INT4, $c < \hat a$ mà vẫn chậm đi vì
+một lượt chấm nhiều token của mô hình đích tốn gấp $1{,}46$ lần một bước giải mã thường. INT8 có speculative
+decoding ($147{,}1$ ms/token) vẫn chậm hơn giải mã thường của FP16 ($64{,}5$): trên T4, cấu hình nhanh nhất là
+FP16 giải mã thường.
+
+\paragraph{Tính đúng ở nhiệt độ $0$ và trường hợp INT8.}
+Ở nhiệt độ $0$, speculative decoding phải cho đúng dãy token của giải mã thường (Định lý~\ref{thm:B2}). Điều đó
+đúng với đích FP16 ($6$ trên $6$ câu); INT4 lệch một câu, tại một thế hòa logit; INT8 lệch cả $6$ câu, giống hệt
+nhau ở cả $5$ lượt đo. Phép kiểm bổ sung cho thấy logit của INT8 phụ thuộc cách chia lượt gọi ($14$
+trên $960$ vị trí đổi token), còn của FP16 và INT4 thì không.
+\begin{itemize}
+  \item \textbf{Cơ chế cột ngoại lai không phải nguyên nhân.} LLM.int8 tính riêng các cột kích hoạt vượt
+        ngưỡng, và tập cột đó đổi theo lượt gọi. Nhưng khi đặt ngưỡng về $0$ để tắt cơ chế này, sự phụ thuộc
+        không mất mà tăng: $34$ trên $960$ vị trí đổi token.
+  \item \enlargethispage{\baselineskip}\textbf{\boldmath Nguyên nhân bên trong phép tính $8$ bit chưa được xác định.} Cách hiểu ``sai số làm tròn
+        của phép tính $8$ bit bị khuếch đại'' mới là một hướng giải thích, chưa được kiểm chứng.
+\end{itemize}
+
+\paragraph{Kết luận và giới hạn.}
+\textbf{\boldmath Khuyến nghị cho GPU $16$ GB.} FP16 vừa bộ nhớ ($8{,}5$ GiB sau khi tải, đỉnh $9{,}2$ GiB khi sinh) và nhanh nhất, nên là lựa chọn
+mặc định. Khi bộ nhớ là ràng buộc, INT4 tiết kiệm $61\%$ bộ nhớ, đổi lấy $1{,}2$ điểm phần trăm độ
+chính xác và giải mã chậm $1{,}3$ lần. INT8 của bitsandbytes giữ được độ chính xác nhưng chậm
+$3{,}4$ lần và tốn bộ nhớ hơn INT4. Speculative decoding với cặp mô hình này không có lợi trên T4,
+trừ khi mô hình đích đã chậm sẵn.
+\textbf{Phạm vi}: một GPU T4, lô một chuỗi.

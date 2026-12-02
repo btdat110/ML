@@ -1,0 +1,202 @@
+
+\subsection{D2. Kiểm soát nhiễm dữ liệu}
+\label{sec:D2}
+
+\paragraph{Đề bài.}
+Kiểm soát nhiễm dữ liệu: tách riêng câu công bố sau mốc dữ liệu huấn luyện của mô hình; tạo biến thể
+diễn đạt lại và hoán vị phương án để phát hiện ghi nhớ.
+
+\paragraph{Lý do.}
+Đề thi tốt nghiệp $2017$--$2023$ được đăng lại rộng rãi, nên nhiều khả năng nằm trong dữ liệu huấn luyện
+của cả ba mô hình; độ chính xác ở D3 chỉ nói lên năng lực nếu mô hình không trả lời bằng cách nhớ lại đề.
+Ba phép thử: (a) hoán vị thứ tự phương án bắt kiểu nhớ theo \emph{hình thức}; (b) biến thể diễn đạt lại
+bắt kiểu nhớ theo \emph{câu chữ}; (c) câu công bố sau mốc dữ liệu là đối chứng trực tiếp.
+
+\subsubsection{D2(a). Hoán vị thứ tự phương án}
+\label{sec:D2a}
+
+\paragraph{Thiết kế.}
+Mô hình nhớ một câu theo hình thức thì phải làm tốt hơn ở thứ tự phương án in trong đề so với khi cùng nội
+dung đó bị đổi chỗ. Phần này dùng lại lượt chấm chính của D3 (ba mô hình ở FP16, $5\,713$ câu, bốn phép
+dịch vòng của thứ tự phương án). Tín hiệu $D$ là độ chính xác ở thứ tự gốc trừ trung bình độ chính xác ở ba
+thứ tự đã xoay, lấy trung bình với trọng số bằng nhau qua bốn tầng theo chữ cái đáp án gốc để khử thiên lệch
+vị trí; khi không có ghi nhớ thì $\mathbb{E}[D] = 0$ (với giả thiết chữ cái đáp án gốc độc lập với cách mô hình phản ứng theo vị trí). Đại lượng
+chính (đúng hay sai) được chốt trước khi xem số. Đi kèm là đối chứng giả dược (coi một thứ tự đã xoay là
+``thứ tự đặc biệt''), phép bám chữ cái gốc (mô hình có chọn vị trí mang chữ cái đáp án gốc nhiều hơn
+không) và đối chứng dương.
+
+\paragraph{Kết quả.}
+Cả $5\,713$ câu đều hoán vị được. Gemma~4~E2B có $56$ lượt khối xác suất dưới $0{,}5$, thuộc $23$ câu;
+phân tích chính của mô hình này dùng $5\,690$ câu còn lại. Bảng~\ref{tab:D2a} ghi đại lượng chính.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrcrrrr}
+\toprule
+Mô hình & \haidong{Số\\câu} & \haidong{Chênh\\vị trí} & $D$ & \haidong[c]{Khoảng tin cậy\\$95\%$} & \haidong{$p$\\Bonf.} & \haidong{$|z|$\\của $D$} & \haidong{$|z|$\\giả dược} & \haidong{Phát hiện\\được} \\
+\midrule
+Qwen3.5-0.8B & $5\,713$ & $0{,}305$ & $-0{,}0034$ & $[-0{,}0146;\ 0{,}0078]$ & $1{,}00$ & $0{,}60$ & $0{,}69$ & $0{,}016$ \\
+Qwen3.5-4B & $5\,713$ & $0{,}154$ & $+0{,}0018$ & $[-0{,}0070;\ 0{,}0105]$ & $1{,}00$ & $0{,}40$ & $1{,}94$ & $0{,}013$ \\
+Gemma~4~E2B & $5\,690$ & $0{,}122$ & $+0{,}0056$ & $[-0{,}0042;\ 0{,}0154]$ & $0{,}79$ & $1{,}12$ & $1{,}42$ & $0{,}014$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D2(a): lợi thế $D$ của thứ tự phương án gốc sau khi khử thiên lệch vị trí. ``Chênh vị trí'' là hiệu
+độ chính xác giữa vị trí tốt nhất và vị trí kém nhất của đáp án đúng. ``$|z|$ giả dược'' là giá trị lớn
+nhất trong ba đối chứng giả dược. ``Phát hiện được'' là $|D|$ thật nhỏ nhất mà kiểm định mức $0{,}05$
+bắt được với xác suất $80\%$.}
+\label{tab:D2a}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{\boldmath Không $D$ nào khác $0$ có ý nghĩa}, và không $D$ nào nổi hơn đối chứng giả dược của chính
+        mô hình đó.
+  \item \textbf{Các phép kiểm đi kèm cho cùng kết luận}: đại lượng phụ, bám chữ cái gốc, từng nhóm câu
+        ($0$ trên $126$ ô có ý nghĩa sau hiệu chỉnh). Đối chứng dương: cài $2\%$ câu ``nhớ chữ cái'' thì
+        $D$ bắt được $5/5$ lần ở cả ba mô hình; cài $1\%$: $0/5$ ở Qwen3.5-0.8B.
+\end{itemize}
+
+\paragraph{Kết luận của (a).}
+Không có bằng chứng rằng ba mô hình nhớ các câu của bộ đề theo hình thức gắn với thứ tự phương án. Cận
+trên $95\%$ của $D$ là $0{,}8\%$~/ $1{,}1\%$~/ $1{,}5\%$ (thứ tự Qwen3.5-0.8B / Qwen3.5-4B / Gemma~4~E2B, như mọi bộ
+ba số ở Phần D): nếu có kiểu nhớ chữ cái thì nó chiếm không quá
+cỡ đó số câu. Phép thử này không thấy được việc nhớ \emph{nội dung}, tức biết phương án nào đúng dù nó
+đứng ở đâu; phần đó thuộc (b) và (c).
+
+\subsubsection{D2(b). Biến thể diễn đạt lại}
+\label{sec:D2b}
+
+\paragraph{Thiết kế.}
+Mỗi câu được chấm hai lần bằng cùng một mô hình và cùng cách chấm: một lần với đề bài gốc, một lần với
+đề bài đã viết lại. Bốn phương án và đáp án giữ nguyên. Hai kết quả ghép cặp theo câu, nên phép so là
+phép so ghép cặp của Mục~\ref{sec:B6}.
+Có $4\,549$ trên $5\,713$ câu đủ điều kiện viết lại; bỏ $75$ câu dùng để thử và chọn mô hình sinh, còn
+$4\,474$ câu (\emph{tập viết lại}). Mô hình sinh là Qwen3.5-4B; lời yêu cầu chỉ đưa đề bài, không đưa phương
+án và đáp án. Có $1\,892$ biến thể ($42{,}3\%$) đạt kiểm tự động và chỉ chúng được chấm; bộ này không phải
+mẫu ngẫu nhiên của tập viết lại, nên mọi kết luận chỉ áp cho $1\,892$ câu này. Ba thành viên soát một mẫu
+ngẫu nhiên $100$ biến thể đạt: $3$ biến thể hỏng, cận trên Wilson $95\%$ của tỉ lệ hỏng là $r_U = 0{,}0845$.
+Phép so được chốt trước khi chấm biến thể: $\Delta = \mathrm{acc}_{\text{biến thể}} -
+\mathrm{acc}_{\text{gốc}}$ trên cùng $1\,892$ câu, kiểm định McNemar~\cite{mcnemar1947note} chính xác hai phía, hiệu chỉnh
+Bonferroni cho ba mô hình; có dấu hiệu ghi nhớ theo câu chữ khi $\Delta < 0$, có ý nghĩa sau hiệu chỉnh,
+\emph{và} $|\Delta| > r_U \cdot \mathrm{acc}_{\text{gốc}}$ (mức chặn của phần tụt do biến thể hỏng gây ra).
+Qwen3.5-4B là mô hình viết ra các biến thể, nên kết quả của nó đọc riêng và không dùng để kết luận về ghi
+nhớ. Kết quả ở Bảng~\ref{tab:D2b}.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrcrrrrr}
+\toprule
+Mô hình & $\mathrm{acc}_{\text{gốc}}$ & $\mathrm{acc}_{\text{biến thể}}$ & $\Delta$ & \haidong[c]{Khoảng tin cậy\\$95\%$} & Mất & Được & $p$ & \haidong{$p$\\Bonf.} & \haidong{Phát hiện\\được} \\
+\midrule
+Qwen3.5-0.8B & $0{,}5122$ & $0{,}5254$ & $+0{,}0132$ & $[-0{,}0005;\ +0{,}0269]$ & $75$ & $100$ & $0{,}069$ & $0{,}208$ & $0{,}0226$ \\
+Qwen3.5-4B$^{\ast}$ & $0{,}7881$ & $0{,}7822$ & $-0{,}0058$ & $[-0{,}0169;\ +0{,}0053]$ & $63$ & $52$ & $0{,}351$ & $1{,}000$ & $0{,}0183$ \\
+Gemma~4~E2B & $0{,}6105$ & $0{,}6110$ & $+0{,}0005$ & $[-0{,}0126;\ +0{,}0137]$ & $80$ & $81$ & $1{,}000$ & $1{,}000$ & $0{,}0217$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D2(b): độ chính xác trên câu gốc và trên biến thể, $1\,892$ câu. ``Mất'' là số câu đúng ở dạng gốc
+và sai ở biến thể; ``Được'' là chiều ngược lại. $p$ là McNemar chính xác hai phía. ``Phát hiện được'' là
+$|\Delta|$ thật nhỏ nhất mà kiểm định mức $0{,}05/3$ bắt được với xác suất $80\%$. $^{\ast}$Mô hình viết
+biến thể.}
+\label{tab:D2b}
+\end{table}
+
+\paragraph{Kết quả.}
+\begin{itemize}
+  \item \textbf{Không mô hình nào tụt có ý nghĩa.} Theo quy tắc đã chốt, cả ba mô hình rơi vào trường hợp
+        ``không khác có ý nghĩa''. Hai mô hình không viết biến thể, Qwen3.5-0.8B và Gemma~4~E2B, có
+        $\Delta \ge 0$.
+  \item \textbf{Độ nhạy.} ``Không khác có ý nghĩa'' chưa phải là ``không ghi nhớ'': phép thử chỉ bắt được
+        mức tụt từ khoảng $1{,}8$ đến $2{,}3$ điểm phần trăm trở lên (cột ``Phát hiện được'').
+  \item \textbf{Điều phải nói rõ.} Phép kiểm ``giữ từ cuối'' của bước kiểm tự động được thêm \emph{sau} khi
+        xem phiếu của bước chọn mô hình sinh. Tỉ lệ $94{,}1\%$ biến thể được chấm hợp lệ của Qwen3.5-4B ở
+        bước đó vì vậy là số lạc quan và không được dùng làm tỉ lệ hỏng; tỉ lệ hỏng dùng trong phép so
+        được đo lại trên một mẫu mới ($3/100$ ở trên).
+\end{itemize}
+
+\paragraph{Kết luận của (b).}
+Viết lại đề bài, giữ nguyên phương án và đáp án, không làm Qwen3.5-0.8B và Gemma~4~E2B kém đi. Không có dấu
+hiệu ghi nhớ theo câu chữ trên $1\,892$ câu được thử.
+
+\subsubsection{D2(c). Câu công bố sau mốc dữ liệu}
+\label{sec:D2c}
+
+\paragraph{Ý tưởng.}
+Câu công bố sau mốc dữ liệu huấn luyện thì mô hình không thể đã gặp. Nếu điểm của mô hình có phần do nhớ
+đề thì trên câu sau mốc nó phải làm kém hơn trên câu trước mốc của \emph{cùng kỳ thi, cùng định dạng,
+cùng môn}. Khác phần (b), hai phía ở đây là hai đề khác nhau chứ không phải một câu ở hai dạng. Vì vậy
+phép so là so hai mẫu độc lập, kém nhạy hơn phép so ghép cặp, và chênh lệch quan sát được có lẫn chênh
+lệch độ khó giữa hai đề.
+
+\paragraph{Mốc dữ liệu.}
+Gemma~4~E2B có mốc dữ liệu công bố là tháng $1/2025$. Qwen3.5 không công bố mốc; nhóm lấy tháng
+$3/2026$ làm \emph{cận trên} của mốc.
+Nguồn (truy cập 30/11/2026): model card của Gemma~4~E2B ghi dữ liệu tiền huấn luyện có mốc tháng 1/2025;
+model card của Qwen3.5 không nêu mốc, kho mô hình được tạo trên Hugging Face ngày 27/2/2026.
+
+\paragraph{Dữ liệu và phép so.}
+Tập đề 2025--2026 gồm $1\,072$ câu, giữ thành tệp riêng. Trong đó $510$ câu công bố trước mọi mốc là
+\emph{nhóm đối chứng}; đề công bố sau $1/2025$ nhưng trước $3/2026$ là ``sau mốc'' với Gemma~4~E2B và
+``không rõ'' với Qwen3.5, nên không vào phép so chính của hai mô hình Qwen3.5. Phép so A (chính), chốt trước
+khi chấm: $\Delta = \mathrm{acc}_{\text{sau}} - \mathrm{acc}_{\text{trước}}$, phân tầng theo (kỳ thi, môn)
+với trọng số Mantel--Haenszel; kiểm định Cochran--Mantel--Haenszel kèm phép xáo nhãn, đọc theo giá trị $p$
+lớn hơn; hiệu chỉnh Bonferroni cho ba mô hình. $\Delta < 0$ và có ý nghĩa sau hiệu chỉnh thì ghi ``tụt sau
+mốc''; kết quả đó phù hợp với ghi nhớ nhưng chưa phải bằng chứng ghi nhớ, vì hai phía là hai đề khác nhau,
+có thể khác độ khó. Chấm lại $200$ câu của bộ đề cũ cho $0$ trên $800$ lượt đổi lựa chọn ở cả ba mô hình.
+Kết quả ở Bảng~\ref{tab:D2c}; hai bảng theo từng đề là Bảng~\ref{tab:D2c-du-lieu} và Bảng~\ref{tab:D2c-acc} ở Phụ lục.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrcrrr}
+\toprule
+Mô hình & $n^{\text{trước}}$ & $n^{\text{sau}}$ & $\mathrm{acc}_{\text{trước}}$ & $\mathrm{acc}_{\text{sau}}$ & $\Delta$ & \haidong[c]{Khoảng tin cậy\\$95\%$} & $p$ & \haidong{$p$\\Bonf.} & \haidong{Phát hiện\\được} \\
+\midrule
+Qwen3.5-0.8B & $211$ & $226$ & $0{,}6019$ & $0{,}6062$ & $+0{,}0044$ & $[-0{,}0875;\ +0{,}0962]$ & $1{,}000$ & $1{,}000$ & $0{,}152$ \\
+Qwen3.5-4B & $211$ & $226$ & $0{,}8910$ & $0{,}8805$ & $-0{,}0103$ & $[-0{,}0703;\ +0{,}0498]$ & $0{,}854$ & $1{,}000$ & $0{,}099$ \\
+Gemma~4~E2B & $324$ & $562$ & $0{,}6790$ & $0{,}7758$ & $+0{,}0589$ & $[+0{,}0009;\ +0{,}1169]$ & $0{,}058$ & $0{,}174$ & $0{,}096$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D2(c), phép so A: trước mốc so với sau mốc, trên các tầng mà mô hình có câu ở cả hai phía. Hai cột
+$\mathrm{acc}$ là độ chính xác gộp của từng phía; $\Delta$ có phân tầng nên không bằng hiệu của hai cột đó.
+$p$ là giá trị dùng để đọc: số lớn hơn giữa $p$ của kiểm định Cochran--Mantel--Haenszel có hiệu chỉnh liên
+tục và $p$ của phép xáo nhãn. ``Phát hiện được'' là $|\Delta|$ thật nhỏ nhất mà kiểm định mức $0{,}05/3$ bắt
+được với xác suất $80\%$.}
+\label{tab:D2c}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Không mô hình nào tụt sau mốc.} Theo quy tắc đã chốt, cả ba mô hình rơi vào trường hợp
+        ``không khác có ý nghĩa''.
+  \item \textbf{Gemma~4~E2B tăng}, ngược hướng với dấu hiệu ghi nhớ ($p$ sau Bonferroni $0{,}174$; khoảng tin
+        cậy trong bảng chưa hiệu chỉnh). Mức tăng chủ yếu ở hai đề minh họa ĐHQG-HCM; đề minh họa 2026 dễ
+        hơn đề 2025 với \emph{cả ba} mô hình (chênh lệch độ khó).
+  \item \textbf{Phép so chung} (đề tham khảo THPT 2025 với đề chính thức THPT 2026) \textbf{và phép so B} (Gemma 4
+        E2B làm mốc cho Qwen3.5) không cho hiệu nào có ý nghĩa. Độ chính xác trên tập sau mốc
+        của từng mô hình là $0{,}606$~/ $0{,}881$~/ $0{,}776$: không thể do ghi nhớ đề.
+  \item \textbf{Độ nhạy.} Hiệu nhỏ nhất phát hiện được là $0{,}152$~/ $0{,}099$~/ $0{,}096$, không vượt mức
+        tính trước khi chấm ($0{,}155$ với Qwen3.5, $0{,}113$ với Gemma~4~E2B): phần (c) chỉ loại trừ được
+        mức tụt lớn, từ khoảng $0{,}10$ đến $0{,}15$ trở lên.
+\end{itemize}
+
+\paragraph{Kết luận của (c).}
+Trên đề 2025--2026, không mô hình nào kém hơn có ý nghĩa thống kê ở các đề công bố sau mốc dữ liệu của nó
+so với các đề cùng kỳ thi công bố trước mốc. Kết luận này có ba giới hạn. Phép thử chỉ thấy được mức tụt
+lớn. Với Qwen3.5, nó giả định mốc thật không sớm hơn $1/2025$. Và nó nói về đề 2025--2026, không nói trực tiếp về bộ
+đề $2017$--$2023$ dùng ở D3.
+
+\paragraph{Kết luận chung của D2.}
+Ba phép thử dùng ba cách khác nhau và không phép nào thấy dấu hiệu ghi nhớ: (a) thứ tự phương án gốc không
+cho mô hình lợi thế nào có ý nghĩa, với cận trên từ $0{,}8\%$ đến $1{,}5\%$ số câu; (b) đổi câu chữ của đề bài không
+làm độ chính xác giảm có ý nghĩa; (c) trên đề 2025--2026, mô hình không kém đi có ý nghĩa ở các đề công bố
+sau mốc dữ liệu của nó. Ba phép thử bù cho nhau. Phần (a) và (b) thấy được hiệu cỡ $0{,}02$ và làm trên chính bộ đề dùng ở
+D3, nhưng không thấy được việc mô hình nhớ \emph{ý} của câu hỏi. Phần (c) thấy được cả việc đó, nhưng chỉ
+từ mức $0{,}10$ đến $0{,}15$ và chỉ trên đề mới. Kết luận viết được vì vậy là: \emph{không tìm thấy bằng
+chứng ghi nhớ trong phạm vi ba phép thử phát hiện được}; không phải ``ba mô hình chưa từng gặp các đề
+này''.

@@ -1,0 +1,53 @@
+
+\subsection{B3. Số token kỳ vọng mỗi lượt}
+\label{sec:B3}
+
+\paragraph{Thiết lập.}
+Mỗi lượt, mô hình nháp sinh $\gamma \ge 0$ token; mô hình đích chấm chúng từ trái sang phải và
+dừng ở lần từ chối đầu tiên. Gọi $A_i \in \{0, 1\}$ là biến chỉ báo ``token nháp thứ $i$ được
+nhận'', $i = 1, \dots, \gamma$, và
+\[
+  N = \max\{\, j \in \{0, \dots, \gamma\} : A_1 = \dots = A_j = 1 \,\}
+\]
+là số token nháp được nhận trong lượt (số token đứng trước lần từ chối đầu tiên). Lượt đó xuất
+\[
+  T = N + 1
+\]
+token: $N$ token nháp và một token bổ sung, lấy từ phân phối dư nếu $N < \gamma$, lấy từ phân phối
+của mô hình đích nếu $N = \gamma$ (xem B2).
+
+\paragraph{Giả thiết.} $A_1, \dots, A_\gamma$ độc lập và $\Pr(A_i = 1) = a$ với mọi $i$.
+
+Công thức sau có trong~\cite{leviathan2023fast}; ở đây chứng minh lại.
+\begin{theorem}\label{thm:B3}
+Dưới giả thiết trên,
+\[
+  \mathbb{E}[T] = \sum_{j=0}^{\gamma} a^j =
+  \begin{cases}
+    \dfrac{1 - a^{\gamma+1}}{1 - a}, & a < 1, \\[2ex]
+    \gamma + 1, & a = 1.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Với $j \in \{1, \dots, \gamma\}$, biến cố $\{N \ge j\}$ chính là $\{A_1 = \dots = A_j = 1\}$, nên
+do tính độc lập
+\[
+  \Pr(N \ge j) = a^j .
+\]
+Vì $N$ nhận giá trị nguyên trong $\{0, \dots, \gamma\}$ nên
+$N = \sum_{j=1}^{\gamma} \mathbf{1}\{N \ge j\}$. Lấy kỳ vọng hai vế:
+\[
+  \mathbb{E}[N] = \sum_{j=1}^{\gamma} \Pr(N \ge j) = \sum_{j=1}^{\gamma} a^j,
+  \qquad
+  \mathbb{E}[T] = 1 + \mathbb{E}[N] = \sum_{j=0}^{\gamma} a^j .
+\]
+Đây là tổng của cấp số nhân: $(1 - a) \sum_{j=0}^{\gamma} a^j = 1 - a^{\gamma+1}$, nên với $a < 1$
+tổng bằng $(1 - a^{\gamma+1})/(1 - a)$; với $a = 1$ tổng có $\gamma + 1$ số hạng bằng $1$.
+\end{proof}
+
+\emph{Hệ số tăng tốc.} Gọi $c$ là thời gian một lần gọi mô hình nháp, tính theo thời gian một lần gọi
+mô hình đích. Nếu mỗi lượt tốn $\gamma c + 1$ và không có chi phí nào khác, hệ số tăng tốc là
+$\mathbb{E}[T]/(\gamma c + 1)$; tồn tại $\gamma \ge 1$ cho hệ số lớn hơn $1$ khi và chỉ khi $a > c$.
+

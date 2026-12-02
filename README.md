@@ -4,7 +4,7 @@ Bài tập lớn của nhóm 3 sinh viên. Kho mã gồm phần tự cài (Phầ
 
 | Tài liệu | Ở đâu |
 |---|---|
-| Báo cáo | `report/main.tex` → `report/main.pdf` |
+| Báo cáo (bản nộp, 45 trang) | `report/main_45.tex` → `report/main_45.pdf`; biên dịch: `cd report && tectonic main_45.tex` hoặc Overleaf (XeLaTeX) |
 | Datasheet của bộ dữ liệu | `data/DATASHEET.md` |
 | Model card | `MODEL_CARD.md` |
 | Thư viện và phiên bản | `requirements.txt` |
@@ -43,7 +43,7 @@ python3 tai_lap.py tat-ca
 | `python3 tai_lap.py gpu` | in thứ tự chạy 19 notebook và hai bước chấm phiếu, kiểm kết quả từng bước đã có chưa | `results/` |
 | `python3 tai_lap.py phan-tich` | chạy lại năm notebook CPU (D3, D5, D2a, D2b) từ bản ghi chấm, so với số của báo cáo | `data/processed`, `data/annotation`, `results/` |
 | `python3 tai_lap.py soat` | tính lại D3, D5, D4, D2c từ số đo thô bằng mã viết riêng | `results/` |
-| `python3 tai_lap.py bao-cao` | biên dịch báo cáo (Tectonic) và chạy các test dò số | `report/` |
+| `python3 tai_lap.py bao-cao` | biên dịch báo cáo (Tectonic) và chạy các test dò số (test dò số cần nguồn chung của báo cáo, chỉ có trên máy của nhóm; trên bản clone từ GitHub chúng tự bỏ qua) | `report/` |
 
 Thêm `--goc <thư mục>` nếu dữ liệu và kết quả nằm ở nơi khác (thư mục đó phải có `src/`, `tests/`, `data/`, `results/` như thư mục Drive của nhóm).
 

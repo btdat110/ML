@@ -18,6 +18,11 @@ data/BAO_CAO_KIEM_TRA_LAN_*.md
 data/BAO_CAO_LOI_GOI_DU_LIEU_*.md
 # PDF kế hoạch Bước 0: để ở máy (nhóm quyết 01/12/2026).
 De-tai-12_Buoc-0_Ke-hoach.pdf
-# Bản rút gọn khoảng 45 trang: sinh tự động bằng `python3 tools/dung_ban_45.py`, không đưa lên Git.
-report/main_45.tex
-report/ban_45/
+# Báo cáo trên GitHub CHỈ là bản nộp 45 trang (report/main_45.tex, report/ban_45/, sinh bằng tools/dung_ban_45.py).
+# Nguồn chung để sinh nó (bản chính 76 trang, bản không phụ lục, phụ lục đầy đủ, bản trước rút gọn) giữ trên máy
+# của nhóm, không đưa lên Git (nhóm quyết 02/12/2026).
+report/main.tex
+report/main_khong_phu_luc.tex
+report/sections/
+report/appendix/
+report/sections_day_du_2026-11-30/

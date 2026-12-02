@@ -1,0 +1,268 @@
+
+\subsection*{Khai báo sử dụng công cụ AI tạo sinh}
+\label{sec:khai-bao-AI}
+
+Nhóm có dùng công cụ AI tạo sinh trong bài tập này và khai báo phạm vi như sau.
+
+\paragraph{Công cụ.}
+Trợ lý Claude của Anthropic, dùng qua Claude Code; mô hình Claude Fable 5.2 và Claude Opus 5.5, một số bước phụ
+dùng Claude Sonnet 5.5 và Claude Haiku 5.5. Nhóm không dùng công cụ AI tạo sinh nào khác.
+
+\paragraph{Phạm vi sử dụng.}
+\begin{itemize}
+  \item \textbf{Viết mã.} Trợ lý viết phần lớn mã trong kho: các mô-đun ở \texttt{src/}, các notebook chạy trên Colab,
+        các script soát ở \texttt{tools/} và script tái lập \texttt{tai\_lap.py}.
+  \item \textbf{Viết test.} Trợ lý viết bộ kiểm thử ở \texttt{tests/}, gồm test của từng cài đặt và các test dò lại con
+        số của báo cáo từ tệp kết quả.
+  \item \textbf{Soạn chứng minh.} Trợ lý soạn bản nháp sáu chứng minh của Phần B và lời giải bốn bài của Phần C.
+\end{itemize}
+
+\paragraph{Phần do nhóm thực hiện.}
+Nhóm chọn đề tài và ba mô hình, chạy toàn bộ notebook trên Google Colab để lấy số liệu, gõ tay các đề 2025--2026,
+gắn nhãn mức độ cho mẫu câu hỏi, chấm tay mẫu biến thể diễn đạt lại, và quyết định ở các chỗ phải chọn (cách
+xử lý lượt chấm hỏng, mốc dữ liệu, quy tắc từ chối). Nhóm đọc lại, sửa và chịu trách nhiệm về toàn bộ nội dung.
+
+\paragraph{Cách kiểm soát.}
+Không con số nào trong báo cáo do trợ lý tự đưa ra: số đo lấy từ tệp kết quả của các lượt chạy thật, và được test tự
+động dò lại. Danh mục tài liệu tham khảo dựng từ thông tin lấy ở nguồn gốc (Crossref, arXiv, trang kỷ yếu), không
+ghi theo trí nhớ của trợ lý. Các chứng minh được đối chiếu bằng mô phỏng hoặc liệt kê toàn bộ ở những chỗ làm được
+(xem các mục đối chiếu của Phần A).
+
+\begin{table}[htbp]
+{\large\bfseries Bảng bổ sung cho A1 và A3\par}\vspace{8pt}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Định dạng & Đại lượng & Qwen3.5-0.8B & Qwen3.5-4B & Gemma~4~E2B \\
+\midrule
+Không tiền tố & khối TB & $0{,}935$ & $0{,}997$ & $0{,}682$ \\
+ & lượt dưới $0{,}5$ & $3$ & $0$ & $127$ \\
+ & khớp \texttt{generate} & $19/20$ & $20/20$ & $13/20$ \\
+\midrule
+\texttt{Đáp án:} & khối TB & $0{,}831$ & $0{,}731$ & $0{,}999$ \\
+ & lượt dưới $0{,}5$ & $31$ & $77$ & $0$ \\
+ & khớp \texttt{generate} & $16/20$ & $17/20$ & $20/20$ \\
+\midrule
+\texttt{Đáp án:~**} & khối TB & $0{,}999$ & $1{,}000$ & $1{,}000$ \\
+ & lượt dưới $0{,}5$ & $0$ & $0$ & $0$ \\
+ & khớp \texttt{generate} & $20/20$ & $20/20$ & $20/20$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Lượt thử $100$ câu ($400$ lượt chấm mỗi ô): khối xác suất trung bình trên bốn chữ cái, số lượt có
+khối dưới $0{,}5$, và số câu (trên $20$) mà chữ cái của bộ chấm trùng token đầu của \texttt{generate}.}
+\label{tab:A1-tien-to}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Mô hình & Cấu hình & KL trung bình & KL trung vị & Giữ lựa chọn (\%) & Câu đúng & $n_{10}$ & $n_{01}$ & $p$ \\
+\midrule
+Qwen3.5-0.8B & FP16 & -- & -- & -- & $233$ & -- & -- & -- \\
+ & 8 bit đối xứng & $0{,}45$ & $0{,}30$ & $96{,}6$ & $231$ & $5$ & $3$ & $0{,}727$ \\
+ & 8 bit bất đối xứng & $0{,}29$ & $0{,}16$ & $98{,}2$ & $231$ & $3$ & $1$ & $0{,}625$ \\
+ & 4 bit đối xứng & $116{,}35$ & $62{,}12$ & $66{,}6$ & $201$ & $68$ & $36$ & $0{,}002$ \\
+ & 4 bit bất đối xứng & $67{,}79$ & $40{,}74$ & $74{,}8$ & $224$ & $43$ & $34$ & $0{,}362$ \\
+ & bitsandbytes INT8 & $9{,}34$ & $6{,}08$ & $89{,}6$ & $229$ & $17$ & $13$ & $0{,}585$ \\
+ & bitsandbytes INT4 & $67{,}98$ & $41{,}40$ & $72{,}2$ & $221$ & $49$ & $37$ & $0{,}235$ \\
+\midrule
+Qwen3.5-4B & FP16 & -- & -- & -- & $348$ & -- & -- & -- \\
+ & 8 bit đối xứng & $0{,}29$ & $0{,}07$ & $99{,}0$ & $347$ & $2$ & $1$ & $1{,}000$ \\
+ & 8 bit bất đối xứng & $0{,}27$ & $0{,}09$ & $99{,}4$ & $348$ & $1$ & $1$ & $1{,}000$ \\
+ & 4 bit đối xứng & $71{,}48$ & $23{,}91$ & $83{,}4$ & $339$ & $33$ & $24$ & $0{,}289$ \\
+ & 4 bit bất đối xứng & $64{,}42$ & $20{,}13$ & $84{,}8$ & $329$ & $36$ & $17$ & $0{,}013$ \\
+ & bitsandbytes INT8 & $14{,}17$ & $3{,}40$ & $92{,}8$ & $344$ & $14$ & $10$ & $0{,}541$ \\
+ & bitsandbytes INT4 & $54{,}65$ & $23{,}08$ & $89{,}0$ & $340$ & $20$ & $12$ & $0{,}215$ \\
+\midrule
+Gemma~4~E2B & FP16 & -- & -- & -- & $304$ & -- & -- & -- \\
+ & 8 bit đối xứng & $2{,}44$ & $0{,}04$ & $98{,}2$ & $304$ & $3$ & $3$ & $1{,}000$ \\
+ & 8 bit bất đối xứng & $1{,}75$ & $0{,}02$ & $99{,}0$ & $304$ & $1$ & $1$ & $1{,}000$ \\
+ & 4 bit đối xứng & $740{,}99$ & $60{,}94$ & $73{,}2$ & $281$ & $57$ & $34$ & $0{,}021$ \\
+ & 4 bit bất đối xứng & $628{,}88$ & $16{,}13$ & $79{,}4$ & $278$ & $51$ & $25$ & $0{,}004$ \\
+ & bitsandbytes INT8 & $84{,}73$ & $0{,}65$ & $93{,}8$ & $300$ & $12$ & $8$ & $0{,}503$ \\
+ & bitsandbytes INT4 & $531{,}90$ & $13{,}40$ & $80{,}6$ & $287$ & $41$ & $24$ & $0{,}046$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Ảnh hưởng lên cả mô hình trên $500$ câu, so với FP16 chấm trong cùng phiên. KL tính bằng
+$10^{-3}$ nat. $n_{10}$: số câu FP16 đúng mà bản lượng tử hóa sai; $n_{01}$: ngược lại; $p$: McNemar chính xác,
+chưa hiệu chỉnh đa so sánh.}
+\label{tab:A3-ca-mo-hinh}
+\end{table}
+
+\begin{table}[htbp]
+{\large\bfseries Bảng bổ sung cho C4\par}\vspace{8pt}
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{rlrr@{\qquad}rlrr}
+\toprule
+$i$ & Môn & $s_i$ & Hạng & $i$ & Môn & $s_i$ & Hạng \\
+\midrule
+$1$ & Toán & $0{,}0097$ & $4$ & $11$ & Tiếng Anh & $0{,}0505$ & $7$ \\
+$2$ & Vật lí & $\mathbf{0{,}8572}$ & $\mathbf{19}$ & $12$ & Vật lí & $0{,}6948$ & $16$ \\
+$3$ & Toán & $0{,}5275$ & $13$ & $13$ & Tiếng Anh & $0{,}0786$ & $8$ \\
+$4$ & GDCD & $0{,}4149$ & $12$ & $14$ & Toán & $0{,}3824$ & $11$ \\
+$5$ & Vật lí & $0{,}7514$ & $18$ & $15$ & GDCD & $0{,}2472$ & $9$ \\
+$6$ & Lịch sử & $0{,}0271$ & $6$ & $16$ & Tiếng Anh & $0{,}0132$ & $5$ \\
+$7$ & Toán & $0{,}0007$ & $1$ & $17$ & Toán & $0{,}6878$ & $15$ \\
+$8$ & Địa lí & $0{,}0064$ & $3$ & $18$ & Hóa học & $0{,}9283$ & $20$ \\
+$9$ & Sinh học & $0{,}0017$ & $2$ & $19$ & Toán & $0{,}3798$ & $10$ \\
+$10$ & Toán & $0{,}5963$ & $14$ & $20$ & Tiếng Anh & $0{,}7338$ & $17$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{$20$ điểm không phù hợp của tập hiệu chuẩn. Điểm in đậm là ngưỡng $\hat q$.}
+\label{tab:C4diem}
+\end{table}
+
+\begin{table}[htbp]
+{\large\bfseries Bảng bổ sung cho D1 và D2\par}\vspace{8pt}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.6cm}r}
+\toprule
+Nguồn & Nội dung & Cách lấy & Đáp án & Số câu \\
+\midrule
+ViGEText\_17to23 & Đề của Bộ $2017$--$2023$, bảy môn (không có Tiếng Anh), chỉ câu không cần hình & tự động, qua API của nơi lưu trữ & theo nguồn & $4\,466$ \\
+VNHSGE & $74$ đề của Bộ $2019$--$2023$, tám môn & tự động, bằng \texttt{git} & theo nguồn & $1\,247$ \\
+Đề tham khảo THPT 2025 & $11$ đề, chỉ Phần I & gõ tay & bảng đáp án kèm đề, lấy qua bản đăng lại & $211$ \\
+Đề chính thức THPT 2025, 2026 & $22$ đề, chỉ Phần I & gõ tay & bảng đáp án của Bộ, khớp $488/488$ câu & $454$ \\
+Đề ĐGNL & ĐHQG-HCM 2025, 2026 (minh họa); ĐHQGHN 2025 (tham khảo) & gõ tay & chưa tìm được đáp án chính thức; nhóm xác định & $407$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D1: nguồn của bộ dữ liệu. ``Số câu'' là số câu vào đánh giá, sau các bước lọc. Hai dòng đầu là tập
+đánh giá chính ($5\,713$ câu); ba dòng sau là tập đề 2025--2026 ($1\,072$ câu).}
+\label{tab:D1-nguon}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lr}
+\toprule
+Bước & Số dòng \\
+\midrule
+Dòng đọc từ hai nguồn (ViGEText\_17to23: $4\,522$; VNHSGE: $3\,319$) & $7\,841$ \\
+\quad bỏ: câu tự luận Ngữ văn & $-30$ \\
+\quad bỏ: lỗi gõ ở nguồn (không tách được bốn phương án, hai phương án giống hệt, \dots) & $-109$ \\
+Bản ghi hợp lệ & $7\,702$ \\
+\quad bỏ: bản thứ hai của câu có ở cả hai nguồn, hai nguồn cùng đáp án & $-1\,394$ \\
+\quad bỏ: câu hai nguồn ghi khác đáp án ($32$ câu, loại cả hai bản) & $-64$ \\
+Câu phân biệt theo nguồn gốc & $6\,244$ \\
+\quad bỏ: câu cần hình & $-256$ \\
+\quad bỏ: câu Địa lí cần Atlat & $-121$ \\
+\quad bỏ: câu trùng nội dung với một câu khác & $-154$ \\
+Tập đánh giá chính & $5\,713$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D1: các bước lọc của bộ đề $2017$--$2023$. Có $166$ câu trùng nội dung; $12$ câu trong đó đã bị
+loại vì cần hình hoặc cần Atlat nên dòng ``trùng nội dung'' ghi $154$.}
+\label{tab:D1-loc}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{clcrll}
+\toprule
+Đợt & Đề & Công bố & Số câu & Gemma~4~E2B & Qwen3.5 \\
+\midrule
+0 & THPT 2025, đề tham khảo & $10/2024$ & $211$ & trước mốc & trước mốc$^{\dagger}$ \\
+0 & ĐGNL ĐHQG-HCM 2025, đề minh họa & $11/2024$ & $113$ & trước mốc & trước mốc$^{\dagger}$ \\
+0 & ĐGNL ĐHQGHN 2025, đề tham khảo & $8/2024$ & $186$ & trước mốc & trước mốc$^{\dagger}$ \\
+1 & THPT 2025, đề chính thức & $6/2025$ & $228$ & sau mốc & không rõ \\
+1 & ĐGNL ĐHQG-HCM 2026, đề minh họa & $1/2026$ & $108$ & sau mốc & không rõ \\
+2 & THPT 2026, đề chính thức & $6/2026$ & $226$ & sau mốc & sau mốc \\
+\bottomrule
+\end{tabular}
+}
+\caption{D2(c): $1\,072$ câu của đề 2025--2026 theo đợt công bố, và trạng thái của từng đề đối với từng mô
+hình. Đợt là số mốc dữ liệu ($1/2025$, $3/2026$) mà đề chắc chắn đứng sau. $^{\dagger}$Với giả định mốc
+thật của Qwen3.5 không sớm hơn $1/2025$.}
+\label{tab:D2c-du-lieu}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{clrrrr}
+\toprule
+Đợt & Đề & Số câu & Qwen3.5-0.8B & Qwen3.5-4B & Gemma~4~E2B \\
+\midrule
+cũ & THPT 2017--2023 (lượt chấm chính) & $5\,713$ & $0{,}499$ & $0{,}724$ & $0{,}599$ \\
+0 & THPT 2025, đề tham khảo & $211$ & $0{,}602$ & $0{,}891$ & $0{,}782$ \\
+0 & ĐGNL ĐHQG-HCM 2025, đề minh họa & $113$ & $0{,}460$ & $0{,}619$ & $0{,}487$ \\
+0 & ĐGNL ĐHQGHN 2025, đề tham khảo & $186$ & $0{,}516$ & $0{,}742$ & $0{,}667$ \\
+1 & THPT 2025, đề chính thức & $228$ & $0{,}680$ & $0{,}890$ & $0{,}798$ \\
+1 & ĐGNL ĐHQG-HCM 2026, đề minh họa & $108$ & $0{,}574$ & $0{,}713$ & $0{,}657$ \\
+2 & THPT 2026, đề chính thức & $226$ & $0{,}606$ & $0{,}881$ & $0{,}810$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D2(c): độ chính xác đã khử thiên lệch vị trí, theo đề. Dòng đầu là bộ đề của lượt chấm chính, chỉ
+để mô tả. Trạng thái của từng đề đối với từng mô hình ở Bảng~\ref{tab:D2c-du-lieu}.}
+\label{tab:D2c-acc}
+\end{table}
+
+\begin{table}[htbp]
+{\large\bfseries Bảng bổ sung cho D3 và D5\par}\vspace{8pt}
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$\alpha = 0{,}05$ (mục tiêu $0{,}95$)} & \multicolumn{3}{c}{$\alpha = 0{,}1$ (mục tiêu $0{,}90$)} \\
+Môn & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+Toán & $0{,}976$ & $0{,}956$ & $0{,}970$ & $0{,}933$ & $0{,}892$ & $0{,}920$ \\
+Vật lí & $0{,}964$ & $0{,}963$ & $0{,}979$ & $0{,}930$ & $0{,}903$ & $0{,}911$ \\
+Hóa học & $0{,}962$ & $0{,}974$ & $0{,}981$ & $0{,}930$ & $0{,}915$ & $0{,}940$ \\
+Sinh học & $0{,}946$ & $0{,}944$ & $0{,}949$ & $0{,}894$ & $0{,}901$ & $0{,}909$ \\
+Lịch sử & $0{,}912^{\ast}$ & $0{,}907^{\ast}$ & $0{,}907^{\ast}$ & $0{,}839^{\ast}$ & $0{,}872$ & $0{,}832^{\ast}$ \\
+Địa lí & $0{,}889^{\ast}$ & $0{,}920^{\ast}$ & $0{,}870^{\ast}$ & $0{,}811^{\ast}$ & $0{,}871$ & $0{,}810^{\ast}$ \\
+Giáo dục công dân & $0{,}959$ & $0{,}959$ & $0{,}952$ & $0{,}924$ & $0{,}924$ & $0{,}901$ \\
+Tiếng Anh & $0{,}930$ & $0{,}983$ & $0{,}967$ & $0{,}886$ & $0{,}962$ & $0{,}943$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D3: độ phủ của tập LAC theo môn, trung bình qua $5$ lần chia. $^{\ast}$Thấp hơn mục tiêu quá hai sai số
+chuẩn của một lần chia. Đây là dấu hiệu để xem xét, không phải kiểm định chính thức, vì năm tập kiểm tra
+chồng lấn nhau.}
+\label{tab:D3-cp-mon}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Độ phủ (mục tiêu $0{,}90$)} & \multicolumn{3}{c}{Trả lời sai / số câu của nhóm} \\
+Nhóm & Ngưỡng & 0.8B & 4B & Gemma & 0.8B & 4B & Gemma \\
+\midrule
+Lịch sử & chung & $0{,}839^{\ast}$ & $0{,}872$ & $0{,}832^{\ast}$ & $0{,}033$ & $0{,}080$ & $0{,}095$ \\
+Lịch sử & riêng & $0{,}908$ & $0{,}895$ & $0{,}911$ & $0{,}014$ & $0{,}058$ & $0{,}047$ \\
+Địa lí & chung & $0{,}811^{\ast}$ & $0{,}871$ & $0{,}810^{\ast}$ & $0{,}059$ & $0{,}072$ & $0{,}128$ \\
+Địa lí & riêng & $0{,}903$ & $0{,}914$ & $0{,}894$ & $0{,}015$ & $0{,}042$ & $0{,}057$ \\
+\midrule
+Cả bộ & chung & $0{,}900$ & $0{,}903$ & $0{,}900$ & $0{,}018$ & $0{,}030$ & $0{,}047$ \\
+Cả bộ & riêng & $0{,}902$ & $0{,}902$ & $0{,}903$ & $0{,}015$ & $0{,}032$ & $0{,}041$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{D5: ngưỡng chung so với ngưỡng riêng từng môn, $\alpha = 0{,}1$, LAC, trung bình qua $5$ lần chia.
+$^{\ast}$Thấp hơn mục tiêu quá hai sai số chuẩn của một lần chia (dấu hiệu để xem xét, không phải kiểm định).}
+\label{tab:D5-mon}
+\end{table}

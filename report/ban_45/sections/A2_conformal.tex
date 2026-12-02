@@ -1,0 +1,61 @@
+
+\subsection{A2. Dự đoán phù hợp tách: LAC và APS}
+\label{sec:A2}
+
+\paragraph{Đề bài.}
+Tự cài split conformal prediction với điểm $s(x, y) = 1 - \hat p(y \mid x)$ và biến thể thích nghi APS; đối
+chiếu với thư viện chuẩn.
+
+\paragraph{Thuật toán.}
+Đầu vào là xác suất khử thiên lệch $\hat p(\cdot \mid x)$ của A1 (Mục~\ref{sec:A1}). Tập câu hỏi được chia
+thành phần hiệu chuẩn ($n$ câu) và phần kiểm tra. Với mức sai $\alpha$ và hàm điểm $s$, đặt $S_i = s(X_i, Y_i)$ trên phần hiệu
+chuẩn, $k = \lceil (n+1)(1-\alpha) \rceil$, và $\hat q$ là giá trị nhỏ thứ $k$ của $S_1, \dots, S_n$
+($\hat q = +\infty$ nếu $k > n$). Tập dự đoán là $C(x) = \{y : s(x, y) \le \hat q\}$. Hai hàm điểm:
+\begin{itemize}
+  \item \emph{LAC} (least ambiguous set-valued classifier)~\cite{sadinle2019least}: $s(x, y) = 1 - \hat p(y \mid x)$. Tập dự đoán gồm mọi phương án có xác suất không dưới
+        $1 - \hat q$: một ngưỡng chung cho mọi câu.
+  \item \emph{APS} (adaptive prediction sets)~\cite{romano2020classification}: xếp các phương án theo xác suất giảm dần;
+        $s(x, y) = \sum_{y' \text{ xếp trên } y} \hat p(y' \mid x) + U \cdot \hat p(y \mid x)$ với
+        $U \sim \mathrm{Uniform}(0, 1)$ rút riêng cho từng câu. Tập dự đoán lấy dần các phương án từ trên
+        xuống cho tới khi tổng xác suất chạm ngưỡng, nên câu khó nhận tập lớn hơn câu dễ. Bản tất định
+        ($U = 1$) cũng được cài.
+\end{itemize}
+Bảo đảm $1 - \alpha \le \Pr(Y \in C(X)) \le 1 - \alpha + 1/(n+1)$ được chứng minh ở Mục~\ref{sec:B1}. Mã
+(\texttt{src/conformal/split.py}) chỉ dùng NumPy. Một chi tiết nhỏ nhưng có thật: tính
+$\lceil (n+1)(1-\alpha) \rceil$ thẳng bằng số thực dấu phẩy động cho hạng sai ở $411$ trong $84\,000$ cặp
+$(n, \alpha)$ đã thử
+(với $n = 149$, $\alpha = 0{,}18$ nó cho $124$ thay vì $123$), nên hàm \texttt{conformal\_rank} trừ đi $10^{-9}$
+trước khi làm tròn lên và được đối chiếu với số học hữu tỉ.
+
+\paragraph{Kiểm chứng tính đúng.}
+\begin{itemize}
+  \item \emph{Liệt kê toàn bộ.} Với $n = 1, \dots, 7$ và sáu mức $\alpha$, đếm trên cả $277\,392$ hoán vị
+        của các tập điểm phân biệt cho độ phủ bằng \emph{đúng} $k/(n+1)$ ở mọi trường hợp; khi có điểm trùng
+        nhau, độ phủ không nhỏ hơn $k/(n+1)$. Đây là hai phía của Định lý~\ref{thm:B1} trên chính mã của
+        nhóm.
+  \item \emph{Mô phỏng} (số mô phỏng, không phải số đo). Với $n = 100$, $\alpha = 0{,}1$ thì $k = 91$ và độ
+        phủ lý thuyết là $91/101 \approx 0{,}9010$. Qua $2000$ lần lặp, mỗi lần $200$ điểm kiểm tra, độ phủ
+        trung bình là $0{,}9018$ (LAC) và $0{,}8998$ (APS ngẫu nhiên hóa), sai số chuẩn $0{,}0008$. Độ lệch
+        chuẩn giữa các lần lặp là $0{,}036$ và $0{,}037$, so với $0{,}036$ của lý thuyết: độ phủ đo trên
+        một lần chia dao động vài điểm phần trăm, nên D3 báo trung bình qua năm cách chia.
+  \item \emph{Bộ kiểm thử.} $62$ test đơn vị, gồm cả trường hợp $k > n$, điểm trùng nhau và tính tái lập của
+        phần ngẫu nhiên hóa.
+\end{itemize}
+
+\paragraph{Đối chiếu với thư viện chuẩn.}
+Tập dự đoán LAC của nhóm được so với lớp \texttt{SplitConformalClassifier} của thư viện MAPIE (bản 1.6.0,
+chế độ dùng mô hình đã có sẵn) trên dữ liệu thật: ba mô hình, hai mức
+$\alpha \in \{0{,}05;\ 0{,}1\}$, $2\,857$ câu kiểm tra của cách chia đầu tiên. Cả $17\,142$ tập trùng nhau
+từng phương án. Phép đối chiếu này chỉ phủ LAC. Với APS, nhóm so với một cài đặt thứ hai viết độc lập
+(\texttt{tools/soat\_a2.py}): $36\,561$ tập trên dữ liệu ngẫu nhiên và $14\,285$ tập cho mỗi mô hình, mỗi
+mức $\alpha$ trên dữ liệu thật đều trùng nhau.
+
+\paragraph{Trên dữ liệu thật.}
+Kết quả đầy đủ nằm ở Bảng~\ref{tab:D3-cp} (Mục~\ref{sec:D3}). Tóm tắt ở $\alpha = 0{,}1$, theo thứ tự
+Qwen3.5-0.8B, Qwen3.5-4B, Gemma~4~E2B: LAC đạt độ phủ $0{,}900$; $0{,}903$; $0{,}900$ với tập trung bình
+$2{,}69$; $1{,}69$; $2{,}27$ phương án; APS ngẫu nhiên hóa đạt $0{,}897$; $0{,}903$; $0{,}897$ với tập
+$2{,}86$; $1{,}93$; $2{,}27$ phương án. APS không cho tập nhỏ hơn LAC ở dòng nào, và sinh tập rỗng ở tối đa
+$3{,}3\%$ số câu, nên LAC được chọn làm hàm điểm chính của D3 và D5.
+
+\paragraph{Về APS tất định.}
+Bản tất định có thế hòa tại điểm $1$ nên kết quả phụ thuộc sai số làm tròn; báo cáo không dùng nó.
